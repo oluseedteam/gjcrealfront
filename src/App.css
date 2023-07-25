@@ -121,3 +121,6 @@ body {
     background-position-y: 0rem, 130%, 130%;
   }
 }
+.not-allowed{
+  cursor: not-allowed;
+}
