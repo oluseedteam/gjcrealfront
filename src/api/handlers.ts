@@ -1,0 +1,70 @@
+import axios, { AxiosResponse, Method } from "axios";
+import { AxiosError } from "axios";
+import { sendRequestWithAxios } from "./sendDataWithAxios";
+
+export interface ResponseBody {
+  status?: number;
+  data?: any;
+  type?: string;
+  message?: any;
+}
+type UserInfo  = {
+    id? : String,
+    fullName? : String,
+    email? : String,
+    phone? : String,
+    accessToken? : String,
+    userId? : Number,
+    roles? : String,
+    photo? : String,
+    status? : Boolean,
+}
+
+export async function loginHandler(email: string, password: string): Promise<ResponseBody> {
+  const method: Method = "POST";
+  try {
+    const response: AxiosResponse = await sendRequestWithAxios({
+      endpoint: '/auth/login',
+      method,
+      data: { email, password }
+    });
+    let user : UserInfo ={
+
+    };
+    if (response.status == 201) {
+        user = {
+            id : response.data.data.id,
+            fullName : response.data.data.fullName,
+            email : response.data.data.email,
+            phone : response.data.data.phone,
+            accessToken : response.data.data.accessToken,
+            userId : response.data.data.userId,
+            roles : response.data.data.roles,
+            photo : response.data.data.photo,
+            status : response.data.data.status,
+        }
+
+    }
+    let res: ResponseBody = {
+      status: response.status,
+      message: response.data.message,
+      data: user,
+    };
+
+    return res;
+  } catch (error: any) {
+    if (axios.isAxiosError(error)) {
+      // Handle Axios error 
+      return {
+        status: error.response?.status || 500,
+        message: error.response?.data?.error || "An error occurred",
+      };
+    }
+
+    // Handle other non-Axios errors here
+    return {
+      status: 500,
+      message: "An unknown error occurred",
+    };
+  }
+}
