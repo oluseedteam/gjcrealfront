@@ -3,13 +3,15 @@ import { OverviewComponent } from "./common/overview";
 import { ButtonComponent } from "../components/Tags/button";
 
 import { AllPickups, headerData, buttonStates } from "../data";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useContext } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import { values } from "../types";
-import { getUser } from "../context/UserDetails";
+import { Context, getUser } from "../context/UserDetails";
 
 const Bookings = (): JSX.Element => {
   const [loggedIn, setLoggedIn] = useState<Boolean>(getUser().loggedIn || false);
+  const contextValue = useContext(Context);
+  const { user, setUser } = contextValue;
   const navigate = useNavigate();
   useEffect(()=>{
     if (!loggedIn) {
@@ -92,7 +94,7 @@ const Bookings = (): JSX.Element => {
       {loggedIn && 
       <Layout text="Bookings">
         <section>
-          <OverviewComponent />
+          <OverviewComponent user={user}/>
           <nav className="grid md:grid-cols-5 grid-cols-2 md:gap-5 gap-3 my-10">
             {buttonStates.map((data, index) => {
               return (

@@ -110,3 +110,77 @@ export async function registerHandler(email: string, password: string, phone: st
     };
   }
 }
+
+export async function getDashboardStats(token: string): Promise<ResponseBody> {
+  const method: Method = "GET";
+  try {
+    const response: AxiosResponse = await sendRequestWithAxios({
+      endpoint: '/booking/getBookingStats',
+      method,
+      token
+    });
+    let res : ResponseBody = {};
+    if (response.status == 201) {
+      res= {
+        status: response.status,
+        message: response.data.message,
+        data: response.data.data,
+      };
+    }
+
+    return res;
+  } catch (error: any) {
+    console.log(error);
+    
+    if (axios.isAxiosError(error)) {
+      // Handle Axios error 
+      return {
+        status: error.response?.status || 500,
+        message: error.response?.data?.message || error.response?.data?.error || "An error occurred",
+      };
+    }
+
+    // Handle other non-Axios errors here
+    return {
+      status: 500,
+      message: "An unknown error occurred",
+    };
+  }
+}
+
+export async function getGrowthStats(token: string): Promise<ResponseBody> {
+  const method: Method = "GET";
+  try {
+    const response: AxiosResponse = await sendRequestWithAxios({
+      endpoint: '/booking/getGrowthStats',
+      method,
+      token
+    });
+    let res : ResponseBody = {};
+    if (response.status == 201) {
+      res= {
+        status: response.status,
+        message: response.data.message,
+        data: response.data.data,
+      };
+    }
+
+    return res;
+  } catch (error: any) {
+    console.log(error);
+    
+    if (axios.isAxiosError(error)) {
+      // Handle Axios error 
+      return {
+        status: error.response?.status || 500,
+        message: error.response?.data?.message || error.response?.data?.error || "An error occurred",
+      };
+    }
+
+    // Handle other non-Axios errors here
+    return {
+      status: 500,
+      message: "An unknown error occurred",
+    };
+  }
+}

@@ -2,8 +2,110 @@ import { OverviewData } from "../../data";
 import overviewBg from "../../assets/overviewBg.png";
 import credit from "../../assets/vector1.png";
 import debit from "../../assets/vector2.png";
-export const OverviewComponent = (): JSX.Element => {
-  const renderOverview = OverviewData.map((data, index) => {
+import { useState, useEffect } from "react";
+import { UserInfo } from "../../context/UserDetails";
+import { ResponseBody, getDashboardStats, getGrowthStats } from "../../api/handlers";
+import { useNavigate } from "react-router";
+export const OverviewComponent : React.FC<{user : UserInfo | null }> = ({user}): JSX.Element => {
+  const navigate = useNavigate();
+  const [data, setData] = useState([
+    {
+      name: "Total bookings",
+      amount: 0,
+      percent: "+0%",
+      type: "credit",
+    },
+    {
+      name: "Successful Pickup",
+      amount: 0,
+      percent: "+0%",
+      type: "credit",
+    },
+    {
+      name: "Pending Pickup ",
+      amount: 0,
+      percent: "+0%",
+      type: "debit",
+    },
+    {
+      name: "Cancelled Pickup",
+      amount: 0,
+      percent: "+0%",
+      type: "debit",
+    },
+  ]);
+  useEffect(()=>{
+    async function getStats(){
+      try {
+        const bookingStats : ResponseBody | undefined= await getBookingStats() as ResponseBody;
+        const bookingGrowth : ResponseBody | undefined = await getGrowth() as ResponseBody;
+        setData([
+          {
+            name: "Total bookings",
+            amount: bookingStats.data?.totalBookings ?? 0,
+            percent: `${bookingGrowth.data?.totalBookingsGrowth >= 0 ? "+" : "-"}${bookingGrowth.data?.totalBookingsGrowth}%` ?? "0%",
+            type: `${bookingGrowth.data?.totalBookingsGrowth >= 0 ? 'credit' : 'debit'}`,
+          },
+          {
+            name: "Successful Pickup",
+            amount: bookingStats.data?.successfulBookings ?? 0,
+            percent: `${bookingGrowth.data?.successfulBookingsGrowth >= 0 ? "+" : "-"}${bookingGrowth.data?.successfulBookingsGrowth}%` ?? "0%",
+            type: `${bookingGrowth.data?.successfulBookingsGrowth >= 0 ? 'credit' : 'debit'}`,
+          },
+          {
+            name: "Pending Pickup ",
+            amount: bookingStats.data?.pendingBookings ?? 0,
+            percent: `${bookingGrowth.data?.pendingBookingsGrowth >= 0 ? "+" : "-"}${bookingGrowth.data?.pendingBookingsGrowth}%` ?? "0%",
+            type: `${bookingGrowth.data?.pendingBookingsGrowth >= 0 ? 'credit' : 'debit'}`,
+          },
+          {
+            name: "Cancelled Pickup",
+            amount: bookingStats.data?.cancelledBookings ?? 0,
+            percent: `${bookingGrowth.data?.cancelledBookingsGrowth >= 0 ? "+" : "-"}${bookingGrowth.data?.cancelledBookingsGrowth}%` ?? "0%",
+            type: `${bookingGrowth.data?.cancelledBookingsGrowth >= 0 ? 'credit' : 'debit'}`,
+          },
+        ])
+      } catch (error) {
+        
+      }
+    }
+    getStats()
+    
+  }, []);
+
+  async function getBookingStats(){
+    try {
+      const response : ResponseBody = await getDashboardStats(user?.accessToken as string);
+
+      if(response.status == 201){
+        return response
+      }else{
+        localStorage.removeItem('user');  
+        navigate('/');
+      }
+    } catch (error) {
+      localStorage.removeItem('user');     
+      navigate('/');
+    }
+
+  } 
+  async function getGrowth(){
+    try {
+      const response : ResponseBody = await getGrowthStats(user?.accessToken as string);
+
+      if(response.status == 201){
+        return response
+      }else{
+        localStorage.removeItem('user');  
+        navigate('/');
+      }
+    } catch (error) {
+      localStorage.removeItem('user');     
+      navigate('/');
+    }
+
+  } 
+  const renderOverview = data.map((data, index) => {
     return (
       <div
         style={{ backgroundImage: `url(${overviewBg})` }}

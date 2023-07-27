@@ -1,12 +1,14 @@
 import Layout from "./common/layout";
 import { OverviewComponent } from "./common/overview";
 import Charts from "./charts";
-import { useEffect, useState } from "react";
-import { getUser } from "../context/UserDetails";
+import { useEffect, useState, useContext } from "react";
+import { Context, getUser } from "../context/UserDetails";
 import { useNavigate } from "react-router";
 const Index = (): JSX.Element => {
   const [loggedIn, setLoggedIn] = useState<Boolean>(getUser().loggedIn || false);
   const navigate = useNavigate();
+  const contextValue = useContext(Context);
+  const { user, setUser } = contextValue;
   useEffect(()=>{
     if (!loggedIn) {
       navigate('/');
@@ -20,7 +22,7 @@ const Index = (): JSX.Element => {
           Convert your waste to money & tack your waste record
         </p>
         <h1 className="text-dark text-xl my-3 font-bold">Total Overview</h1>
-        <OverviewComponent />
+        <OverviewComponent user={user}/>
         <Charts />
       </main>
     </Layout>

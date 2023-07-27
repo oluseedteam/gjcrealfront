@@ -20,7 +20,6 @@ interface ContextValue {
 export function getUser(): UserInfo{
   const user : UserInfo = JSON.parse(localStorage?.getItem('user') || "{}") as UserInfo ;
   if( !user?.id || !user?.accessToken || !user?.fullName || !user?.photo || !user?.roles){
-    console.log('not logged in');
     localStorage.removeItem('user');
     return {
       loggedIn : false
