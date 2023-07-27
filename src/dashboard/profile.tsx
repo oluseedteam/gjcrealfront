@@ -1,13 +1,13 @@
 import Layout from "./common/layout";
 import { InputComponent, SelectComponent } from "../components/Tags/input";
 import { ButtonComponent } from "../components/Tags/button";
-import React, { useState,useEffect } from "react";
+import React, { useState,useEffect, useContext } from "react";
 import { values } from "../types";
 import uploadBtn from "../assets/uploadbtn.png";
 import profileImg from "../assets/profileImg.png";
 import { useNavigate } from "react-router-dom";
 import { LanguageData } from "../data";
-import { getUser } from "../context/UserDetails";
+import { Context, UserInfo, getUser } from "../context/UserDetails";
 
 type UpdateProps = {
   title: string;
@@ -53,6 +53,8 @@ const UpdateComponent: React.FC<UpdateProps> = ({
 const Profile = (): JSX.Element => {
   const [values, setValues] = useState<values>({});
   const [loggedIn, setLoggedIn] = useState<Boolean>(getUser().loggedIn || false);
+  const contextValue = useContext(Context);
+  const { user, setUser } = contextValue;
   const navigate = useNavigate();
   useEffect(()=>{
     if (!loggedIn) {
@@ -61,7 +63,7 @@ const Profile = (): JSX.Element => {
   },[])
   return (
     <>
-      {loggedIn && <Layout showBooking={false} text="Profile">
+      {loggedIn && <Layout showBooking={false} text="Profile" user={user as UserInfo}>
         <section>
           <div className="flex  my-3 justify-between">
             <div className="relative">

@@ -6,7 +6,7 @@ import { AllPickups, headerData, buttonStates } from "../data";
 import { useEffect, useState, useContext } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import { values } from "../types";
-import { Context, getUser } from "../context/UserDetails";
+import { Context, UserInfo, getUser } from "../context/UserDetails";
 
 const Bookings = (): JSX.Element => {
   const [loggedIn, setLoggedIn] = useState<Boolean>(getUser().loggedIn || false);
@@ -92,7 +92,7 @@ const Bookings = (): JSX.Element => {
   return (
     <>
       {loggedIn && 
-      <Layout text="Bookings">
+      <Layout text="Bookings" user={user as UserInfo}>
         <section>
           <OverviewComponent user={user}/>
           <nav className="grid md:grid-cols-5 grid-cols-2 md:gap-5 gap-3 my-10">

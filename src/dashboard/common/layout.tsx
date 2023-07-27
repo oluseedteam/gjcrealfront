@@ -21,17 +21,20 @@ import { MobileSidebar } from "./sidebar";
 
 import { AnimatePresence, motion } from "framer-motion";
 import { pageVariant, sidebarVariant, transition } from "../../variants";
+import { UserInfo } from "../../context/UserDetails";
 
 type layoutType = {
   children: JSX.Element;
   text: string;
   showBooking?: boolean;
+  user : UserInfo
 };
 
 const Layout: React.FC<layoutType> = ({
   children,
   text,
   showBooking = true,
+  user,
 }): JSX.Element => {
   const { modalToggle, setModalToggle, initialState } = useModal();
   const [open, setOpen] = useState(false);
@@ -94,7 +97,7 @@ const Layout: React.FC<layoutType> = ({
                 src={notificationIcon}
                 alt="notification icon"
               />
-              <img className="w-8" src={icon} alt="profile image" />
+              <img className="w-8" src={user.photo} alt="profile image" />
             </nav>
             <section className="flex items-center justify-between my-3">
               {" "}

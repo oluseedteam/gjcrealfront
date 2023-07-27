@@ -2,7 +2,7 @@ import Layout from "./common/layout";
 import { OverviewComponent } from "./common/overview";
 import Charts from "./charts";
 import { useEffect, useState, useContext } from "react";
-import { Context, getUser } from "../context/UserDetails";
+import { Context, UserInfo, getUser } from "../context/UserDetails";
 import { useNavigate } from "react-router";
 const Index = (): JSX.Element => {
   const [loggedIn, setLoggedIn] = useState<Boolean>(getUser().loggedIn || false);
@@ -15,9 +15,9 @@ const Index = (): JSX.Element => {
     }
   })
   return (
-    loggedIn && <Layout text="Dashboard">
+    loggedIn && <Layout text="Dashboard" user={user as UserInfo}>
       <main className="">
-        <h1 className="text-primary font-semibold text-2xl">Hey! Tech Bro</h1>
+        <h1 className="text-primary font-semibold text-2xl">Hey! {user?.fullName}</h1>
         <p className="font-light font-gsans-light md:text-xl text-base my-4">
           Convert your waste to money & tack your waste record
         </p>
