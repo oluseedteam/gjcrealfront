@@ -1,6 +1,7 @@
 import axios, { AxiosResponse, Method } from "axios";
 import { AxiosError } from "axios";
 import { sendRequestWithAxios } from "./sendDataWithAxios";
+import { UserInfo } from "../context/UserDetails";
 
 export interface ResponseBody {
   status?: number;
@@ -8,17 +9,7 @@ export interface ResponseBody {
   type?: string;
   message?: any;
 }
-type UserInfo  = {
-    id? : String,
-    fullName? : String,
-    email? : String,
-    phone? : String,
-    accessToken? : String,
-    userId? : Number,
-    roles? : String,
-    photo? : String,
-    status? : Boolean,
-}
+
 
 export async function loginHandler(email: string, password: string): Promise<ResponseBody> {
   const method: Method = "POST";

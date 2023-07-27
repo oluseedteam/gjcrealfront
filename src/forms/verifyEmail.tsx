@@ -21,7 +21,7 @@ const VerifyEmail: React.FC<{
           <ButtonComponent
             _style="w-full"
             type="dark"
-            title="Open Your Email"
+            title="Go to Dashboard"
             clickHandler={() => navigate("/dashboard")}
           />
         </div>
