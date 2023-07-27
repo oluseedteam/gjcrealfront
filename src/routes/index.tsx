@@ -53,6 +53,11 @@ const Routes = (): JSX.Element => {
       path: "/reset",
       element: <ResetAuth />,
     },
+    
+    {
+      path: "/*",
+      element: <HomePage />,
+    },
   ];
 
   const DashboardRoutes = [

@@ -9,13 +9,14 @@ import FaqsComponent from "../components/faqs";
 import Testimonials from "../components/testimonials";
 import WhyUs from "../components/whyus";
 import { ButtonComponent } from "../components/Tags/button";
-
+import {useState,useEffect} from 'react'
 import { ParagraphComponent } from "../components/Tags/paragraph";
 
 import { ImageComponent } from "../components/Tags/image";
 
 import heroBg from "../assets/herobg.png";
 import { useNavigate } from "react-router";
+import { getUser } from "../context/UserDetails";
 
 const SectionComponent = () => {
   const navigate = useNavigate();
@@ -50,18 +51,27 @@ const SectionComponent = () => {
 };
 
 const HomePage = (): JSX.Element => {
+  const [loggedIn, setLoggedIn] = useState<Boolean>(getUser().loggedIn || false);
+  const navigate = useNavigate();
+  useEffect(()=>{
+    if (loggedIn) {
+      navigate('/dashboard');
+    }
+  },[])
   return (
-    <Layout name="Home" SectionComponent={SectionComponent}>
-      <Partners />
-      <Convert />
-      <Wastes />
-      <Band />
-      <WasteMethods />
-      <MobileApp />
-      <FaqsComponent />
-      <Testimonials />
-      <WhyUs />
-    </Layout>
+    <>
+      {!loggedIn && <Layout name="Home" SectionComponent={SectionComponent}>
+        <Partners />
+        <Convert />
+        <Wastes />
+        <Band />
+        <WasteMethods />
+        <MobileApp />
+        <FaqsComponent />
+        <Testimonials />
+        <WhyUs />
+      </Layout>}
+    </>
   );
 };
 

@@ -13,13 +13,14 @@ import { validateComponent } from "../utils/validate";
 
 import { Swiper, SwiperSlide, useSwiper } from "swiper/react";
 import "swiper/css";
+import {useEffect} from 'react'
 
 import PasswordComponent from "./password";
 import VerifyEmail from "./verifyEmail";
 import { ResponseBody, loginHandler, registerHandler } from "../api/handlers";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import { Context } from "../context/UserDetails";
+import { Context, getUser } from "../context/UserDetails";
 
 const Register = (): JSX.Element => {
   const [values, setValues] = useState<values>(RegisterValues);
@@ -27,7 +28,12 @@ const Register = (): JSX.Element => {
   const [loading, setLoading] = useState(false);
   const contextValue = useContext(Context);
   const { user, setUser } = contextValue;
-
+  const [loggedIn, setLoggedIn] = useState<Boolean>(getUser().loggedIn || false);
+  useEffect(()=>{
+    if (loggedIn) {
+      navigate('/dashboard');
+    }
+  },[]);
   const navigate = useNavigate();
   
   const [heading, setHeading] = useState({
@@ -127,68 +133,70 @@ const Register = (): JSX.Element => {
 
   return (
     <>
-      <div className="z-50">
-        {" "}
-        <VerifyEmail open={open} setOpen={setOpen} />
-      </div>
-      <div className={`${open && "hidden"}`}>
-        <Layout
-          title={heading.title}
-          text={heading.text}
-          subTitle={heading.subTitile}
-        >
-          <Swiper className="max-w-[95vw] md:max-w-[35vw]" {...swiperProps}>
-            <SwiperSlide>
-              <form className="">
-                <InputComponent
-                  _style="  border-[1px] rounded-md shadow-none p-3 border-[#C2C2C2]"
-                  values={values}
-                  setValues={setValues}
-                  name="fullName"
-                  label="Full Name (company/individual)"
-                  placeholder="full name"
-                />
-                <InputComponent
-                  _style="  border-[1px] rounded-md shadow-none p-3 border-[#C2C2C2]"
-                  values={values}
-                  setValues={setValues}
-                  name="phone"
-                  label="Phone Number"
-                  placeholder="0800000001"
-                />
-
-                <InputComponent
-                  _style="  border-[1px] rounded-md  shadow-none p-3 border-[#C2C2C2]"
-                  values={values}
-                  setValues={setValues}
-                  name="email"
-                  label="Email"
-                  placeholder="gjc@gmail.com"
-                />
-                <div className="my-5 gap-5 flex flex-col">
-                  <SwiperNextButton />
-                  <ButtonComponent
-                    clickHandler={() => navigate("/login")}
-                    _style="py-3 border-2 mb-2"
-                    title="Sign in"
+      {!loggedIn && <>
+        <div className="z-50">
+          {" "}
+          <VerifyEmail open={open} setOpen={setOpen} />
+        </div>
+        <div className={`${open && "hidden"}`}>
+          <Layout
+            title={heading.title}
+            text={heading.text}
+            subTitle={heading.subTitile}
+          >
+            <Swiper className="max-w-[95vw] md:max-w-[35vw]" {...swiperProps}>
+              <SwiperSlide>
+                <form className="">
+                  <InputComponent
+                    _style="  border-[1px] rounded-md shadow-none p-3 border-[#C2C2C2]"
+                    values={values}
+                    setValues={setValues}
+                    name="fullName"
+                    label="Full Name (company/individual)"
+                    placeholder="full name"
                   />
-                </div>
-              </form>
-            </SwiperSlide>
-            <SwiperSlide>
-              <PasswordComponent
-                setValues={setValues}
-                values={values}
-                setOpen={setOpen}
-                validateInputs={validateInputs}
-                loading={loading}
-              />
-              <SwiperPrevButton />
-            </SwiperSlide>
-          </Swiper>
-        </Layout>
-        <ToastContainer />
-      </div>
+                  <InputComponent
+                    _style="  border-[1px] rounded-md shadow-none p-3 border-[#C2C2C2]"
+                    values={values}
+                    setValues={setValues}
+                    name="phone"
+                    label="Phone Number"
+                    placeholder="0800000001"
+                  />
+
+                  <InputComponent
+                    _style="  border-[1px] rounded-md  shadow-none p-3 border-[#C2C2C2]"
+                    values={values}
+                    setValues={setValues}
+                    name="email"
+                    label="Email"
+                    placeholder="gjc@gmail.com"
+                  />
+                  <div className="my-5 gap-5 flex flex-col">
+                    <SwiperNextButton />
+                    <ButtonComponent
+                      clickHandler={() => navigate("/login")}
+                      _style="py-3 border-2 mb-2"
+                      title="Sign in"
+                    />
+                  </div>
+                </form>
+              </SwiperSlide>
+              <SwiperSlide>
+                <PasswordComponent
+                  setValues={setValues}
+                  values={values}
+                  setOpen={setOpen}
+                  validateInputs={validateInputs}
+                  loading={loading}
+                />
+                <SwiperPrevButton />
+              </SwiperSlide>
+            </Swiper>
+          </Layout>
+          <ToastContainer />
+        </div>
+      </>}
     </>
   );
 };

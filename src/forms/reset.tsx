@@ -8,7 +8,17 @@ import "swiper/css";
 import ResetPassword from "./resetPassword";
 import RequestTokenComponent from "./requestToken";
 
+import { NavLink, useNavigate } from "react-router-dom";
+import {useEffect} from 'react'
+import { getUser } from "../context/UserDetails";
 const ResetAuth = (): JSX.Element => {
+  const [loggedIn, setLoggedIn] = useState<Boolean>(getUser().loggedIn || false);
+  const navigate = useNavigate();
+  useEffect(()=>{
+    if (loggedIn) {
+      navigate('/dashboard');
+    }
+  },[])
   const [heading, setHeading] = useState({
     title: "Forgot Password",
     text: "Enter the email you used to register on the system",
@@ -54,21 +64,23 @@ const ResetAuth = (): JSX.Element => {
   };
 
   return (
-    <Layout
-      subTitle={heading.subTitile}
-      title={heading.title}
-      text={heading.text}
-    >
-      <Swiper className="max-w-[95vw] md:max-w-[35vw]" {...swiperProps}>
-        <SwiperSlide>
-          <RequestTokenComponent NextButtonComponent={<SwiperNextButton />} />
-        </SwiperSlide>
-        <SwiperSlide>
-          <ResetPassword />
-          <SwiperPrevButton />
-        </SwiperSlide>
-      </Swiper>
-    </Layout>
+    <>
+      {!loggedIn && <Layout
+        subTitle={heading.subTitile}
+        title={heading.title}
+        text={heading.text}
+      >
+        <Swiper className="max-w-[95vw] md:max-w-[35vw]" {...swiperProps}>
+          <SwiperSlide>
+            <RequestTokenComponent NextButtonComponent={<SwiperNextButton />} />
+          </SwiperSlide>
+          <SwiperSlide>
+            <ResetPassword />
+            <SwiperPrevButton />
+          </SwiperSlide>
+        </Swiper>
+      </Layout>}
+    </>
   );
 };
 
