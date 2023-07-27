@@ -112,7 +112,7 @@ const Charts : React.FC<{user : UserInfo | null }> = ({user}): JSX.Element => {
       type: "gradient",
     },
     dataLabels: {
-      enabled: false,
+      enabled: true,
     },
   };
 
