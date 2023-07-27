@@ -1,6 +1,45 @@
 import Chart from "react-apexcharts";
 import { ApexOptions } from "apexcharts";
-const Charts = (): JSX.Element => {
+import { useState, useEffect } from "react";
+import { ResponseBody, getCurrentMonthBookingStats, getUserMonthlyBookingOverview } from "../api/handlers";
+import { UserInfo } from "../context/UserDetails";
+
+const Charts : React.FC<{user : UserInfo | null }> = ({user}): JSX.Element => {
+  const [barData,setBarData] = useState<Array<number>>([0,0,0,0]);
+  const [pieData,setPieData] = useState<Array<number>>([0,0,0,0]);
+
+  useEffect(()=>{
+    async function getBarData(){
+      try {
+        const response : ResponseBody = await getCurrentMonthBookingStats(user?.accessToken as string);
+        if(response.status == 201){
+          const values : Array<number> = Object.values(response.data);
+          setBarData(values)
+        }
+      } catch (error) {
+  
+      }
+  
+    } 
+    getBarData();
+  },[])
+  useEffect(()=>{
+    async function getPieData(){
+      try {
+        const response : ResponseBody = await getUserMonthlyBookingOverview(user?.accessToken as string);
+        if(response.status == 201){
+          const values : Array<number> = Object.values(response.data);
+          setPieData([0,...values])
+        }
+      } catch (error) {
+  
+      }
+  
+    } 
+    getPieData();
+  },[])
+ 
+
   const barChartOptions: ApexOptions = {
     xaxis: {
       categories: ["New bookings ", "Pending ", "Completed ", "Cancelled "],
@@ -40,10 +79,10 @@ const Charts = (): JSX.Element => {
   const series1 = [
     {
       name: "data",
-      data: [20, 10, 40, 20],
+      data: barData,
     },
   ];
-  const series2 = [38.6, 22.7, 30.8, 8.1];
+  const series2 = pieData;
 
   const donutOptions = {
     chart: {
@@ -64,10 +103,10 @@ const Charts = (): JSX.Element => {
       },
     },
     labels: [
-      "Successful bookings",
       "New bookings",
       "Pending bookings",
       "Cancelled boookings",
+      "Successful bookings",
     ],
     fill: {
       type: "gradient",

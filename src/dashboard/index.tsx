@@ -23,7 +23,7 @@ const Index = (): JSX.Element => {
         </p>
         <h1 className="text-dark text-xl my-3 font-bold">Total Overview</h1>
         <OverviewComponent user={user}/>
-        <Charts />
+        <Charts user={user}/>
       </main>
     </Layout>
   );
