@@ -82,7 +82,7 @@ const Profile = (): JSX.Element => {
               />
             </div>
             <h1 className="md:text-2xl text-xl font-light-font-gsans-light">
-              User ID : 345908
+              User ID : {user?.userId}
             </h1>
           </div>
           <div className="my-5 flex flex-col gap-5">
