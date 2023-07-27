@@ -42,7 +42,7 @@ export const validateComponent = (data: values) => {
   if (data.password && !patterns.password.pattern.test(data.password)) {
     err.password = patterns.password.message;
   }
-  console.log({ err, data });
+  // console.log({ err, data });
 
   return err;
 };

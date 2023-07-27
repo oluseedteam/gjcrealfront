@@ -2,7 +2,7 @@ import Layout from "./layout";
 import { InputComponent } from "../components/Tags/input";
 import { ButtonComponent } from "../components/Tags/button";
 
-import { PropsWithChildren, useState } from "react";
+import { PropsWithChildren, useState, useContext } from "react";
 
 import { values } from "../types";
 
@@ -16,25 +16,69 @@ import "swiper/css";
 
 import PasswordComponent from "./password";
 import VerifyEmail from "./verifyEmail";
+import { ResponseBody, loginHandler, registerHandler } from "../api/handlers";
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+import { Context } from "../context/UserDetails";
 
 const Register = (): JSX.Element => {
   const [values, setValues] = useState<values>(RegisterValues);
   const [open, setOpen] = useState(false);
-  const navigate = useNavigate();
+  const [loading, setLoading] = useState(false);
+  const contextValue = useContext(Context);
+  const { user, setUser } = contextValue;
 
+  const navigate = useNavigate();
+  
   const [heading, setHeading] = useState({
     title: "Welcome !",
     text: "Lorem ipsum dolor sit amet consectetur. Nec nunc lorem nulla curabitur.",
     subTitile: "Profile Details",
   });
 
+  const validateInputs = async () => {
+    const validate = validateComponent(values);
+    if (Object.keys(validate).length === 0) {
+      submitRegister();
+    } else {
+        const keys = Object.keys(validate);
+        const firstKey = keys[0];
+        const firstValue = validate[firstKey];
+        toast.error(firstValue);
+    }
+  }
+
+  const submitRegister = async () => {
+    try {
+      setLoading(true);      
+      const response : ResponseBody = await registerHandler(values.email, values.password,values.phone, values.fullName);
+      setLoading(false);
+      
+      if(response.status == 201){
+        localStorage.setItem('user', JSON.stringify(response?.data));
+        setUser(response?.data);
+        setOpen(true);
+      }else{
+        toast.error(response.message);
+        console.log(response.message);
+        
+      }
+      
+    } catch (error) {
+      setLoading(false);
+      console.log(error);
+      
+    }
+
+  }
   const SwiperNextButton = ({ children }: PropsWithChildren) => {
+    
     const swiper = useSwiper();
 
     const handleSubmit = (e: React.MouseEvent<HTMLButtonElement>) => {
       e.preventDefault();
 
-      const validate = validateComponent(values);
+      // const validate = validateComponent(values);
 
       setHeading({
         ...heading,
@@ -136,11 +180,14 @@ const Register = (): JSX.Element => {
                 setValues={setValues}
                 values={values}
                 setOpen={setOpen}
+                validateInputs={validateInputs}
+                loading={loading}
               />
               <SwiperPrevButton />
             </SwiperSlide>
           </Swiper>
         </Layout>
+        <ToastContainer />
       </div>
     </>
   );
