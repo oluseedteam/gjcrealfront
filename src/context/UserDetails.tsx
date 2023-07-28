@@ -1,4 +1,5 @@
 import React, { createContext, useState, PropsWithChildren, useEffect } from 'react';
+import { getAllItems } from '../api/handlers';
 
 export type UserInfo = {
   id?: string;
@@ -13,9 +14,16 @@ export type UserInfo = {
   loggedIn?: boolean;
 };
 
+export type Items = {
+  id?: string;
+  name?: string;
+  photo?: string;
+};
+
 interface ContextValue {
   user: UserInfo | null;
   setUser: (user: UserInfo | null) => void;
+  items: Array<Items>;
 }
 export function getUser(): UserInfo{
   const user : UserInfo = JSON.parse(localStorage?.getItem('user') || "{}") as UserInfo ;
@@ -30,16 +38,33 @@ export function getUser(): UserInfo{
 }
 export const Context = createContext<ContextValue>({
   user: null,
-  setUser: () => {} 
+  setUser: () => {} ,
+  items: []
 });
 
 const AppContext = ({ children }: PropsWithChildren<{}>) => {
   const [user, setUser] = useState<UserInfo | null>(getUser());
+  const [items, setItems] = useState<Array<Items>>([]);
 
+  useEffect(()=>{
+    async function getAcceptableItems (){
+      try {
+        const allItems = await getAllItems();      
+        setItems(allItems.data);
+        console.log(allItems.data);
+        console.log(items);
+      } catch (error) {
+        
+      }
+      
+    }
+    getAcceptableItems();
+  },[])
 
   const value: ContextValue = {
     user,
-    setUser
+    setUser,
+    items
   };
 
   

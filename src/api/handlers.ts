@@ -1,7 +1,7 @@
 import axios, { AxiosResponse, Method } from "axios";
 import { AxiosError } from "axios";
 import { sendRequestWithAxios } from "./sendDataWithAxios";
-import { UserInfo } from "../context/UserDetails";
+import { Items, UserInfo } from "../context/UserDetails";
 
 export interface ResponseBody {
   status?: number;
@@ -338,6 +338,39 @@ export async function modifyUserPassword(token : string, data : any  ): Promise<
       return {
         status: error.response?.status || 500,
         message: error.response?.data?.message || error.response?.data?.error || "An error occurred",
+      };
+    }
+
+    // Handle other non-Axios errors here
+    return {
+      status: 500,
+      message: "An unknown error occurred",
+    };
+  }
+}
+
+export async function getAllItems(): Promise<ResponseBody> {
+  const method: Method = "GET";
+  try {
+    const response: AxiosResponse = await sendRequestWithAxios({
+      endpoint: '/items/getAllItems',
+      method,
+    });
+    let res: ResponseBody = {
+      status: response.status,
+      message: response.data.message,
+      data: response.data.data,
+    };
+
+    return res;
+  } catch (error: any) {
+    console.log(error);
+    
+    if (axios.isAxiosError(error)) {
+      // Handle Axios error 
+      return {
+        status: error.response?.status || 500,
+        message: error.response?.data?.error || "An error occurred",
       };
     }
 
