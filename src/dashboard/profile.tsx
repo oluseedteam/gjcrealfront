@@ -70,14 +70,12 @@ const Profile = (): JSX.Element => {
   };
   
   async function modify(key : string, value: string | File, formData : FormData | undefined = undefined ){
-    console.log('i was called!');
     if(!formData && !value)  {
       toast.error(`${key} cannot be empty!`);
       return false
     }
     try {
       const response : ResponseBody = await modifyInfo(formData,user?.accessToken as string,{[key] : value});
-      console.log(response);
       
       if(response.status == 201){
         let newUserInfo : UserInfo = response.data;
