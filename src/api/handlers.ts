@@ -313,3 +313,39 @@ export async function modifyInfo(token : string, data : any  ): Promise<Response
     };
   }
 }
+export async function modifyUserPassword(token : string, data : any  ): Promise<ResponseBody> {
+  const method: Method = "POST";
+  console.log(data);
+  
+  try {
+    const response: AxiosResponse = await sendRequestWithAxios({
+      endpoint: '/auth/changePassword',
+      method,
+      data,
+      token
+    });
+    console.log(response);
+    
+    let res: ResponseBody = {
+      status: response.status,
+      message: response.data.message,
+    };
+    return res;
+  } catch (error: any) {
+    console.log(error);
+    
+    if (axios.isAxiosError(error)) {
+      // Handle Axios error 
+      return {
+        status: error.response?.status || 500,
+        message: error.response?.data?.message || error.response?.data?.error || "An error occurred",
+      };
+    }
+
+    // Handle other non-Axios errors here
+    return {
+      status: 500,
+      message: "An unknown error occurred",
+    };
+  }
+}

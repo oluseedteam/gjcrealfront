@@ -8,7 +8,7 @@ import profileImg from "../assets/profileImg.png";
 import { useNavigate } from "react-router-dom";
 import { LanguageData } from "../data";
 import { Context, UserInfo, getUser } from "../context/UserDetails";
-import { ResponseBody, modifyInfo } from "../api/handlers";
+import { ResponseBody, modifyInfo, modifyUserPassword } from "../api/handlers";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
@@ -24,6 +24,8 @@ type UpdateProps = {
 const Profile = (): JSX.Element => {
   const [values, setValues] = useState<values>({});
   const [loggedIn, setLoggedIn] = useState<Boolean>(getUser().loggedIn || false);
+  const [oldPassword, setOldPassword] = useState<string | undefined>('');
+  const [newPassword, setNewPassword] = useState<string | undefined>('');
   const contextValue = useContext(Context);
   const { user, setUser } = contextValue;
   const navigate = useNavigate();
@@ -72,7 +74,7 @@ const Profile = (): JSX.Element => {
       return false
     }
     try {
-      const response : ResponseBody = await modifyInfo(user?.accessToken as string, {[key] : value});
+      const response : ResponseBody = await modifyInfo(user?.accessToken as string,{[key] : value});
       console.log(response);
       
       if(response.status == 201){
@@ -82,6 +84,25 @@ const Profile = (): JSX.Element => {
         newUserInfo.loggedIn = user?.loggedIn;
         localStorage.setItem('user',JSON.stringify(newUserInfo));
         setUser(newUserInfo);
+        toast.success(`Success!`);
+        return true
+      }else{
+        toast.error(response.message);
+        return false
+      }
+      
+    } catch (error) {
+      console.log(error);
+      return false
+    }
+  }
+  async function modifyPassword(data: any = {}){
+    console.log('i was called!');
+    try {
+      const response : ResponseBody = await modifyUserPassword(user?.accessToken as string, data);
+      console.log(response);
+      
+      if(response.status == 200){
         toast.success(`Success!`);
         return true
       }else{
@@ -214,29 +235,29 @@ const Profile = (): JSX.Element => {
                 <p className="my-3">change Password</p>
               </div>
               <div className="flex-col flex-1 w-full  flex ">
-                <InputComponent
-                  _style="  border-[1px] rounded-md  shadow-none p-3 border-[#C2C2C2]"
-                  values={values}
-                  setValues={setValues}
-                  name="passsword"
-                  type="password"
-                  label=""
-                  placeholder="Old Password"
-                />
-                <InputComponent
-                  _style="  border-[1px] rounded-md  shadow-none p-3 border-[#C2C2C2]"
-                  values={values}
-                  setValues={setValues}
-                  name="passsword"
-                  type="password"
-                  label=""
-                  placeholder="New Password"
-                />
-                <ButtonComponent
-                  _style="px-3 self-start"
-                  type="dark"
-                  title="Save Changes"
-                />
+                <div className="flex my-3 flex-col">
+                  <input type="password" className="  border-[1px] rounded-md  shadow-none p-3 border-[#C2C2C2] text-sm outline-none p-2 shadow-md" value={oldPassword} onChange={(e)=> setOldPassword(e.currentTarget.value)} placeholder="old password"/>
+                </div>
+                <div className="flex my-3 flex-col">
+                  <input type="password" className="  border-[1px] rounded-md  shadow-none p-3 border-[#C2C2C2] text-sm outline-none p-2 shadow-md" value={newPassword} onChange={(e)=> setNewPassword(e.currentTarget.value)} placeholder="new password"/>
+                </div>
+                <button
+                  className={`bg-primary text-white font-light text-base text-light font-gsans-light px-5 py-2 rounded-md px-3 self-start`}
+                  onClick={(e)=> {
+                    e.preventDefault();
+                    if(!oldPassword) return toast.error('old password can not be empty');
+                    if(!newPassword) return toast.error('new password can not be empty');
+                    let data = {
+                      oldPassword,
+                      newPassword
+                    }
+                    modifyPassword(data);
+                    setOldPassword('');
+                    setNewPassword('');
+                  }}
+                  >
+                  Save Changes
+                </button>
               </div>
             </form>
             <form className="flex md:flex-row flex-col md:items-center gap-1  md:gap-5 justify-between">
