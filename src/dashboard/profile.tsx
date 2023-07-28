@@ -26,6 +26,7 @@ const Profile = (): JSX.Element => {
   const [loggedIn, setLoggedIn] = useState<Boolean>(getUser().loggedIn || false);
   const [oldPassword, setOldPassword] = useState<string | undefined>('');
   const [newPassword, setNewPassword] = useState<string | undefined>('');
+  const [language, setLanguage] = useState<string | undefined>('english');
   const contextValue = useContext(Context);
   const { user, setUser } = contextValue;
   const navigate = useNavigate();
@@ -271,20 +272,29 @@ const Profile = (): JSX.Element => {
                 </p>
               </div>
               <div className="flex-col flex-1 w-full  flex ">
-                <SelectComponent
-                  _style="  border-[1px] rounded-md  shadow-none p-3 border-[#C2C2C2]"
-                  values={values}
-                  setValues={setValues}
-                  name="language"
-                  options={LanguageData}
-                  label=""
-                  placeholder="New Password"
-                />
-                <ButtonComponent
-                  _style="px-3 self-start"
-                  type="dark"
-                  title="Save Changes"
-                />
+              <div className="flex my-3 flex-col">
+                <label className="pb-3 text-sm" htmlFor={'language'}>
+                  
+                </label>
+                <select
+                  className={`  border-[1px] rounded-md  shadow-none p-3 border-[#C2C2C2] text-sm outline-none p-3 shadow-md`}
+                  name={'language'}
+                  onChange={(e)=> setLanguage(e.currentTarget.value)}
+                >
+                  <option value="">Select a language</option>
+                  <option value='english'>English</option>
+                  <option value='french'>French</option>
+                </select>
+              </div>
+              <button
+                  className={`bg-primary text-white font-light text-base text-light font-gsans-light px-5 py-2 rounded-md px-3 self-start`}
+                  onClick={(e)=> {
+                    e.preventDefault();
+                    modify("language", language as string);
+                  }}
+                  >
+                  Save Changes
+                </button>
               </div>
             </form>
           </div>
