@@ -11,7 +11,7 @@ import { Context, UserInfo, getUser } from "../context/UserDetails";
 const Bookings = (): JSX.Element => {
   const [loggedIn, setLoggedIn] = useState<Boolean>(getUser().loggedIn || false);
   const contextValue = useContext(Context);
-  const { user, setUser } = contextValue;
+  const { user, setUser, items } = contextValue;
   const navigate = useNavigate();
   useEffect(()=>{
     if (!loggedIn) {
@@ -94,7 +94,7 @@ const Bookings = (): JSX.Element => {
       {loggedIn && 
       <Layout text="Bookings" user={user as UserInfo}>
         <section>
-          <OverviewComponent user={user}/>
+          <OverviewComponent user={user} items={items}/>
           <nav className="grid md:grid-cols-5 grid-cols-2 md:gap-5 gap-3 my-10">
             {buttonStates.map((data, index) => {
               return (

@@ -3,7 +3,7 @@ import Layout from "./common/layout";
 
 import { InputComponent, SelectComponent } from "../components/Tags/input";
 import { ButtonComponent } from "../components/Tags/button";
-import { useState } from "react";
+import { useState, useContext } from "react";
 import { useModal } from "../context/modal";
 
 import { WasteComponent } from "../components/wasteComponent";
@@ -12,6 +12,7 @@ import { DoneComponent } from "./subModal";
 
 import { WastesData } from "../data";
 import { useNavigate } from "react-router";
+import { Context } from "../context/UserDetails";
 
 type valueProps = {
   [key: string]: string;
@@ -19,6 +20,8 @@ type valueProps = {
 
 const Review: React.FC<modalProps> = ({ open, name, text }): JSX.Element => {
   const { initialState, setModalToggle } = useModal();
+  const contextValue = useContext(Context);
+  const { user, setUser, items } = contextValue;
   const navigate = useNavigate();
 
   const [action, setAction] = useState<boolean>(false);
@@ -48,6 +51,7 @@ const Review: React.FC<modalProps> = ({ open, name, text }): JSX.Element => {
         </h2>
         <WasteComponent
           Data={WastesData.slice(3, 5)}
+          items={items}
           _style="grid lg:grid-cols-4 my-2 gap-3 md:grid-cols-3 grid-cols-2"
         />
         <form>

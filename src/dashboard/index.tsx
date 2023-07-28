@@ -8,7 +8,7 @@ const Index = (): JSX.Element => {
   const [loggedIn, setLoggedIn] = useState<Boolean>(getUser().loggedIn || false);
   const navigate = useNavigate();
   const contextValue = useContext(Context);
-  const { user, setUser } = contextValue;
+  const { user, setUser, items } = contextValue;
   useEffect(()=>{
     if (!loggedIn) {
       navigate('/');
@@ -22,7 +22,7 @@ const Index = (): JSX.Element => {
           Convert your waste to money & tack your waste record
         </p>
         <h1 className="text-dark text-xl my-3 font-bold">Total Overview</h1>
-        <OverviewComponent user={user}/>
+        <OverviewComponent user={user} items={items}/>
         <Charts user={user}/>
       </main>
     </Layout>

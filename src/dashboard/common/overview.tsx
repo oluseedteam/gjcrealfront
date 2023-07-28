@@ -3,10 +3,10 @@ import overviewBg from "../../assets/overviewBg.png";
 import credit from "../../assets/vector1.png";
 import debit from "../../assets/vector2.png";
 import { useState, useEffect } from "react";
-import { UserInfo } from "../../context/UserDetails";
+import { Items, UserInfo } from "../../context/UserDetails";
 import { ResponseBody, getDashboardStats, getGrowthStats } from "../../api/handlers";
 import { useNavigate } from "react-router";
-export const OverviewComponent : React.FC<{user : UserInfo | null }> = ({user}): JSX.Element => {
+export const OverviewComponent : React.FC<{user : UserInfo | null, items: Array<Items> }> = ({user}): JSX.Element => {
   const navigate = useNavigate();
   const [data, setData] = useState([
     {
