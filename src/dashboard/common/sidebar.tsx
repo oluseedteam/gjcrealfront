@@ -21,15 +21,20 @@ const Links = () => {
 
   const renderLinks = SidebarLinks.map((data, index) => {
     return (
-      <NavLink
-        key={data.name}
-        className={`text-xl flex items-center gap-3 p-3 w-full rounded-s-xl ${
-          data.path == path ? linkState.active : linkState.inactive
-        } `}
-        to={data.path}
-      >
-        {icons[index]} <li className="list-none ">{data.name}</li>
-      </NavLink>
+      <div onClick={(e)=>{
+        if(data.path == '/login') {
+          e.preventDefault()        
+        localStorage.removeItem('user')}}}>
+        <NavLink
+          key={data.name}
+          className={`text-xl flex items-center gap-3 p-3 w-full rounded-s-xl ${
+            data.path == path ? linkState.active : linkState.inactive
+          } `}
+          to={data.path}
+        >
+          {icons[index]} <li className="list-none ">{data.name}</li>
+        </NavLink>
+      </div>
     );
   });
 
