@@ -27,6 +27,7 @@ const Profile = (): JSX.Element => {
   const [oldPassword, setOldPassword] = useState<string | undefined>('');
   const [newPassword, setNewPassword] = useState<string | undefined>('');
   const [language, setLanguage] = useState<string | undefined>('english');
+  const [imageFile, setImageFile] = useState<string | File >('');
   const contextValue = useContext(Context);
   const { user, setUser } = contextValue;
   const navigate = useNavigate();
@@ -68,14 +69,14 @@ const Profile = (): JSX.Element => {
     );
   };
   
-  async function modify(key : string, value: string){
+  async function modify(key : string, value: string | File, formData : FormData | undefined = undefined ){
     console.log('i was called!');
-    if(!value)  {
+    if(!formData && !value)  {
       toast.error(`${key} cannot be empty!`);
       return false
     }
     try {
-      const response : ResponseBody = await modifyInfo(user?.accessToken as string,{[key] : value});
+      const response : ResponseBody = await modifyInfo(formData,user?.accessToken as string,{[key] : value});
       console.log(response);
       
       if(response.status == 201){
@@ -134,6 +135,17 @@ const Profile = (): JSX.Element => {
                 type="file"
                 id="profile_image"
                 name="profile_image"
+                accept="image/*"
+                onChange={(e) => {
+                   console.log(e.currentTarget.files);
+                  if(e.currentTarget.files && e.currentTarget.files?.length > 0){
+                    console.log(e.currentTarget.files[0]);
+                    
+                    const formData = new FormData();
+                    formData.append('photo', e.currentTarget.files[0]);
+                    modify('','', formData);
+                  }
+                }}
               />
             </div>
             <h1 className="md:text-2xl text-xl font-light-font-gsans-light">

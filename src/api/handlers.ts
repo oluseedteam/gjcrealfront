@@ -261,15 +261,16 @@ export async function getUserMonthlyBookingOverview(token: string): Promise<Resp
   }
 }
 
-export async function modifyInfo(token : string, data : any  ): Promise<ResponseBody> {
+export async function modifyInfo(FormData : FormData | undefined, token : string, data : any = {}  ): Promise<ResponseBody> {
   const method: Method = "POST";
   console.log(data);
+  console.log(FormData);
   
   try {
     const response: AxiosResponse = await sendRequestWithAxios({
       endpoint: '/users/modifyUserInfo',
       method,
-      data,
+      data : FormData || data,
       token
     });
     
