@@ -7,13 +7,14 @@ import { ButtonComponent } from "../components/Tags/button";
 import danger from "../assets/danger.png";
 import mask from "../assets/mask.png";
 import { Context } from "../context/UserDetails";
+import { ButtonType } from "../data";
 export const CancelComponent: React.FC<{
   open: boolean;
   setOpen: React.Dispatch<React.SetStateAction<boolean>>;
 }> = ({ open, setOpen }): JSX.Element => {
   const { initialState, setModalToggle } = useModal();
   const contextValue = useContext(Context);
-  const { setSelectedItems } = contextValue;
+  const { user, locations,values, setValues, setSelectedItems } = contextValue;
 
   const CloseActiveModal = () => {
     setModalToggle(initialState);
@@ -49,21 +50,40 @@ export const DoneComponent: React.FC<{
   open: boolean;
   setOpen: React.Dispatch<React.SetStateAction<boolean>>;
 }> = ({ open, setOpen }): JSX.Element => {
+  const contextValue = useContext(Context);
+  const { user, locations,values, setValues, setSelectedItems } = contextValue;
+
+  function convertTo12HourFormat(time24 : string) {
+    const [hours24, minutes] = time24.split(":").map(Number);
+    let hours12 = hours24 % 12 || 12; // Convert to 12-hour format and handle midnight (00:00)
+    const meridiem = hours24 >= 12 ? "PM" : "AM";
+  
+    return `${hours12?.toString()?.padStart(2, "0")}:${minutes?.toString()?.padStart(2, "0")} ${meridiem}`;
+  }
   return (
     <SubLayout type="done" open={open} setOpen={setOpen}>
       <div className="flex flex-col justify-center items-center text-center  gap-5">
         <img className="w-44" src={mask} alt="done " />
         <h1 className="text-xl">
-          Hey Ben! we have received your booking & your{" "}
-          <strong> Booking Id: 23457</strong> ,we will be at your place
-          <strong> 22-04-2023 </strong> around <strong>4:00pm - 5:00pm</strong>
+          Hey {values?.firstName}! we have received your booking & your
+          <strong> Booking Id: {values?.bookingId}</strong> ,we will be at your place on
+          <strong> {values?.pickUpDate}</strong> around <strong>{convertTo12HourFormat(values?.pickUpTimeOne)} - {convertTo12HourFormat(values?.pickUpTimeTwo)}</strong>
         </h1>
-        <ButtonComponent
-          _style=" w-40"
-          type="dark"
-          title="Done"
-          clickHandler={() => setOpen(false)}
-        />
+        <button
+              className={`${ButtonType['dark']}} font-light text-base text-light font-gsans-light px-5 py-2 rounded-md w-40`}
+          onClick={()=>{
+            values.firstName = user?.fullName as string;
+            values.email =  user?.email as string;
+            values.phone = '';
+            values.address = "";
+            values.pickUpDate = "";
+            values.pickUpTimeOne =  '';
+            values.pickUpTimeTwo =  '';
+            setOpen(false)
+          }}
+        >
+          Done
+        </button>
       </div>
     </SubLayout>
   );

@@ -10,10 +10,13 @@ import { WasteComponent } from "../components/wasteComponent";
 
 import { DoneComponent } from "./subModal";
 
-import { WastesData } from "../data";
+import { ButtonType, WastesData } from "../data";
 import { useNavigate } from "react-router";
 import { Context } from "../context/UserDetails";
+import { createNewBooking } from "../api/handlers";
 
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 type valueProps = {
   [key: string]: string;
 };
@@ -21,10 +24,10 @@ type valueProps = {
 const Review: React.FC<modalProps> = ({ open, name, text }): JSX.Element => {
   const { initialState, setModalToggle } = useModal();
   const contextValue = useContext(Context);
-  const { user, setUser, items, selectedItems, values, setValues,locations } = contextValue;
+  const { user, setUser, items, selectedItems, setSelectedItems, values, setValues,locations } = contextValue;
   const navigate = useNavigate();
-
   const [action, setAction] = useState<boolean>(false);
+  const [loading, setLoading] = useState<boolean>(false);
 
   const handleSubmit = (e: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
     e.preventDefault();
@@ -33,6 +36,35 @@ const Review: React.FC<modalProps> = ({ open, name, text }): JSX.Element => {
     navigate("/dashboard/bookings");
   };
 
+  const createBooking = async () =>{
+    try {
+      setLoading(true);
+      const response= await createNewBooking(user?.accessToken as string, {
+        items : selectedItems.map(i => i.id),
+        additionalPhone : values?.phone,
+        pickUpAddress : values?.address,
+        pickUpLocation : values?.location,
+        pickUpDate : values?.pickUpDate,
+        pickUpTimeOne : `${values.pickUpDate}T${values?.pickUpTimeOne}`,
+        pickUpTimeTwo : `${values.pickUpDate}T${values?.pickUpTimeTwo}`,
+      } );
+      setLoading(false);
+      console.log(response);
+      
+      if(response.status == 201){
+        values.bookingId = response.data.bookingId;
+        setSelectedItems([]);
+        setModalToggle({ ...initialState, otpOpen: true });
+        setAction(true);
+        navigate("/dashboard/bookings");
+      }else{
+        toast.error(response.message);
+      }
+    } catch (error) {
+      setLoading(false);
+      console.log(error);
+    }
+  }
   return (
     <>
       <DoneComponent open={action} setOpen={setAction} />
@@ -113,7 +145,7 @@ const Review: React.FC<modalProps> = ({ open, name, text }): JSX.Element => {
               <input
                 className={`text-sm outline-none p-2 shadow-md`}
                 type='text'
-                value={locations.filter(i => i.id == values?.location)[0].name}
+                value={locations.filter(i => i.id == values?.location)[0]?.name}
                 name='location'
                 disabled
               />
@@ -143,14 +175,18 @@ const Review: React.FC<modalProps> = ({ open, name, text }): JSX.Element => {
             </div>
           </section>
           <div className="flex my-3 items-center justify-center">
-            <ButtonComponent
-              _style="w-48 font-gsans-light"
-              type="dark"
-              title="Submit"
-              clickHandler={handleSubmit}
-            />
+            <button
+              className={`${loading ? ButtonType['light'] : ButtonType['dark']} font-light text-base text-light font-gsans-light px-5 py-2 rounded-md ${loading && "not-allowed"}`}
+              onClick={(e)=> {
+                e.preventDefault()
+                if(!loading)createBooking();
+              }}
+            >
+              {loading ? "Loading..." : "Submit"}
+            </button>
           </div>
         </form>
+      <ToastContainer />
       </Layout>
     </>
   );

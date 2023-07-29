@@ -62,7 +62,7 @@ const Bookings = (): JSX.Element => {
         const response = await getAllBookings(user?.accessToken as string);
         
         if(response.status == 201){
-          setAllBookings(response.data);
+          setAllBookings(response.data?.reverse());
         }
       } catch (error) {
         console.log(error);
@@ -78,7 +78,7 @@ const Bookings = (): JSX.Element => {
         const response = await getAllPendingBookings(user?.accessToken as string);
         
         if(response.status == 201){
-          setAllPendingBookings(response.data);
+          setAllPendingBookings(response.data?.reverse());
         }
       } catch (error) {
         console.log(error);
@@ -94,7 +94,7 @@ const Bookings = (): JSX.Element => {
         const response = await getAllCancelledBookings(user?.accessToken as string);
         
         if(response.status == 201){
-          setAllCancelledBookings(response.data);
+          setAllCancelledBookings(response.data?.reverse());
         }
       } catch (error) {
         console.log(error);
@@ -110,7 +110,7 @@ const Bookings = (): JSX.Element => {
         const response = await getSuccessfulBookings(user?.accessToken as string);
         
         if(response.status == 201){
-          setAllSuccessfulBookings(response.data);
+          setAllSuccessfulBookings(response.data?.reverse());
         }
       } catch (error) {
         console.log(error);
@@ -126,7 +126,7 @@ const Bookings = (): JSX.Element => {
         const response = await getAllNewBookings(user?.accessToken as string);
         
         if(response.status == 201){
-          setAllNewBookings(response.data);
+          setAllNewBookings(response.data?.reverse());
         }
       } catch (error) {
         console.log(error);

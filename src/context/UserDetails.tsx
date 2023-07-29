@@ -88,7 +88,8 @@ const AppContext = ({ children }: PropsWithChildren<{}>) => {
     pickUpDate: "",
     pickUpTimeOne: '',
     pickUpTimeTwo: '',
-    location : ''
+    location : '',
+    bookingId : '',
   };
   const [values, setValues] = useState<valueProps>(bookingValues);
 
