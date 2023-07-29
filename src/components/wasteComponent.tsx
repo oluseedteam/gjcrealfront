@@ -25,6 +25,9 @@ export const WasteComponent = ({
             className={`bg-secondary    flex flex-col justify-between   cursor ${selectedItems.map(e => e.id).includes(id) && 'fade'}`}
             key={index}
             onClick={()=>{
+              console.log(_style);
+              
+              if(_style.includes('review')) return false
               if(selectedItems.map(e => e.id).includes(id)){
                 setSelectedItems(selectedItems.filter(d => d.id != id));
               }else{

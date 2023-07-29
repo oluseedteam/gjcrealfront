@@ -52,7 +52,7 @@ const Review: React.FC<modalProps> = ({ open, name, text }): JSX.Element => {
         <WasteComponent
           Data={WastesData.slice(3, 5)}
           items={selectedItems}
-          _style="grid lg:grid-cols-4 my-2 gap-3 md:grid-cols-3 grid-cols-2"
+          _style="grid lg:grid-cols-4 my-2 gap-3 md:grid-cols-3 grid-cols-2 review"
         />
         <form>
           <section>

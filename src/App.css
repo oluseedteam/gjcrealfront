@@ -130,3 +130,6 @@ body {
 .fade{
   opacity: 0.3;
 }
+.review .fade{
+  opacity: 1 !important;
+}
