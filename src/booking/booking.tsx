@@ -24,7 +24,43 @@ const Booking: React.FC<modalProps> = ({ open, name, text }): JSX.Element => {
     phone: user?.phone as string,
     phone2: "",
     address: "",
+    pickUpDate: "",
   };
+
+  const verifyValues = () =>{
+    if(!values.firstName){
+      toast.error("Invalid Full name")
+      return false
+    }
+    if(!values.email){
+      toast.error("Invalid Email")
+      return false
+    }
+    if(!values.phone2){
+      toast.error("Invalid Phone number")
+      return false
+    }
+    if(!values.address){
+      toast.error("Invalid Address")
+      return false
+    }
+    if(!pickUpTimeOne){
+      toast.error("Invalid Pickup time one")
+      return false
+    }
+    if(!pickUpTimeTwo){
+      toast.error("Invalid Pickup time two")
+      return false
+    }
+    if(!values.pickUpDate){
+      toast.error("Invalid Pickup date")
+      return false
+    }
+    if(!selectedLocation){
+      toast.error("Invalid Location")
+      return false
+    }
+  }
 
   const VerifyBooking = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
@@ -40,15 +76,16 @@ const Booking: React.FC<modalProps> = ({ open, name, text }): JSX.Element => {
   
     // Compare the two Date objects
     if (date1 < date2) {
-      console.log(-1);
-      
       return -1; // time1 is earlier than time2
     } else if (date1 > date2) {
-      console.log(1);
-
+      toast.error("Invalid pick up time")
+      setPickUpTimeOne("");
+      setPickUpTimeTwo("");
       return 1; // time1 is later than time2
     } else {
-      console.log(0);
+      toast.error("Invalid pick up time")
+      setPickUpTimeOne("");
+      setPickUpTimeTwo("");
       return 0; // time1 is equal to time2
     }
   }
@@ -165,7 +202,7 @@ const Booking: React.FC<modalProps> = ({ open, name, text }): JSX.Element => {
           </div>
           <div className="grid md:grid-cols-2 md:gap-10 gap-1">
             <InputComponent
-              name="phone"
+              name="pickUpDate"
               values={values}
               type="date"
               setValues={setValues}
@@ -178,12 +215,9 @@ const Booking: React.FC<modalProps> = ({ open, name, text }): JSX.Element => {
           className={`${ButtonType['dark']} font-light text-base text-light font-gsans-light px-5 py-2 rounded-md w-48 font-gsans-light`}
           onClick={(e) => {
             e.preventDefault();
-            if(compareTimes(pickUpTimeOne, pickUpTimeTwo) == 1){
-              toast.error("Invalid pick up time");
-              setPickUpTimeOne('');
-              setPickUpTimeTwo('');
-            }else{
+            if(verifyValues() || compareTimes(pickUpTimeOne, pickUpTimeTwo) == -1){
               setModalToggle({ ...initialState, reviewOpen: true });
+
             }
           }}
         >
