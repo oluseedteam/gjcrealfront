@@ -124,3 +124,9 @@ body {
 .not-allowed{
   cursor: not-allowed;
 }
+.cursor{
+  cursor: pointer;
+}
+.fade{
+  opacity: 0.3;
+}

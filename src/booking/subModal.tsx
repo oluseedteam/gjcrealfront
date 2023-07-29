@@ -1,4 +1,4 @@
-import React from "react";
+import React , {useContext} from "react";
 import SubLayout from "./common/subLayout";
 import { useModal } from "../context/modal";
 
@@ -6,15 +6,19 @@ import { ButtonComponent } from "../components/Tags/button";
 
 import danger from "../assets/danger.png";
 import mask from "../assets/mask.png";
+import { Context } from "../context/UserDetails";
 export const CancelComponent: React.FC<{
   open: boolean;
   setOpen: React.Dispatch<React.SetStateAction<boolean>>;
 }> = ({ open, setOpen }): JSX.Element => {
   const { initialState, setModalToggle } = useModal();
+  const contextValue = useContext(Context);
+  const { setSelectedItems } = contextValue;
 
   const CloseActiveModal = () => {
     setModalToggle(initialState);
     setOpen(false);
+    setSelectedItems([]);
   };
   return (
     <SubLayout open={open} setOpen={setOpen}>

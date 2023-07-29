@@ -43,7 +43,9 @@ interface ContextValue {
   user: UserInfo | null;
   setUser: (user: UserInfo | null) => void;
   items: Array<Items>;
-  locations:Array<Location>
+  locations:Array<Location>;
+  selectedItems: Array<Items>;
+  setSelectedItems: (selectedItems: Array<Items>) => void;
 }
 export function getUser(): UserInfo{
   const user : UserInfo = JSON.parse(localStorage?.getItem('user') || "{}") as UserInfo ;
@@ -60,13 +62,16 @@ export const Context = createContext<ContextValue>({
   user: null,
   setUser: () => {} ,
   items: [],
-  locations:[]
+  locations:[],
+  selectedItems : [],
+  setSelectedItems: () => {}
 });
 
 const AppContext = ({ children }: PropsWithChildren<{}>) => {
   const [user, setUser] = useState<UserInfo | null>(getUser());
   const [items, setItems] = useState<Array<Items>>([]);
   const [locations, setAllLocations] = useState<Array<Location>>([]);
+  const [selectedItems, setSelectedItems] = useState<Array<Items>>([]);
 
   useEffect(()=>{
     async function getAcceptableItems (){
@@ -97,7 +102,9 @@ const AppContext = ({ children }: PropsWithChildren<{}>) => {
     user,
     setUser,
     items,
-    locations
+    locations,
+    selectedItems,
+    setSelectedItems
   };
 
   

@@ -21,7 +21,7 @@ type valueProps = {
 const Review: React.FC<modalProps> = ({ open, name, text }): JSX.Element => {
   const { initialState, setModalToggle } = useModal();
   const contextValue = useContext(Context);
-  const { user, setUser, items } = contextValue;
+  const { user, setUser, items, selectedItems } = contextValue;
   const navigate = useNavigate();
 
   const [action, setAction] = useState<boolean>(false);
@@ -47,11 +47,11 @@ const Review: React.FC<modalProps> = ({ open, name, text }): JSX.Element => {
       <DoneComponent open={action} setOpen={setAction} />
       <Layout width="min-w-[60vw]" name={name} open={open} text={text}>
         <h2 className="text-primary tracking-wider text-base">
-          Selected pick Up waste item's
+          Selected pick Up waste items
         </h2>
         <WasteComponent
           Data={WastesData.slice(3, 5)}
-          items={items}
+          items={selectedItems}
           _style="grid lg:grid-cols-4 my-2 gap-3 md:grid-cols-3 grid-cols-2"
         />
         <form>
