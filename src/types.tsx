@@ -38,7 +38,7 @@ export type values = {
 };
 export interface inputProps<> {
   label: string;
-  type?: "text" | "password" | "email" | "number";
+  type?: "text" | "password" | "email" | "number" | 'date' | "time";
   values: values;
   name: string;
   placeholder?: string;
