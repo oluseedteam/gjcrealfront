@@ -9,6 +9,7 @@ export const InputComponent: React.FC<inputProps> = ({
   name,
   placeholder,
   _style,
+  disabled
 }): JSX.Element => {
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
     setValues({ ...values, [e.target.name]: e.target.value });
@@ -27,6 +28,7 @@ export const InputComponent: React.FC<inputProps> = ({
         placeholder={placeholder}
         value={values[name]}
         name={name}
+        disabled= {disabled}
       />
     </div>
   );

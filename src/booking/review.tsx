@@ -21,18 +21,10 @@ type valueProps = {
 const Review: React.FC<modalProps> = ({ open, name, text }): JSX.Element => {
   const { initialState, setModalToggle } = useModal();
   const contextValue = useContext(Context);
-  const { user, setUser, items, selectedItems } = contextValue;
+  const { user, setUser, items, selectedItems, values, setValues,locations } = contextValue;
   const navigate = useNavigate();
 
   const [action, setAction] = useState<boolean>(false);
-
-  const bookingValues = {
-    firstName: "Ajani Ben Dara",
-    email: "gjc@gmail.com",
-    phone: "08100000001",
-    phone2: "08100000001",
-    address: "Ikeja",
-  };
 
   const handleSubmit = (e: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
     e.preventDefault();
@@ -41,7 +33,6 @@ const Review: React.FC<modalProps> = ({ open, name, text }): JSX.Element => {
     navigate("/dashboard/bookings");
   };
 
-  const [values, setValues] = useState<valueProps>(bookingValues);
   return (
     <>
       <DoneComponent open={action} setOpen={setAction} />
@@ -65,6 +56,7 @@ const Review: React.FC<modalProps> = ({ open, name, text }): JSX.Element => {
                 values={values}
                 setValues={setValues}
                 label="Full Name"
+                disabled
               />
               <InputComponent
                 name="email"
@@ -72,21 +64,29 @@ const Review: React.FC<modalProps> = ({ open, name, text }): JSX.Element => {
                 values={values}
                 setValues={setValues}
                 label="Email Adress"
+                disabled
               />
             </div>
             <div className="grid md:grid-cols-2 md:gap-10 gap-1">
+              <div className="flex my-3 flex-col">
+              <label className="pb-3 text-sm" htmlFor='phone'>
+                Phone Number
+              </label>
+              <input
+                className='text-sm outline-none p-2 shadow-md'
+                type='text'
+                value={user?.phone}
+                disabled
+              />
+            </div>
+
               <InputComponent
                 name="phone"
-                values={values}
-                setValues={setValues}
-                label="Phone Number"
-              />
-              <InputComponent
-                name=" phone2"
-                type="number"
+                type="text"
                 values={values}
                 setValues={setValues}
                 label="Additional Phone Number"
+                disabled
               />
             </div>
             <h3 className="text-primary my-3 font-semibold text-sm">
@@ -103,29 +103,43 @@ const Review: React.FC<modalProps> = ({ open, name, text }): JSX.Element => {
                 values={values}
                 setValues={setValues}
                 label="Pick Up Address"
+                disabled
               />
-              <InputComponent
-                name="email"
-                type="email"
-                values={values}
-                setValues={setValues}
-                label="Area"
+              
+            <div className="flex my-3 flex-col">
+              <label className="pb-3 text-sm" htmlFor='Area'>
+                Area
+              </label>
+              <input
+                className={`text-sm outline-none p-2 shadow-md`}
+                type='text'
+                value={locations.filter(i => i.id == values?.location)[0].name}
+                name='location'
+                disabled
               />
+            </div>
             </div>
             <div className="grid md:grid-cols-2 md:gap-10 gap-1">
               <InputComponent
-                name="phone"
+                name="pickUpDate"
                 values={values}
+                type="date"
                 setValues={setValues}
-                label="Phone Number"
+                label="Pick Up Date"
+                disabled
               />
-              <InputComponent
-                name=" phone2"
-                type="number"
-                values={values}
-                setValues={setValues}
-                label="Additional Phone Number"
+              <div className="flex my-3 flex-col">
+              <label className="pb-3 text-sm" htmlFor='Area'>
+                Pick up time range
+              </label>
+              <input
+                className={`text-sm outline-none p-2 shadow-md`}
+                type='text'
+                value={`${values?.pickUpTimeOne} - ${values?.pickUpTimeTwo}`}
+                name='pick up time'
+                disabled
               />
+            </div>
             </div>
           </section>
           <div className="flex my-3 items-center justify-center">

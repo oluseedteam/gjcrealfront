@@ -9,23 +9,25 @@ import { Context } from "../context/UserDetails";
 import { ButtonType } from "../data";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-type valueProps = {
+export type valueProps = {
   [key: string]: string;
 };
 
 const Booking: React.FC<modalProps> = ({ open, name, text }): JSX.Element => {
   const { initialState, setModalToggle } = useModal();
   const contextValue = useContext(Context);
-  const { user, locations } = contextValue;
+  const { user, locations,values, setValues } = contextValue;
 
-  const bookingValues = {
-    firstName: user?.fullName as string,
-    email: user?.email as string,
-    phone: user?.phone as string,
-    phone2: "",
-    address: "",
-    pickUpDate: "",
-  };
+  // const bookingValues = {
+  //   firstName: user?.fullName as string,
+  //   email: user?.email as string,
+  //   phone: '',
+  //   phone2: "",
+  //   address: "",
+  //   pickUpDate: "",
+  //   pickUpTimeOne: '',
+  //   pickUpTimeTwo: ''
+  // };
 
   const verifyValues = () =>{
     if(!values.firstName){
@@ -36,7 +38,7 @@ const Booking: React.FC<modalProps> = ({ open, name, text }): JSX.Element => {
       toast.error("Invalid Email")
       return false
     }
-    if(!values.phone2){
+    if(!values.phone){
       toast.error("Invalid Phone number")
       return false
     }
@@ -91,13 +93,14 @@ const Booking: React.FC<modalProps> = ({ open, name, text }): JSX.Element => {
   }
   
 
-  const [values, setValues] = useState<valueProps>(bookingValues);
+  // const [values, setValues] = useState<valueProps>(bookingValues);
   const [selectedLocation, setSelectedLocation] = useState<string>('');
   const [pickUpTimeOne, setPickUpTimeOne] = useState<string>('');
   const [pickUpTimeTwo, setPickUpTimeTwo] = useState<string>('');
 
   useEffect(()=>{
-    setSelectedLocation(locations[0]?.id)
+    setSelectedLocation(locations[0]?.id);
+    values.location = locations[0]?.id;
   }, [locations])
   return (
     <Layout width="min-w-[60vw]" name={name} open={open} text={text}>
@@ -134,7 +137,7 @@ const Booking: React.FC<modalProps> = ({ open, name, text }): JSX.Element => {
               />
             </div>
             <InputComponent
-              name=" phone2"
+              name="phone"
               type="text"
               values={values}
               setValues={setValues}
@@ -164,7 +167,8 @@ const Booking: React.FC<modalProps> = ({ open, name, text }): JSX.Element => {
                   className='undefined text-sm outline-none p-2 shadow-md'
                   name='location'
                   onChange={(e)=>{
-                    setSelectedLocation(e.currentTarget.value)
+                    setSelectedLocation(e.currentTarget.value);
+                    values.location = e.currentTarget.value;
                   }}
                 >
                   {locations?.map((item,index) => (
@@ -177,28 +181,20 @@ const Booking: React.FC<modalProps> = ({ open, name, text }): JSX.Element => {
             Pickup time range is between pickup time one and pickup time two
           </h3>
           <div className="grid md:grid-cols-2 md:gap-10 gap-1">
-            <div className="flex my-3 flex-col">
-              <label className="pb-3 text-sm" htmlFor='pickUpTimeOne'>
-              PickUp Time One
-              </label>
-              <input
-                className={`text-sm outline-none p-2 shadow-md`}
-                type='time'
-                value={pickUpTimeOne}
-                onChange={(e) => setPickUpTimeOne(e.currentTarget.value)}
-              />
-            </div>
-            <div className="flex my-3 flex-col">
-              <label className="pb-3 text-sm" htmlFor='pickUpTimeOne'>
-              PickUp Time Two
-              </label>
-              <input
-                className={`text-sm outline-none p-2 shadow-md`}
-                type='time'
-                value={pickUpTimeTwo}
-                onChange={(e) => setPickUpTimeTwo(e.currentTarget.value)}
-              />
-            </div>
+            <InputComponent
+              name="pickUpTimeOne"
+              values={values}
+              setValues={setValues}
+              label="PickUp time one"
+              type="time"
+            />
+            <InputComponent
+              name="pickUpTimeTwo"
+              values={values}
+              setValues={setValues}
+              label="PickUp time two"
+              type="time"
+            />
           </div>
           <div className="grid md:grid-cols-2 md:gap-10 gap-1">
             <InputComponent
@@ -215,9 +211,8 @@ const Booking: React.FC<modalProps> = ({ open, name, text }): JSX.Element => {
           className={`${ButtonType['dark']} font-light text-base text-light font-gsans-light px-5 py-2 rounded-md w-48 font-gsans-light`}
           onClick={(e) => {
             e.preventDefault();
-            if(verifyValues() || compareTimes(pickUpTimeOne, pickUpTimeTwo) == -1){
+            if(verifyValues() || compareTimes(values.pickUpTimeOne, values.pickUpTimeTwo) == -1){
               setModalToggle({ ...initialState, reviewOpen: true });
-
             }
           }}
         >

@@ -1,5 +1,6 @@
 import React, { createContext, useState, PropsWithChildren, useEffect } from 'react';
 import { getAllItems, getAllLocations } from '../api/handlers';
+import { valueProps } from '../booking/booking';
 
 export type UserInfo = {
   id?: string;
@@ -46,7 +47,11 @@ interface ContextValue {
   locations:Array<Location>;
   selectedItems: Array<Items>;
   setSelectedItems: (selectedItems: Array<Items>) => void;
+  values: valueProps;
+  setValues:  React.Dispatch<React.SetStateAction<valueProps>>;
+
 }
+
 export function getUser(): UserInfo{
   const user : UserInfo = JSON.parse(localStorage?.getItem('user') || "{}") as UserInfo ;
   if( !user?.id || !user?.accessToken || !user?.fullName || !user?.photo || !user?.roles){
@@ -64,7 +69,9 @@ export const Context = createContext<ContextValue>({
   items: [],
   locations:[],
   selectedItems : [],
-  setSelectedItems: () => {}
+  setSelectedItems: () => {},
+  values : {},
+  setValues : () =>{}
 });
 
 const AppContext = ({ children }: PropsWithChildren<{}>) => {
@@ -72,6 +79,19 @@ const AppContext = ({ children }: PropsWithChildren<{}>) => {
   const [items, setItems] = useState<Array<Items>>([]);
   const [locations, setAllLocations] = useState<Array<Location>>([]);
   const [selectedItems, setSelectedItems] = useState<Array<Items>>([]);
+  const bookingValues = {
+    firstName: user?.fullName as string,
+    email: user?.email as string,
+    phone: '',
+    phone2: "",
+    address: "",
+    pickUpDate: "",
+    pickUpTimeOne: '',
+    pickUpTimeTwo: '',
+    location : ''
+  };
+  const [values, setValues] = useState<valueProps>(bookingValues);
+
 
   useEffect(()=>{
     async function getAcceptableItems (){
@@ -104,7 +124,9 @@ const AppContext = ({ children }: PropsWithChildren<{}>) => {
     items,
     locations,
     selectedItems,
-    setSelectedItems
+    setSelectedItems,
+    values,
+    setValues
   };
 
   

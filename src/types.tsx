@@ -44,6 +44,7 @@ export interface inputProps<> {
   placeholder?: string;
   setValues: React.Dispatch<React.SetStateAction<values>>;
   _style?: string;
+  disabled? : boolean
 }
 
 export type modalProps = {
