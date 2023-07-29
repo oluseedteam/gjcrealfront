@@ -1,7 +1,7 @@
 import axios, { AxiosResponse, Method } from "axios";
 import { AxiosError } from "axios";
 import { sendRequestWithAxios } from "./sendDataWithAxios";
-import { Items, UserInfo } from "../context/UserDetails";
+import { Booking, Items, UserInfo } from "../context/UserDetails";
 
 export interface ResponseBody {
   status?: number;
@@ -366,6 +366,222 @@ export async function getAllItems(): Promise<ResponseBody> {
   } catch (error: any) {
     console.log(error);
     
+    if (axios.isAxiosError(error)) {
+      // Handle Axios error 
+      return {
+        status: error.response?.status || 500,
+        message: error.response?.data?.error || "An error occurred",
+      };
+    }
+
+    // Handle other non-Axios errors here
+    return {
+      status: 500,
+      message: "An unknown error occurred",
+    };
+  }
+}
+
+export async function getAllBookings(token: string): Promise<ResponseBody> {
+  const method: Method = "GET";
+  try {
+    const response: AxiosResponse = await sendRequestWithAxios({
+      endpoint: '/booking/getAllUserBookings',
+      method,
+      token
+    });
+    let bookings : Array<Booking> =[];
+    if (response.status == 201) {
+      bookings = response.data.data;
+    }
+    let res: ResponseBody = {
+      status: response.status,
+      message: response.data.message,
+      data: bookings,
+    };
+
+    return res;
+  } catch (error: any) {
+    if (axios.isAxiosError(error)) {
+      // Handle Axios error 
+      return {
+        status: error.response?.status || 500,
+        message: error.response?.data?.error || "An error occurred",
+      };
+    }
+
+    // Handle other non-Axios errors here
+    return {
+      status: 500,
+      message: "An unknown error occurred",
+    };
+  }
+}
+
+export async function getSuccessfulBookings(token: string): Promise<ResponseBody> {
+  const method: Method = "GET";
+  try {
+    const response: AxiosResponse = await sendRequestWithAxios({
+      endpoint: '/booking/getAllSuccessfulBookings',
+      method,
+      token
+    });
+    let bookings : Array<Booking> =[];
+    if (response.status == 201) {
+      bookings = response.data.data;
+    }
+    let res: ResponseBody = {
+      status: response.status,
+      message: response.data.message,
+      data: bookings,
+    };
+
+    return res;
+  } catch (error: any) {
+    if (axios.isAxiosError(error)) {
+      // Handle Axios error 
+      return {
+        status: error.response?.status || 500,
+        message: error.response?.data?.error || "An error occurred",
+      };
+    }
+
+    // Handle other non-Axios errors here
+    return {
+      status: 500,
+      message: "An unknown error occurred",
+    };
+  }
+}
+
+export async function getAllPendingBookings(token: string): Promise<ResponseBody> {
+  const method: Method = "GET";
+  try {
+    const response: AxiosResponse = await sendRequestWithAxios({
+      endpoint: '/booking/getPendingBookings',
+      method,
+      token
+    });
+    let bookings : Array<Booking> =[];
+    if (response.status == 201) {
+      bookings = response.data.data;
+    }
+    let res: ResponseBody = {
+      status: response.status,
+      message: response.data.message,
+      data: bookings,
+    };
+
+    return res;
+  } catch (error: any) {
+    if (axios.isAxiosError(error)) {
+      // Handle Axios error 
+      return {
+        status: error.response?.status || 500,
+        message: error.response?.data?.error || "An error occurred",
+      };
+    }
+
+    // Handle other non-Axios errors here
+    return {
+      status: 500,
+      message: "An unknown error occurred",
+    };
+  }
+}
+
+export async function getAllCancelledBookings(token: string): Promise<ResponseBody> {
+  const method: Method = "GET";
+  try {
+    const response: AxiosResponse = await sendRequestWithAxios({
+      endpoint: '/booking/getAllCancelledBookings',
+      method,
+      token
+    });
+    let bookings : Array<Booking> =[];
+    if (response.status == 201) {
+      bookings = response.data.data;
+    }
+    let res: ResponseBody = {
+      status: response.status,
+      message: response.data.message,
+      data: bookings,
+    };
+
+    return res;
+  } catch (error: any) {
+    if (axios.isAxiosError(error)) {
+      // Handle Axios error 
+      return {
+        status: error.response?.status || 500,
+        message: error.response?.data?.error || "An error occurred",
+      };
+    }
+
+    // Handle other non-Axios errors here
+    return {
+      status: 500,
+      message: "An unknown error occurred",
+    };
+  }
+}
+
+export async function getAllNewBookings(token: string): Promise<ResponseBody> {
+  const method: Method = "GET";
+  try {
+    const response: AxiosResponse = await sendRequestWithAxios({
+      endpoint: '/booking/getAllNewBookings',
+      method,
+      token
+    });
+    let bookings : Array<Booking> =[];
+    if (response.status == 201) {
+      bookings = response.data.data;
+    }
+    let res: ResponseBody = {
+      status: response.status,
+      message: response.data.message,
+      data: bookings,
+    };
+
+    return res;
+  } catch (error: any) {
+    if (axios.isAxiosError(error)) {
+      // Handle Axios error 
+      return {
+        status: error.response?.status || 500,
+        message: error.response?.data?.error || "An error occurred",
+      };
+    }
+
+    // Handle other non-Axios errors here
+    return {
+      status: 500,
+      message: "An unknown error occurred",
+    };
+  }
+}
+
+export async function getAllLocations(token: string): Promise<ResponseBody> {
+  const method: Method = "GET";
+  try {
+    const response: AxiosResponse = await sendRequestWithAxios({
+      endpoint: '/locations/getAllLocations',
+      method,
+      token
+    });
+    let locations : Array<Location> =[];
+    if (response.status == 201) {
+      locations = response.data.data;
+    }
+    let res: ResponseBody = {
+      status: response.status,
+      message: response.data.message,
+      data: locations,
+    };
+
+    return res;
+  } catch (error: any) {
     if (axios.isAxiosError(error)) {
       // Handle Axios error 
       return {

@@ -1,5 +1,5 @@
 import React, { createContext, useState, PropsWithChildren, useEffect } from 'react';
-import { getAllItems } from '../api/handlers';
+import { getAllItems, getAllLocations } from '../api/handlers';
 
 export type UserInfo = {
   id?: string;
@@ -20,10 +20,30 @@ export type Items = {
   photo?: string;
 };
 
+export type Booking = {
+  id: string;
+  user: string;
+  items: Array<string>;
+  additionalPhone: string;
+  pickUpAddress: string;
+  pickUpLocation: string;
+  pickUpDate: string;
+  pickUpTime: string;
+  bookingDate: string;
+  status: string;
+  bookingId: number;
+};
+
+export type Location = {
+  id: string;
+  name: string;
+};
+
 interface ContextValue {
   user: UserInfo | null;
   setUser: (user: UserInfo | null) => void;
   items: Array<Items>;
+  locations:Array<Location>
 }
 export function getUser(): UserInfo{
   const user : UserInfo = JSON.parse(localStorage?.getItem('user') || "{}") as UserInfo ;
@@ -39,20 +59,20 @@ export function getUser(): UserInfo{
 export const Context = createContext<ContextValue>({
   user: null,
   setUser: () => {} ,
-  items: []
+  items: [],
+  locations:[]
 });
 
 const AppContext = ({ children }: PropsWithChildren<{}>) => {
   const [user, setUser] = useState<UserInfo | null>(getUser());
   const [items, setItems] = useState<Array<Items>>([]);
+  const [locations, setAllLocations] = useState<Array<Location>>([]);
 
   useEffect(()=>{
     async function getAcceptableItems (){
       try {
         const allItems = await getAllItems();      
         setItems(allItems.data);
-        console.log(allItems.data);
-        console.log(items);
       } catch (error) {
         
       }
@@ -61,10 +81,23 @@ const AppContext = ({ children }: PropsWithChildren<{}>) => {
     getAcceptableItems();
   },[])
 
+  useEffect(()=>{
+    async function getLocations (){
+      try {
+        const allItems = await getAllLocations(user?.accessToken as string);      
+        setAllLocations(allItems.data);
+      } catch (error) {
+        
+      }
+    }
+    getLocations();
+  },[])
+
   const value: ContextValue = {
     user,
     setUser,
-    items
+    items,
+    locations
   };
 
   

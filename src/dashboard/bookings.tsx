@@ -6,12 +6,18 @@ import { AllPickups, headerData, buttonStates } from "../data";
 import { useEffect, useState, useContext } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import { values } from "../types";
-import { Context, UserInfo, getUser } from "../context/UserDetails";
+import { Booking, Context, UserInfo, getUser } from "../context/UserDetails";
+import { getAllBookings, getAllCancelledBookings, getAllNewBookings, getAllPendingBookings, getSuccessfulBookings } from "../api/handlers";
 
 const Bookings = (): JSX.Element => {
   const [loggedIn, setLoggedIn] = useState<Boolean>(getUser().loggedIn || false);
   const contextValue = useContext(Context);
-  const { user, setUser, items } = contextValue;
+  const { user, setUser, items,locations } = contextValue;
+  const [allBookings, setAllBookings] = useState<Array<Booking>>([]);
+  const [allPendingBookings, setAllPendingBookings] = useState<Array<Booking>>([]);
+  const [allCancelledBookings, setAllCancelledBookings] = useState<Array<Booking>>([]);
+  const [allSuccessfulBookings, setAllSuccessfulBookings] = useState<Array<Booking>>([]);
+  const [allNewBookings, setAllNewBookings] = useState<Array<Booking>>([]);
   const navigate = useNavigate();
   useEffect(()=>{
     if (!loggedIn) {
@@ -19,7 +25,7 @@ const Bookings = (): JSX.Element => {
     }
   },[])
   const [status, setStatus] = useState("all");
-  const [contents, setContents] = useState<any[]>(AllPickups);
+  const [contents, setContents] = useState<Array<Booking>>([]);
   const statusColor: {
     [key: string]: string;
   } = {
@@ -40,10 +46,95 @@ const Bookings = (): JSX.Element => {
     return data;
   };
 
-  useEffect(() => {
-    const response = FilterData();
-    setContents(response);
-  }, [status]);
+  // useEffect(() => {
+  //   const response = FilterData();
+  //   setContents(response);
+  // }, [status]);
+
+  useEffect(()=>{
+    setContents(status == 'all' ? allBookings : status == 'pending' ? allPendingBookings : status == 'successful' ? allSuccessfulBookings : status == 'cancelled' ? allCancelledBookings : []); 
+  }, [allBookings,allCancelledBookings,allNewBookings, allPendingBookings, allSuccessfulBookings, status])
+
+  useEffect(()=>{
+    async function getAllPickUps() {
+      if(!user?.accessToken) return false
+      try {
+        const response = await getAllBookings(user?.accessToken as string);
+        
+        if(response.status == 201){
+          setAllBookings(response.data);
+        }
+      } catch (error) {
+        console.log(error);
+        
+      }
+    }
+    getAllPickUps();
+  },[])
+  useEffect(()=>{
+    async function getAllPendingPickUps() {
+      if(!user?.accessToken) return false
+      try {
+        const response = await getAllPendingBookings(user?.accessToken as string);
+        
+        if(response.status == 201){
+          setAllPendingBookings(response.data);
+        }
+      } catch (error) {
+        console.log(error);
+        
+      }
+    }
+    getAllPendingPickUps();
+  },[])
+  useEffect(()=>{
+    async function getAllCancelledPickUps() {
+      if(!user?.accessToken) return false
+      try {
+        const response = await getAllCancelledBookings(user?.accessToken as string);
+        
+        if(response.status == 201){
+          setAllCancelledBookings(response.data);
+        }
+      } catch (error) {
+        console.log(error);
+        
+      }
+    }
+    getAllCancelledPickUps();
+  },[])
+  useEffect(()=>{
+    async function getAllSuccessfulPickUps() {
+      if(!user?.accessToken) return false
+      try {
+        const response = await getSuccessfulBookings(user?.accessToken as string);
+        
+        if(response.status == 201){
+          setAllSuccessfulBookings(response.data);
+        }
+      } catch (error) {
+        console.log(error);
+        
+      }
+    }
+    getAllSuccessfulPickUps();
+  },[])
+  useEffect(()=>{
+    async function getAllNewPickUps() {
+      if(!user?.accessToken) return false
+      try {
+        const response = await getAllNewBookings(user?.accessToken as string);
+        
+        if(response.status == 201){
+          setAllNewBookings(response.data);
+        }
+      } catch (error) {
+        console.log(error);
+        
+      }
+    }
+    getAllNewPickUps();
+  },[])
 
   const renderData = contents.map((data, index) => {
     return (
@@ -58,25 +149,25 @@ const Bookings = (): JSX.Element => {
           style={{ whiteSpace: "nowrap" }}
           className="p-2 md:p-3 font-gsans-light font-medium"
         >
-          {data.bookingDate}
+          {data.bookingDate.substring(0,10)}
         </td>
         <td
           style={{ whiteSpace: "nowrap" }}
           className="p-2 md:p-3 font-gsans-light font-medium"
         >
-          {data.location}
+          {locations?.filter(i =>i?.id == data?.pickUpLocation)[0]?.name || ""}
         </td>
         <td
           style={{ whiteSpace: "nowrap" }}
           className="p-2 md:p-3 font-gsans-light font-medium"
         >
-          {data.phone}
+          {data.additionalPhone}
         </td>
         <td
           style={{ whiteSpace: "nowrap" }}
           className="p-2 md:p-3 font-gsans-light font-medium"
         >
-          {data.pickupDate}
+          {data.pickUpDate.substring(0,10)}
         </td>
         <td
           style={{ whiteSpace: "nowrap" }}
