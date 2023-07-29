@@ -6,7 +6,9 @@ import { ButtonComponent } from "../components/Tags/button";
 import { useState, useEffect, useContext } from "react";
 import { useModal } from "../context/modal";
 import { Context } from "../context/UserDetails";
-
+import { ButtonType } from "../data";
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 type valueProps = {
   [key: string]: string;
 };
@@ -28,11 +30,38 @@ const Booking: React.FC<modalProps> = ({ open, name, text }): JSX.Element => {
     e.preventDefault();
     setModalToggle({ ...initialState, reviewOpen: true });
   };
+  function compareTimes(time1 :string , time2 : string) {
+    const [hours1, minutes1] = time1.split(":").map(Number);
+    const [hours2, minutes2] = time2.split(":").map(Number);
+  
+    // Create Date objects with arbitrary dates but the specified time
+    const date1 = new Date(2000, 0, 1, hours1, minutes1);
+    const date2 = new Date(2000, 0, 1, hours2, minutes2);
+  
+    // Compare the two Date objects
+    if (date1 < date2) {
+      console.log(-1);
+      
+      return -1; // time1 is earlier than time2
+    } else if (date1 > date2) {
+      console.log(1);
+
+      return 1; // time1 is later than time2
+    } else {
+      console.log(0);
+      return 0; // time1 is equal to time2
+    }
+  }
+  
 
   const [values, setValues] = useState<valueProps>(bookingValues);
-  const [selectedLocation, setSelectedLocation] = useState<string>(locations[0].id);
+  const [selectedLocation, setSelectedLocation] = useState<string>('');
   const [pickUpTimeOne, setPickUpTimeOne] = useState<string>('');
   const [pickUpTimeTwo, setPickUpTimeTwo] = useState<string>('');
+
+  useEffect(()=>{
+    setSelectedLocation(locations[0]?.id)
+  }, [locations])
   return (
     <Layout width="min-w-[60vw]" name={name} open={open} text={text}>
       <form>
@@ -101,8 +130,8 @@ const Booking: React.FC<modalProps> = ({ open, name, text }): JSX.Element => {
                     setSelectedLocation(e.currentTarget.value)
                   }}
                 >
-                  {locations.map((item,index) => (
-                    <option value={item.id} key={index}>{item.name}</option>
+                  {locations?.map((item,index) => (
+                    <option value={item?.id} key={index}>{item?.name}</option>
                   ))}
                 </select>
               </div>
@@ -145,14 +174,24 @@ const Booking: React.FC<modalProps> = ({ open, name, text }): JSX.Element => {
           </div>
         </section>
         <div className="flex my-3 items-center justify-center">
-          <ButtonComponent
-            _style="w-48 font-gsans-light"
-            type="dark"
-            title="Verify Booking"
-            clickHandler={VerifyBooking}
-          />
+        <button
+          className={`${ButtonType['dark']} font-light text-base text-light font-gsans-light px-5 py-2 rounded-md w-48 font-gsans-light`}
+          onClick={(e) => {
+            e.preventDefault();
+            if(compareTimes(pickUpTimeOne, pickUpTimeTwo) == 1){
+              toast.error("Invalid pick up time");
+              setPickUpTimeOne('');
+              setPickUpTimeTwo('');
+            }else{
+              setModalToggle({ ...initialState, reviewOpen: true });
+            }
+          }}
+        >
+          Verify Booking
+        </button>
         </div>
       </form>
+      <ToastContainer />
     </Layout>
   );
 };
