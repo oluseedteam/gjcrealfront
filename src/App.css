@@ -133,3 +133,9 @@ body {
 .review .fade{
   opacity: 1 !important;
 }
+.user-photo-profile{
+  width: 200px;
+}
+.w-8, .relative img{
+  border-radius: 50% !important;
+}

@@ -126,7 +126,7 @@ const Profile = (): JSX.Element => {
                 className="absolute right-3 bottom-0"
                 htmlFor="profile_image"
               >
-                <img src={uploadBtn} alt="uploadBtn" />
+                <img src={uploadBtn} alt="uploadBtn" className="user-photo-profile"/>
               </label>
               <input
                 className="hidden"
