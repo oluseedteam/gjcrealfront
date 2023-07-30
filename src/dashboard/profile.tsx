@@ -15,7 +15,7 @@ import "react-toastify/dist/ReactToastify.css";
 type UpdateProps = {
   title: string;
   text: string;
-  name: string;
+  name: string; 
   values: values;
   setValues: React.Dispatch<React.SetStateAction<values>>;
 };
