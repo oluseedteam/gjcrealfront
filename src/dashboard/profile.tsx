@@ -135,9 +135,7 @@ const Profile = (): JSX.Element => {
                 name="profile_image"
                 accept="image/*"
                 onChange={(e) => {
-                   console.log(e.currentTarget.files);
                   if(e.currentTarget.files && e.currentTarget.files?.length > 0){
-                    console.log(e.currentTarget.files[0]);
                     
                     const formData = new FormData();
                     formData.append('photo', e.currentTarget.files[0]);

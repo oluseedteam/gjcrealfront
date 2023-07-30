@@ -145,7 +145,7 @@ const Review: React.FC<modalProps> = ({ open, name, text }): JSX.Element => {
               <input
                 className={`text-sm outline-none p-2 shadow-md`}
                 type='text'
-                value={locations.filter(i => i.id == values?.location)[0]?.name}
+                value={locations?.filter(i => i.id == values?.location)[0]?.name}
                 name='location'
                 disabled
               />

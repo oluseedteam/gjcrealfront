@@ -48,7 +48,7 @@ export async function loginHandler(email: string, password: string): Promise<Res
       // Handle Axios error 
       return {
         status: error.response?.status || 500,
-        message: error.response?.data?.error || "An error occurred",
+        message: error.response?.data?.message ||error.response?.data?.error || "An error occurred",
       };
     }
 

@@ -6,7 +6,7 @@ import { UserInfo } from "../context/UserDetails";
 
 const Charts : React.FC<{user : UserInfo | null }> = ({user}): JSX.Element => {
   const [barData,setBarData] = useState<Array<number>>([0,0,0,0]);
-  const [barCategories, setBarCategories] = useState<Array<string>>(['', '', '']);
+  const [barCategories, setBarCategories] = useState<Array<string>>([]);
   const [pieData,setPieData] = useState<Array<number>>([0,0,0,0]);
   const [pieCategories, setPieCategories] = useState<Array<string>>(['', '', '']);
 
@@ -15,8 +15,8 @@ const Charts : React.FC<{user : UserInfo | null }> = ({user}): JSX.Element => {
       try {
         const response : ResponseBody = await getCurrentMonthBookingStats(user?.accessToken as string);
         if(response.status == 201){
-          const values : Array<number> | any = Object.values(response.data).slice(1);
-          const keys : Array<string> | any = Object.keys(response.data).slice(1);
+          const values : Array<number> | any = Object.values(response?.data).slice(1) || [];
+          const keys : Array<string> | any = Object.keys(response?.data).slice(1) || [];
           setBarData(values);
           setBarCategories(keys);
         }
@@ -32,8 +32,9 @@ const Charts : React.FC<{user : UserInfo | null }> = ({user}): JSX.Element => {
       try {
         const response : ResponseBody = await getUserMonthlyBookingOverview(user?.accessToken as string);
         if(response.status == 201){
-          const values : Array<number> | any = Object.values(response.data);
-          const keys : Array<string> | any = Object.keys(response.data);
+          const values : Array<number> | any = Object.values(response?.data) ?? [0, 0, 0];
+          const keys : Array<string> | any = Object.keys(response?.data) ?? ["", "", ""];
+          
           setPieData(values)
           setPieCategories(keys)
         }

@@ -109,6 +109,7 @@ const AppContext = ({ children }: PropsWithChildren<{}>) => {
 
   useEffect(()=>{
     async function getLocations (){
+      if(!user?.accessToken) return false
       try {
         const allItems = await getAllLocations(user?.accessToken as string);      
         setAllLocations(allItems.data);
@@ -117,7 +118,7 @@ const AppContext = ({ children }: PropsWithChildren<{}>) => {
       }
     }
     getLocations();
-  },[])
+  },[user])
 
   const value: ContextValue = {
     user,
