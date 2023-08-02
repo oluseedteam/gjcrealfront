@@ -75,12 +75,12 @@ const PasswordReset = (): JSX.Element => {
                 </div>
                 <div className="my-5 gap-5 flex flex-col">
                     <button
-                    className={`${ButtonType[loading ? 'light' : 'dark']} font-light text-base text-light font-gsans-light px-5 py-2 rounded-md py-4`}
+                    className={`${loading && 'not-allowed'} ${ButtonType[loading ? 'light' : 'dark']} font-light text-base text-light font-gsans-light px-5 py-2 rounded-md py-4`}
                     onClick={(e)=>{
                       e.preventDefault();
                       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
                       if(emailRegex.test(email)){
-                        handleSubmit();
+                        !loading && handleSubmit();
                       }else{
                         toast.error("Enter a valid email");
                         setEmail('');
