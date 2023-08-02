@@ -15,6 +15,7 @@ import Profile from "../dashboard/profile";
 import Booking from "../dashboard/bookings";
 
 import ResetAuth from "../forms/reset";
+import PasswordReset from "../forms/passwordreset";
 
 const Routes = (): JSX.Element => {
   type routeProps = Array<{
@@ -52,6 +53,10 @@ const Routes = (): JSX.Element => {
     {
       path: "/reset",
       element: <ResetAuth />,
+    },
+    {
+      path: "/reset/:token",
+      element: <PasswordReset />,
     },
     
     {

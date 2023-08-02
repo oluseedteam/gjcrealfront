@@ -121,12 +121,12 @@ const Profile = (): JSX.Element => {
         <section>
           <div className="flex  my-3 justify-between">
             <div className="relative">
-              <img src={user?.photo} alt="profile image" />
+              <img src={user?.photo} alt="profile image" className="user-photo-profile"/>
               <label
                 className="absolute right-3 bottom-0"
                 htmlFor="profile_image"
               >
-                <img src={uploadBtn} alt="uploadBtn" className="user-photo-profile"/>
+                <img src={uploadBtn} alt="uploadBtn"/>
               </label>
               <input
                 className="hidden"
