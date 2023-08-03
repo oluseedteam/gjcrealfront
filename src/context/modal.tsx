@@ -12,6 +12,9 @@ type toggleProps = {
   otpOpen: boolean;
   openDetails : boolean;
   reviewOpen: boolean;
+  doneOpen?: boolean;
+  detailsModal?: boolean;
+  successText?:string
 };
 type modalContextProps = {
   modalToggle: toggleProps;
