@@ -7,6 +7,7 @@ import { useModal } from "../context/modal";
 import { WastesData } from "../data";
 import { Context } from "../context/UserDetails";
 
+
 const SelectWaste: React.FC<modalProps> = ({
   open,
   text,
