@@ -10,6 +10,7 @@ type toggleProps = {
   selectOpen: boolean;
   bookingOpen: boolean;
   otpOpen: boolean;
+  openDetails : boolean;
   reviewOpen: boolean;
 };
 type modalContextProps = {
@@ -23,6 +24,7 @@ const initialState = {
   bookingOpen: false,
   otpOpen: false,
   reviewOpen: false,
+  openDetails : false
 };
 const ModalContext = createContext<modalContextProps>({
   modalToggle: initialState,

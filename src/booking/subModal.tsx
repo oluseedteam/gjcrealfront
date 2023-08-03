@@ -46,6 +46,50 @@ export const CancelComponent: React.FC<{
   );
 };
 
+
+export const DeleteComponent: React.FC<{
+  open: boolean;
+  setOpen: React.Dispatch<React.SetStateAction<boolean>>;
+}> = ({ open, setOpen }): JSX.Element => {
+  const { initialState, setModalToggle } = useModal();
+  const contextValue = useContext(Context);
+  const { user, locations,values, setValues, setSelectedItems } = contextValue;
+
+  const CloseActiveModal = () => {
+    setModalToggle({...initialState, openDetails : false});
+    setOpen(false);
+    setSelectedItems([]);
+  };
+
+  const reOpen =()=> {
+    setModalToggle({...initialState, openDetails : true});
+    setOpen(false);
+  }
+  return (
+    <SubLayout open={open} setOpen={setOpen}>
+      <div className="flex items-center flex-col gap-5">
+        <img className="w-44" src={danger} alt="danger" />
+        <h1 className="text-dark text-center font-semibold text-xl">
+          Are you sure you want to cancel this booking?
+        </h1>
+        <div className="my-4 flex gap-3 items-center justify-between">
+          <ButtonComponent
+            _style="border-primary w-44 px-1 border-[1px]"
+            title="No, Dont't cancel"
+            clickHandler={reOpen}
+          />
+          <ButtonComponent
+            _style="border-primary w-44 px-1 border-[1px]"
+            type="dark"
+            title="Yes, cancel"
+            clickHandler={CloseActiveModal}
+          />
+        </div>
+      </div>
+    </SubLayout>
+  );
+};
+
 export const DoneComponent: React.FC<{
   open: boolean;
   setOpen: React.Dispatch<React.SetStateAction<boolean>>;

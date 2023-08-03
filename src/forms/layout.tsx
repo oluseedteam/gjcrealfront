@@ -47,15 +47,17 @@ const Layout: React.FC<layoutProp> = ({
             <span className="font-mono"> Go To Home</span>
           </NavLink>
         </section>
-        <section className="flex-1  flex flex-col md:items-center  md:px-20 justify-center ">
-          <div className="text-dark  md:p-10 p-4 rounded-2xl  bg-light">
+      <section className="flex-1">
+      <section className="  flex  items-center justify-center px-10 flex-col ">
+          <div className="text-dark  md:p-8 p-4 rounded-2xl  bg-light">
             <h2 className="text-dark text-2xl font-bold">{title}</h2>
             <p className="text-base capitalize text-lightXs ">{text}</p>{" "}
             <div className="my-6">
-              <h2 className="text-dark text-2xl font-bold">{subTitle}</h2>
+              <h2 className="text-dark text-xl font-bold">{subTitle}</h2>
               {children}
             </div>
           </div>
+      </section>
         </section>
       </motion.main>
     </>

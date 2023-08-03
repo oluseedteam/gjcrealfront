@@ -19,6 +19,8 @@ import { LogoComponent } from "../../common/logo";
 
 import { MobileSidebar } from "./sidebar";
 
+import BookingDetails from "../bookingDetails";
+
 import { AnimatePresence, motion } from "framer-motion";
 import { pageVariant, sidebarVariant, transition } from "../../variants";
 import { UserInfo } from "../../context/UserDetails";
@@ -57,6 +59,8 @@ const Layout: React.FC<layoutType> = ({
         open={modalToggle.reviewOpen}
         name="reviewOpen"
       />
+      <BookingDetails text="Booking Details"         open={modalToggle.openDetails}
+        name="openDetails" />
       <motion.main
         variants={pageVariant}
         initial="initial"

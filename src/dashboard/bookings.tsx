@@ -9,6 +9,9 @@ import { values } from "../types";
 import { Booking, Context, UserInfo, getUser } from "../context/UserDetails";
 import { getAllBookings, getAllCancelledBookings, getAllNewBookings, getAllPendingBookings, getSuccessfulBookings } from "../api/handlers";
 
+
+import { useModal } from "../context/modal";
+
 const Bookings = (): JSX.Element => {
   const [loggedIn, setLoggedIn] = useState<Boolean>(getUser().loggedIn || false);
   const contextValue = useContext(Context);
@@ -33,6 +36,8 @@ const Bookings = (): JSX.Element => {
     successful: "text-primary",
     cancelled: "text-red-600",
   };
+
+  const {setModalToggle, initialState, modalToggle} = useModal()
 
   const FilterData = (): any[] => {
     let data;
@@ -138,7 +143,7 @@ const Bookings = (): JSX.Element => {
 
   const renderData = contents.map((data, index) => {
     return (
-      <tr className="text-center border-b p-2 " key={index}>
+      <tr onClick={() => setModalToggle({...initialState, openDetails : true})} className="text-center cursor-pointer border-b p-2 " key={index}>
         <td
           style={{ whiteSpace: "nowrap" }}
           className="p-2 md:p-3 font-gsans-light font-medium"

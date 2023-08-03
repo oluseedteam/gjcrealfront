@@ -144,7 +144,7 @@ const Register = (): JSX.Element => {
             text={heading.text}
             subTitle={heading.subTitile}
           >
-            <Swiper className="max-w-[95vw] md:max-w-[35vw]" {...swiperProps}>
+            <Swiper   className="max-w-[95vw] md:max-w-[40vw]" {...swiperProps}>
               <SwiperSlide>
                 <form className="">
                   <InputComponent
