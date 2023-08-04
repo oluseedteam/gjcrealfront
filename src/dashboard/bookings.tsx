@@ -1,21 +1,18 @@
 import Layout from "./common/layout";
 import { OverviewComponent } from "./common/overview";
 import { ButtonComponent } from "../components/Tags/button";
-
 import { AllPickups, headerData, buttonStates } from "../data";
 import { useEffect, useState, useContext } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import { values } from "../types";
 import { Booking, Context, UserInfo, getUser } from "../context/UserDetails";
 import { getAllBookings, getAllCancelledBookings, getAllNewBookings, getAllPendingBookings, getSuccessfulBookings } from "../api/handlers";
-
-
 import { useModal } from "../context/modal";
 
 const Bookings = (): JSX.Element => {
   const [loggedIn, setLoggedIn] = useState<Boolean>(getUser().loggedIn || false);
   const contextValue = useContext(Context);
-  const { user, setUser, items,locations } = contextValue;
+  const { user, setUser, items,locations, setSelectedBooking, selectedBooking } = contextValue;
   const [allBookings, setAllBookings] = useState<Array<Booking>>([]);
   const [allPendingBookings, setAllPendingBookings] = useState<Array<Booking>>([]);
   const [allCancelledBookings, setAllCancelledBookings] = useState<Array<Booking>>([]);
@@ -39,26 +36,9 @@ const Bookings = (): JSX.Element => {
 
   const {setModalToggle, initialState, modalToggle} = useModal()
 
-  const FilterData = (): any[] => {
-    let data;
-    if (status == "all") data = AllPickups;
-    else {
-      data = AllPickups.filter((data, index) => {
-        return data.status.trim() == status;
-      });
-    }
-
-    return data;
-  };
-
-  // useEffect(() => {
-  //   const response = FilterData();
-  //   setContents(response);
-  // }, [status]);
-
   useEffect(()=>{
     setContents(status == 'all' ? allBookings : status == 'pending' ? allPendingBookings : status == 'successful' ? allSuccessfulBookings : status == 'cancelled' ? allCancelledBookings : []); 
-  }, [allBookings,allCancelledBookings,allNewBookings, allPendingBookings, allSuccessfulBookings, status])
+  }, [allBookings,allCancelledBookings,allNewBookings, allPendingBookings, allSuccessfulBookings, status,modalToggle])
 
   useEffect(()=>{
     async function getAllPickUps() {
@@ -75,7 +55,7 @@ const Bookings = (): JSX.Element => {
       }
     }
     getAllPickUps();
-  },[])
+  },[selectedBooking,modalToggle])
   useEffect(()=>{
     async function getAllPendingPickUps() {
       if(!user?.accessToken) return false
@@ -91,7 +71,7 @@ const Bookings = (): JSX.Element => {
       }
     }
     getAllPendingPickUps();
-  },[])
+  },[selectedBooking,modalToggle])
   useEffect(()=>{
     async function getAllCancelledPickUps() {
       if(!user?.accessToken) return false
@@ -107,7 +87,7 @@ const Bookings = (): JSX.Element => {
       }
     }
     getAllCancelledPickUps();
-  },[])
+  },[selectedBooking,modalToggle])
   useEffect(()=>{
     async function getAllSuccessfulPickUps() {
       if(!user?.accessToken) return false
@@ -123,7 +103,7 @@ const Bookings = (): JSX.Element => {
       }
     }
     getAllSuccessfulPickUps();
-  },[])
+  },[selectedBooking,modalToggle])
   useEffect(()=>{
     async function getAllNewPickUps() {
       if(!user?.accessToken) return false
@@ -139,11 +119,15 @@ const Bookings = (): JSX.Element => {
       }
     }
     getAllNewPickUps();
-  },[])
+  },[selectedBooking,modalToggle])
 
   const renderData = contents.map((data, index) => {
     return (
-      <tr onClick={() => setModalToggle({...initialState, openDetails : true})} className="text-center cursor-pointer border-b p-2 " key={index}>
+      <tr onClick={() => {
+        setSelectedBooking(data);
+        setModalToggle({...initialState, openDetails : true})
+        }} 
+        className="text-center cursor-pointer border-b p-2 " key={index}>
         <td
           style={{ whiteSpace: "nowrap" }}
           className="p-2 md:p-3 font-gsans-light font-medium"

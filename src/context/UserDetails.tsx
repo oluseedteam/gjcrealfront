@@ -47,6 +47,8 @@ interface ContextValue {
   locations:Array<Location>;
   selectedItems: Array<Items>;
   setSelectedItems: (selectedItems: Array<Items>) => void;
+  selectedBooking: Booking | null;
+  setSelectedBooking: (selectedBooking: Booking) => void;
   values: valueProps;
   setValues:  React.Dispatch<React.SetStateAction<valueProps>>;
 
@@ -70,6 +72,8 @@ export const Context = createContext<ContextValue>({
   locations:[],
   selectedItems : [],
   setSelectedItems: () => {},
+  selectedBooking : null,
+  setSelectedBooking: () => {},
   values : {},
   setValues : () =>{}
 });
@@ -79,6 +83,7 @@ const AppContext = ({ children }: PropsWithChildren<{}>) => {
   const [items, setItems] = useState<Array<Items>>([]);
   const [locations, setAllLocations] = useState<Array<Location>>([]);
   const [selectedItems, setSelectedItems] = useState<Array<Items>>([]);
+  const [selectedBooking, setSelectedBooking] = useState<Booking | null>(null);
   const bookingValues = {
     firstName: user?.fullName as string,
     email: user?.email as string,
@@ -128,7 +133,9 @@ const AppContext = ({ children }: PropsWithChildren<{}>) => {
     selectedItems,
     setSelectedItems,
     values,
-    setValues
+    setValues,
+    selectedBooking,
+    setSelectedBooking
   };
 
   

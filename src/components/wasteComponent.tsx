@@ -7,11 +7,13 @@ export const WasteComponent = ({
   // _style = "grid lg:grid-cols-4 bg-red-500 place-items-center  items-center justify-center mx-auto md:grid-cols-3 grid-cols-2",
   _style = "md:flex grid grid-cols-2 flex-wrap items-center gap-10 md:justify-center",
   Data = WastesData,
-  items = []
+  items = [],
+  click = true
 }: {
   _style?: string;
   Data?: Array<values>;
-  items : Array<Items>
+  items : Array<Items>;
+  click? : boolean
 }): JSX.Element => {
   
   const contextValue = useContext(Context);
@@ -25,6 +27,7 @@ export const WasteComponent = ({
             className={`bg-secondary    flex flex-col justify-between   cursor ${selectedItems.map(e => e.id).includes(id) && 'fade'}`}
             key={index}
             onClick={()=>{
+              if(!click) return false;
               if(_style.includes('review')) return false
               if(selectedItems.map(e => e.id).includes(id)){
                 setSelectedItems(selectedItems.filter(d => d.id != id));
