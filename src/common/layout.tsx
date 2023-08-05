@@ -34,7 +34,7 @@ const Layout = ({
       <div className="fixed z-50 right-0 top-3/4 ">
         <a
           target="_blank"
-          href={`https://api.whatsapp.com/send?phone=+2347065911838&text=${encodedText}
+          href={`https://api.whatsapp.com/send?phone=+2348038551338&text=${encodedText}
        `}
         >
           <img src={chat} className="w-16" alt="whatsapp icon" />

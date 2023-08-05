@@ -50,7 +50,7 @@ const About = (): JSX.Element => {
           })}
         </SubLayout>
 
-        <Team />
+        {/* <Team /> */}
         <Partners />
         <Band />
       </Layout>}

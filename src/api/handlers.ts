@@ -652,7 +652,7 @@ export async function requestResetToken(data: any): Promise<ResponseBody> {
       // Handle Axios error 
       return {
         status: error.response?.status || 500,
-        message: error.response?.data?.error || "An error occurred",
+        message: error.response?.data?.message || error.response?.data?.error || "An error occurred",
       };
     }
 
