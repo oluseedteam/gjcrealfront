@@ -137,3 +137,7 @@ body {
   width: 200px;
   border-radius: 50% !important;
 }
+.wa-icon{
+  position: fixed;
+  top: 90% !important;
+}

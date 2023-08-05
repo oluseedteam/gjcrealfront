@@ -31,7 +31,7 @@ const Layout = ({
     >
       <Header Component={SectionComponent} />
 
-      <div className="fixed z-50 right-0 top-3/4 ">
+      <div className="fixed z-50 right-0 top-3/4 wa-icon">
         <a
           target="_blank"
           href={`https://api.whatsapp.com/send?phone=+2348038551338&text=${encodedText}
