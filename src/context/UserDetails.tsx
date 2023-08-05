@@ -61,6 +61,11 @@ export function getUser(): UserInfo{
     return {
       loggedIn : false
     }
+  }else if(user?.roles?.toLowerCase() != 'user'){
+    localStorage.removeItem('user');
+    return {
+          loggedIn : false
+        }
   }else{
     return {...user,loggedIn: true}
   }

@@ -2,12 +2,12 @@ import { values } from "../types";
 
 const patterns = {
   fullName: {
-    pattern: /^.{3,20}$/,
-    message: "Please provide a valid Full name",
+    pattern: /^[A-Za-z]+(?:\s+[A-Za-z]+)?(?:\s+[A-Za-z]+)?$/,
+    message: "Full name must contain three alphabets or more",
   },
   phone: {
-    pattern: /^\d{11}$/,
-    message: "Please provide a valid phone number",
+    pattern: /^(\+?234|0)[123456789]\d{9}$/,
+    message: "Please provide a valid Nigerian phone number",
   },
   email: {
     pattern: /^\w{3,}[@]\w{1,7}[.]\w{2,}/,
@@ -16,7 +16,7 @@ const patterns = {
   password: {
     pattern: /^(?=.*[a-zA-Z0-9])(?=.*[!@#$%^&*])(?=.{8,})/,
     message:
-      "Password should contain special characters and alphanumeric characters and must no be less than 8",
+      "Password should contain special characters and alphanumeric characters and must not be less than 8",
   },
 };
 
