@@ -42,12 +42,15 @@ const Footer = (): JSX.Element => {
           <h3 className="text-base font-semibold mb-3">{contact.title2}</h3>
           <nav className="flex  gap-2 ">
             {contact.routes2.map((data) => (
-              <img
-                key={data.name}
-                className="w-4"
-                src={data.icon}
-                alt={data.name}
-              />
+              <a href={data.link}>
+                <img
+                  key={data.name}
+                  className="w-4"
+                  src={data.icon}
+                  alt={data.name}
+                />
+
+              </a>
             ))}
           </nav>
         </div>

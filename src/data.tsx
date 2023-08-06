@@ -6,6 +6,7 @@ import partner2 from "./assets/partner2.png";
 import partner3 from "./assets/partner3.png";
 import partner4 from "./assets/partner4.png";
 import partner5 from "./assets/partner5.png";
+import partner6 from "./assets/waste11.jpeg";
 
 // waste types images
 import waste1 from "./assets/waste1.png";
@@ -74,7 +75,7 @@ export const ButtonType: buttonType = {
   dark: "bg-primary text-white",
 };
 
-export const PartnerLogos = [partner1, partner2, partner3, partner4, partner5];
+export const PartnerLogos = [partner6,partner1, partner2, partner3, partner4, partner5];
 
 export const WastesData = [
   {
@@ -289,18 +290,22 @@ export const FooterRoutes = {
       {
         icon: linkedin,
         name: "Linkedin",
+        link: "",
       },
       {
         icon: instagram,
         name: "instagram",
+        link: "",
       },
       {
         icon: facebook,
         name: "facebook",
+        link: "http://www.facebook.com/gjcrecycling",
       },
       {
         icon: twitter,
         name: "twitter",
+        link: "",
       },
     ],
   },
@@ -770,5 +775,23 @@ export const aboutData = [
   {
     title: "Community Engagement",
     text: " We believe that waste management is a collective effort. We actively engage with the community, raising awareness about the importance of waste reduction and recycling. Through educational initiatives and partnerships, we empower individuals and communities to take an active role in preserving the environment and building a sustainable future together.",
+  },
+];
+export const missionData = [
+  {
+    title: "Creating awareness among individual, organization, and community on recyclable materials.",
+    text: "  At GJC Recycling, we are committed to spreading awareness about the importance of recycling among individuals, organizations, and communities. Together, we can turn waste into valuable resources and build a sustainable future. Join us in making a positive impact on the environment and turning recyclable materials into a force for good.",
+  },
+  {
+    title: "Engage technology innovation for disseminating information and aggregate recyclable.  ",
+    text: " GJC Recycling Revolutionizes Recycling Awareness. GJC Recycling leverages cutting-edge technology to disseminate vital information and aggregate recyclable materials. With a strong commitment to environmental sustainability, GJC empowers individuals, organizations, and communities to contribute to a greener future. Together, we can transform waste into valuable resources, promoting a cleaner and more sustainable planet.",
+  },
+  {
+    title: "Deploying state-of-the-art equipment to transform waste to a valuable asset.",
+    text: "GJC Recycling leads the charge in sustainable waste management, utilizing cutting-edge technology to convert waste into valuable resources. By harnessing state-of-the-art equipment, the company empowers communities to make a positive impact on the environment while unlocking new opportunities for economic growth. Join GJC Recycling today and be a part of the green revolution.",
+  },
+  {
+    title: "Community Engagement",
+    text: " Embracing the vision of waste as a valuable resource, GJC Recycling offers specialized training to unlock the potential of recyclable materials. Through this innovative approach, individuals and communities can pave the way to financial gains while contributing to a cleaner environment. Join us in this empowering journey toward a sustainable future.",
   },
 ];

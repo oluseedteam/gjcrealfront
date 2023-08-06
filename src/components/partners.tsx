@@ -16,7 +16,7 @@ const Partners = (): JSX.Element => {
     <SubLayout
       _style="max-w-5xl mx-auto"
       text="Our top partners"
-      subText="Lorem ipsum dolor sit amet consectetur. Tincidunt ipsum enim tellus rhoncus mattis. Id maecenas tincidunt dapibus auctor lectus tortor ligula sed. Aliquam tortor viverra phasellus at euismod id faucibus sem. "
+      subText="Our mission and vision is to build a sustainable future in which waste recycling is entrenched in every individual, organization, and community. "
     >
       <div className="flex md:overflow-x-hidden overflow-x-scroll items-center my-10 justify-between">
         <Swiper {...swiperOptions}>

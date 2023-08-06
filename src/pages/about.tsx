@@ -6,7 +6,7 @@ import Band from "../components/band";
 import SubLayout from "../common/subLayout";
 import Team from "../components/team";
 
-import { aboutData } from "../data";
+import { aboutData, missionData } from "../data";
 import { Heading1Component } from "../components/Tags/heading";
 import {useState,useEffect} from 'react'
 import { NavLink, useNavigate } from "react-router-dom";
@@ -36,6 +36,19 @@ const About = (): JSX.Element => {
   return (
     <>
       {!loggedIn && <Layout name="About Us" SectionComponent={SectionComponent}>
+        <SubLayout _style="max-w-5xl my-6  mx-auto">
+          <h1 className="text-center text-xl my-5 font-black font-gsans-bold text-primary md:text-3xl">
+            Our Mission Statement
+          </h1>
+          {missionData.map((data, index) => {
+            return (
+              <div className="">
+                <h1 className="text-xl font-bold">{data.title}</h1>
+                <ParagraphComponent _style="" text={data.text} />
+              </div>
+            );
+          })}
+        </SubLayout>
         <SubLayout _style="max-w-5xl my-6  mx-auto">
           <h1 className="text-center text-xl my-5 font-black font-gsans-bold text-primary md:text-3xl">
             What Makes Us Special
