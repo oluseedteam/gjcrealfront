@@ -313,6 +313,30 @@ export const FooterRoutes = {
 
 export const PorfolioData = [
   {
+    title: "Unlocking Nigeria's Renewable Energy Potential through Effective Waste Management",
+    content:
+      `Introduction:
+      As the world faces the pressing challenge of transitioning to sustainable energy sources, Nigeria stands at a critical crossroads. The nation's vast population, rapid urbanization, and industrial growth generate enormous amounts of waste. However, with the right approach to waste management, Nigeria has the potential to harness renewable energy and transform its energy landscape for a brighter, greener future. In this blog, we explore the relevance of waste management in achieving renewable energy goals in Nigeria and delve into the opportunities it presents for a sustainable and prosperous nation.
+      
+      The Growing Waste Dilemma in Nigeria:
+      Nigeria, like many other developing countries, grapples with waste management challenges. According to a World Bank report, Nigeria generates over 32 million tons of solid waste annually, with a significant portion ending up in landfills or littering the environment. This waste crisis not only contributes to pollution but also represents a missed opportunity to harness valuable resources for renewable energy production.
+      Waste-to-Energy: A Viable Solution:
+      Effective waste management offers a promising pathway to unlock Nigeria's renewable energy potential. Waste-to-energy (WtE) technologies allow us to convert various waste types into renewable energy sources such as biogas, biodiesel, and electricity. This approach not only addresses the waste crisis but also diversifies the energy mix, reducing the country's reliance on fossil fuels.
+      Biogas from Organic Waste:
+      One of the most significant opportunities lies in harnessing biogas from organic waste. Biodegradable waste from agricultural residues, food scraps, and wastewater can be used to produce biogas through anaerobic digestion. Biogas can be utilized for electricity generation, cooking, and heating, benefiting both rural and urban communities. Implementing biogas projects across Nigeria could not only provide clean energy but also stimulate economic growth and job creation.
+      The Power of Recycling:
+      Recycling is an integral part of waste management and has a direct impact on energy conservation. By recycling materials such as paper, glass, and metals, we reduce the need for energy-intensive extraction and production processes. Additionally, recycling facilities can be designed to capture energy from the recycling process itself, further contributing to renewable energy generation.
+      Engaging Communities for Lasting Impact:
+      Successful waste management and renewable energy initiatives require the engagement and participation of communities. Education and awareness campaigns can empower citizens to adopt sustainable practices and contribute to waste separation, recycling, and renewable energy projects. Community involvement fosters a sense of ownership and responsibility, ensuring the long-term success of these initiatives.
+      Conclusion:
+      The potential for Nigeria to leverage waste management for renewable energy production is vast and promising. By adopting innovative waste-to-energy technologies, encouraging recycling, and engaging communities, Nigeria can not only tackle its waste challenges but also propel itself towards a sustainable energy future. The time to act is now, as each step we take towards effective waste management brings us closer to unlocking the full potential of renewable energy in Nigeria. Together, we can pave the way for a cleaner, greener, and more prosperous nation.
+
+      `,
+    to: "/portfolio",
+    img: dispose,
+    date: "22-02-2020",
+  },
+  {
     title: "King Baudouin African Development Prize 2023 -2024",
     content:
       "Lorem ipsum dolor sit amet consectetur. Sit amet tortor mauris nisl viverra semper mauris augue venenatis. Id aliquam ornare cursus sem amet nibh. Nec vestibulum diam semper facilisis platea ridiculus. Gravida scelerisque pellentesque egestas nisl nunc volutpat mi viverra. Gravida eget id id nunc sem hendrerit. Et sagittis maecenas non scelerisque lacus sed sit. Phasellus nisl eget senectus ipsum donec sed molestie facilisis.Tincidunt purus nibh quam risus blandit auctor. Turpis imperdiet lectus sit commodo diam non nam scelerisque faucibus. Tellus id odio integer nulla semper egestas eu eget. Risus aliquam dictum a integer vel at. Est neque scelerisque feugiat faucibus nulla. Mi pretium sed nulla cras arcu praesent. Velit pulvinar eget ullamcorper ac netus. Eget felis gravida id non pellentesque diam. Sit et ultricies at tristique neque tempor imperdiet arcu commodo. Cras amet iaculis ut nunc ipsum.Ullamcorper ullamcorper id eu consequat massa quisque amet velit amet. Pulvinar feugiat orci tortor magnis adipiscing scelerisque tempor. Hendrerit lectus lacinia massa dui. Lacinia tristique nunc massa diam nisl vestibulum elit. Dolor vulputate in ultricies orci nulla. At tincidunt in in nulla accumsan placerat cursus. At dui in facilisis ac porta est ullamcorper. Pharetra ipsum posuere aliquam ac sapien donec sagittis auctor nec. Sed senectus viverra  ",
