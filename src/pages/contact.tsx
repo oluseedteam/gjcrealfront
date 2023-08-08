@@ -29,7 +29,7 @@ const Contact = (): JSX.Element => {
         </h1>
         <ParagraphComponent
           _style="text-white font-gsans-light my-3 font-light text-light"
-          text="Lorem ipsum dolor sit amet consectetur. Tincidunt ipsum enim tellus rhoncus mattis. Id maecenas tincidunt dapibus auctor lectus tortor ligula sed. Aliquam tortor viverra phasellus at euismod id faucibus sem. "
+          text="At GJC Recycling company, we stand out from the crowd. Our unique approach to waste management sets us apart and allows us to make a real difference in the lives of our customers and the environment. Here's what makes us special. "
         />
         <ButtonComponent type="light" title="Contact Us" />
       </section>
