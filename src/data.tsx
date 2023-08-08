@@ -109,19 +109,19 @@ export const MethodTypes: methodProps = [
   {
     title: "recyclables pick up",
     content:
-      "Lorem ipsum dolor sit amet consectetur. Tincidunt ipsum enim tellus rhoncus mattis. Id maecenas tincidunt dapibus auctor lectus tortor ligula sed. Aliquam tortor viverra phasellus at euismod id faucibus sem. ",
+      "As the global community continues to focus on environmental sustainability, GJC Waste Recycling Company emerges as a beacon of innovation, offering a comprehensive and convenient solution through their Recyclables Pick Up service. ",
     img: collection1,
   },
   {
     title: "recyclables drop off",
     content:
-      "Lorem ipsum dolor sit amet consectetur. Tincidunt ipsum enim tellus rhoncus mattis. Id maecenas tincidunt dapibus auctor lectus tortor ligula sed. Aliquam tortor viverra phasellus at euismod id faucibus sem. ",
+      "GJC Recycling understands the challenges individuals and businesses face when trying to responsibly dispose of recyclable materials. That's why the Recyclables Drop-off service has been designed to empower local communities, making recycling easier and more accessible than ever before. ",
     img: collection2,
   },
   {
     title: "corporate services",
     content:
-      "Lorem ipsum dolor sit amet consectetur. Tincidunt ipsum enim tellus rhoncus mattis. Id maecenas tincidunt dapibus auctor lectus tortor ligula sed. Aliquam tortor viverra phasellus at euismod id faucibus sem. ",
+      "As industries worldwide strive to reduce their carbon footprint and embrace eco-friendly practices, GJC's commitment to sustainable solutions extends beyond waste management. Our comprehensive corporate services cater to businesses seeking to align their operations with eco-conscious principles while boosting overall efficiency ",
     img: collection3,
   },
 ];

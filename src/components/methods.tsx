@@ -11,7 +11,7 @@ const WasteMethods = (): JSX.Element => {
     <SubLayout
       _style2="max-w-4xl mx-auto my-20"
       _style="max-w-5xl mx-auto"
-      subText="Lorem ipsum dolor sit amet consectetur. Tincidunt ipsum enim tellus rhoncus mattis. Id maecenas tincidunt dapibus auctor lectus tortor ligula sed. Aliquam tortor viverra phasellus at euismod id faucibus sem. "
+      subText="GJC Waste Recycling pioneers eco-friendly waste collection, minimizing footprint, maximizing impact. "
       text="method of waste collection"
     >
       {MethodTypes.map((data, index) => {

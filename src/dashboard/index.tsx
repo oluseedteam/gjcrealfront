@@ -19,7 +19,7 @@ const Index = (): JSX.Element => {
       <main className="">
         <h1 className="text-primary font-semibold text-2xl">Hey! {user?.fullName}</h1>
         <p className="font-light font-gsans-light md:text-xl text-base my-4">
-          Convert your waste to money & tack your waste record
+          Convert your waste to money & track your waste record
         </p>
         <h1 className="text-dark text-xl my-3 font-bold">Total Overview</h1>
         <OverviewComponent user={user} items={items}/>

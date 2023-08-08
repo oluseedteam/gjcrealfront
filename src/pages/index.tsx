@@ -27,10 +27,7 @@ const SectionComponent = () => {
         </h1>
 
         <ParagraphComponent
-          text="  Lorem ipsum dolor sit amet consectetur. Tincidunt ipsum enim tellus
-          rhoncus mattis. Id maecenas tincidunt dapibus auctor lectus tortor
-          ligula sed. Aliquam tortor viverra phasellus at euismod id faucibus
-          sem."
+          text="Unlocking Nigeria's Renewable Energy Potential Through Effective Waste Management."
           type="light"
         />
         <ButtonComponent

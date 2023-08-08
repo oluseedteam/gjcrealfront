@@ -6,9 +6,7 @@ const Wastes  : React.FC<{items : Array<Items>}> = ({items}): JSX.Element => {
   return (
     <SubLayout
       _style2="my-20 "
-      subText="Lorem ipsum dolor sit amet consectetur. Tincidunt ipsum enim tellus
-    rhoncus mattis. Id maecenas tincidunt dapibus auctor lectus tortor
-    ligula sed. Aliquam tortor viverra phasellus at euismod id faucibus sem."
+      subText="At GJC Recycling, we're unique. Our innovative waste management creates real impact for customers and the environment. Here's why we stand out."
       text="what we accept"
     >
       <WasteComponent items={items}/>
