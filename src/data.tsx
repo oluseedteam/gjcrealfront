@@ -2,11 +2,13 @@ import { routeType, buttonType, methodProps, values } from "./types";
 
 // partners logo
 import partner1 from "./assets/partner1.png";
-import partner2 from "./assets/partner2.png";
+import partner2 from "./assets/mss.png";
 import partner3 from "./assets/partner3.png";
 import partner4 from "./assets/partner4.png";
 import partner5 from "./assets/partner5.png";
 import partner6 from "./assets/waste11.jpeg";
+import partner7 from "./assets/oluseed.jpg";
+import partner8 from "./assets/bbn.jpeg";
 
 // waste types images
 import waste1 from "./assets/waste1.png";
@@ -75,7 +77,7 @@ export const ButtonType: buttonType = {
   dark: "bg-primary text-white",
 };
 
-export const PartnerLogos = [partner6,partner1, partner2, partner3, partner4, partner5];
+export const PartnerLogos = [partner6,partner1, partner3, partner4,partner2,partner7,partner8];
 
 export const WastesData = [
   {
