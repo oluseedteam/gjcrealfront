@@ -37,8 +37,8 @@ const Register = (): JSX.Element => {
   const navigate = useNavigate();
   
   const [heading, setHeading] = useState({
-    title: "Welcome !",
-    text: "Lorem ipsum dolor sit amet consectetur. Nec nunc lorem nulla curabitur.",
+    title: "Welcome!",
+    text: "Unlock Your World: Create your account.",
     subTitile: "Profile Details",
   });
 

@@ -59,7 +59,7 @@ const Login = (): JSX.Element => {
   return (<>
           {!loggedIn && <><Layout
             title="Welcome back !"
-            text="Please enter your usernama and password"
+            text="Please enter your username and password"
           >
             <div className="">
               <InputComponent
