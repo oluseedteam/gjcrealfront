@@ -89,7 +89,7 @@ const Register = (): JSX.Element => {
       setHeading({
         ...heading,
         title: "Stage 2",
-        text: "Lorem ipsum dolor sit amet consectetur. Nec nunc lorem nulla curabitur.",
+        text: "Unlocking Nigeria's Renewable Energy Potential Through Effective Waste Management.",
         subTitile: "Create Password",
       });
       swiper.slideNext();
