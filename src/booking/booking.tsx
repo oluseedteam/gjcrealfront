@@ -46,11 +46,11 @@ const Booking: React.FC<modalProps> = ({ open, name, text }): JSX.Element => {
       toast.error("Invalid Address")
       return false
     }
-    if(!pickUpTimeOne){
+    if(!values.pickUpTimeOne){
       toast.error("Invalid Pickup time one")
       return false
     }
-    if(!pickUpTimeTwo){
+    if(!values.pickUpTimeTwo){
       toast.error("Invalid Pickup time two")
       return false
     }
