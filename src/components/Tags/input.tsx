@@ -1,5 +1,8 @@
 import { ChangeEvent } from "react";
 import { inputProps } from "../../types";
+import { BiHide, BiShow } from "react-icons/bi";
+
+import { useState } from "react";
 
 export const InputComponent: React.FC<inputProps> = ({
   label,
@@ -9,8 +12,13 @@ export const InputComponent: React.FC<inputProps> = ({
   name,
   placeholder,
   _style,
-  disabled
+  disabled,
 }): JSX.Element => {
+  const [type2, setType] = useState(type);
+
+  const handleShowPassword = () => {
+    type2 === "password" ? setType("text") : setType("password");
+  };
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
     setValues({ ...values, [e.target.name]: e.target.value });
   };
@@ -19,17 +27,27 @@ export const InputComponent: React.FC<inputProps> = ({
       <label className="pb-3 text-sm" htmlFor={name}>
         {label}
       </label>
-      <input
-        className={`${_style} text-sm outline-none p-2 shadow-md`}
-        onChange={(e) => {
-          handleChange(e);
-        }}
-        type={type}
-        placeholder={placeholder}
-        value={values[name]}
-        name={name}
-        disabled= {disabled}
-      />
+      <div className="flex relative flex-col w-full">
+        <input
+          className={`${_style} text-sm outline-none p-2 shadow-md`}
+          onChange={(e) => {
+            handleChange(e);
+          }}
+          type={type2}
+          placeholder={placeholder}
+          value={values[name]}
+          name={name}
+          disabled={disabled}
+        />
+        {type === "password" && (
+          <span
+            onClick={handleShowPassword}
+            className="absolute cursor-pointer top-1/2 right-2 -translate-y-1/2"
+          >
+            {type2 === "password" ? <BiHide /> : <BiShow />}
+          </span>
+        )}
+      </div>
     </div>
   );
 };
