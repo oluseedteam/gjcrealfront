@@ -9,7 +9,7 @@ import FaqsComponent from "../components/faqs";
 import Testimonials from "../components/testimonials";
 import WhyUs from "../components/whyus";
 import { ButtonComponent } from "../components/Tags/button";
-import {useState,useEffect, useContext} from 'react'
+import { useState, useEffect, useContext } from "react";
 import { ParagraphComponent } from "../components/Tags/paragraph";
 
 import { ImageComponent } from "../components/Tags/image";
@@ -31,11 +31,11 @@ const SectionComponent = () => {
           type="light"
         />
         <ButtonComponent
-          clickHandler={() => navigate("/register")}
+          clickHandler={() => navigate("/login")}
           _style="w-32"
           title="Sell Waste"
           type="light"
-        />  
+        />
       </div>
       <div>
         <ImageComponent _style="md:w-[27rem] w-96" src={heroBg} />
@@ -47,28 +47,32 @@ const SectionComponent = () => {
 };
 
 const HomePage = (): JSX.Element => {
-  const [loggedIn, setLoggedIn] = useState<Boolean>(getUser().loggedIn || false);
+  const [loggedIn, setLoggedIn] = useState<Boolean>(
+    getUser().loggedIn || false
+  );
   const contextValue = useContext(Context);
   const { user, setUser, items } = contextValue;
   const navigate = useNavigate();
-  useEffect(()=>{
+  useEffect(() => {
     if (loggedIn) {
-      navigate('/dashboard');
+      navigate("/dashboard");
     }
-  },[])
+  }, []);
   return (
     <>
-      {!loggedIn && <Layout name="Home" SectionComponent={SectionComponent}>
-        <Partners />
-        <Convert />
-        <Wastes items={items}/>
-        <Band />
-        <WasteMethods />
-        <MobileApp />
-        <FaqsComponent />
-        <Testimonials />
-        <WhyUs />
-      </Layout>}
+      {!loggedIn && (
+        <Layout name="Home" SectionComponent={SectionComponent}>
+          <Partners />
+          <Convert />
+          <Wastes items={items} />
+          <Band />
+          <WasteMethods />
+          <MobileApp />
+          <FaqsComponent />
+          <Testimonials />
+          <WhyUs />
+        </Layout>
+      )}
     </>
   );
 };
