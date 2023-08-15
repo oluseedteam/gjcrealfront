@@ -26,7 +26,7 @@ const SubLayout: React.FC<{
           initial="hidden"
           animate="visible"
           exit="exit"
-          className=" modal-backdrop2 "
+          className=" modal-backdrop"
         >
           <section
             className={`  md:max-w-[30vw] max-w-[100vw]  z-[1000]  bg-[#F8FDF9] md:w-auto w-full fixed top-1/2 left-1/2 rounded-md max-h-[96vh]  -translate-x-1/2  -translate-y-1/2 p-2 border-2`}

@@ -37,13 +37,12 @@ const PasswordComponent: React.FC<{
       />
 
       <div className="my-5 gap-5 flex flex-col">
-       
-         <ButtonComponent
+        <ButtonComponent
           clickHandler={(e) => !loading && createPassword(e)}
-          _style={`py-4 my-2 ${loading && 'not-allowed'}`}
-          type={loading ? 'light' : 'dark'}
-          title={loading ? 'Loading...' : 'Create Account'}
-        /> 
+          _style={`py-4 my-2 ${loading && "not-allowed"}`}
+          type={loading ? "light" : "dark"}
+          title={loading ? "Loading..." : "Create Password"}
+        />
       </div>
     </form>
   );
