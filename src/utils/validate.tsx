@@ -14,9 +14,9 @@ const patterns = {
     message: "Please provide a valid Email address",
   },
   password: {
-    pattern: /^(?=.*[a-zA-Z0-9])(?=.*[!@#$%^&*])(?=.{8,})/,
+    pattern: /.{6,}/,
     message:
-      "Password should contain special characters and alphanumeric characters and must not be less than 8",
+      "Password should contain at least 6 characters",
   },
 };
 
