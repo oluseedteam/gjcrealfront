@@ -55,7 +55,7 @@ const Header = ({ Component }: componentProps): JSX.Element => {
             })}
           </nav>
           <ButtonComponent
-            clickHandler={() => navigate("/register")}
+            clickHandler={() => navigate("/login")}
             _style=""
             title="Sell Waste"
             type="dark"
@@ -106,7 +106,7 @@ const Header = ({ Component }: componentProps): JSX.Element => {
                     );
                   })}
                   <ButtonComponent
-                    clickHandler={() => navigate("/register")}
+                    clickHandler={() => navigate("/login")}
                     _style="px-3"
                     title="Sell Waste"
                     type="dark"

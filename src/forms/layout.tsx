@@ -29,7 +29,7 @@ const Layout: React.FC<layoutProp> = ({
         initial="initial"
         animate="animate"
         transition={transition}
-        className="md:flex text-white bg-[#FFFCF2]  md:h-screen overflow-y-hidden  "
+        className="md:flex text-white bg-light md:bg-[#FFFCF2]  md:h-screen overflow-y-hidden  "
       >
         <section
           // style={{ backgroundImage: `url(${formBg})` }}
@@ -47,17 +47,17 @@ const Layout: React.FC<layoutProp> = ({
             <span className="font-mono"> Go To Home</span>
           </NavLink>
         </section>
-      <section className="flex-1">
-      <section className="  flex  items-center justify-center px-10 flex-col ">
-          <div className="text-dark  md:p-8 p-4 rounded-2xl  bg-light">
-            <h2 className="text-dark text-2xl font-bold">{title}</h2>
-            <p className="text-base capitalize text-lightXs ">{text}</p>{" "}
-            <div className="my-6">
-              <h2 className="text-dark text-xl font-bold">{subTitle}</h2>
-              {children}
+        <section className="md:flex-1 w-full">
+          <section className="  flex w-full md:items-center md:justify-center px-10 flex-col ">
+            <div className="text-dark  md:p-8 p-4 rounded-2xl  md:bg-light md:w-auto w-full">
+              <h2 className="text-dark text-2xl font-bold">{title}</h2>
+              <p className="text-base capitalize text-lightXs ">{text}</p>{" "}
+              <div className="my-6">
+                <h2 className="text-dark text-xl font-bold">{subTitle}</h2>
+                {children}
+              </div>
             </div>
-          </div>
-      </section>
+          </section>
         </section>
       </motion.main>
     </>

@@ -38,7 +38,6 @@ const Layout: React.FC<layoutType> = ({
   text,
   showBooking = true,
   user,
-  getPickUps = undefined
 }): JSX.Element => {
   const { modalToggle, setModalToggle, initialState } = useModal();
   const [open, setOpen] = useState(false);
@@ -62,7 +61,12 @@ const Layout: React.FC<layoutType> = ({
         name="reviewOpen"
       />
       <BookingDetails text="Booking Details"         open={modalToggle.openDetails}
-        name="openDetails" customFunction={getPickUps}/>
+        name="openDetails"/>
+      <BookingDetails
+        text="Booking Details"
+        open={modalToggle.openDetails}
+        name="openDetails"
+      />
       <motion.main
         variants={pageVariant}
         initial="initial"
@@ -99,11 +103,17 @@ const Layout: React.FC<layoutType> = ({
           <header>
             <nav className="flex mb-10 justify-between md:justify-end gap-5">
               <img
-                className="w-8"
+                className="w-8 "
                 src={notificationIcon}
                 alt="notification icon"
               />
-              <img className="w-8" src={user.photo} alt="profile image" />
+              <div className="h-8 w-8 rounded-full overflow-hidden">
+                <img
+                  className="w-full object-cover cursor-pointer"
+                  src={user.photo}
+                  alt="profile image"
+                />
+              </div>
             </nav>
             <section className="flex items-center justify-between my-3">
               {" "}
