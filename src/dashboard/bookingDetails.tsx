@@ -17,7 +17,7 @@ type valueProps = {
   [key: string]: string;
 };
 
-const BookingDetails: React.FC<modalProps> = ({ open, name, text }): JSX.Element => {
+const BookingDetails: React.FC<modalProps> = ({ open, name, text, customFunction = undefined }): JSX.Element => {
   const { initialState, setModalToggle } = useModal();
   const navigate = useNavigate();
   const [deleteOpen, setDeleteOpen]= useState(false)
@@ -50,6 +50,7 @@ const BookingDetails: React.FC<modalProps> = ({ open, name, text }): JSX.Element
       const response: ResponseBody = await cancelBooking(user?.accessToken as string, {bookingId : selectedBooking?.id});
       setLoading(false);
       if(response?.status == 201){
+        if(customFunction) await customFunction();
         toast.success("Success!");
         setTimeout(()=>setModalToggle({...initialState, openDetails : false}), 500);
       }else{

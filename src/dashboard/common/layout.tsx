@@ -29,7 +29,8 @@ type layoutType = {
   children: JSX.Element;
   text: string;
   showBooking?: boolean;
-  user : UserInfo
+  user : UserInfo;
+  getPickUps?: Function | undefined;
 };
 
 const Layout: React.FC<layoutType> = ({
@@ -37,6 +38,7 @@ const Layout: React.FC<layoutType> = ({
   text,
   showBooking = true,
   user,
+  getPickUps = undefined
 }): JSX.Element => {
   const { modalToggle, setModalToggle, initialState } = useModal();
   const [open, setOpen] = useState(false);
@@ -60,7 +62,7 @@ const Layout: React.FC<layoutType> = ({
         name="reviewOpen"
       />
       <BookingDetails text="Booking Details"         open={modalToggle.openDetails}
-        name="openDetails" />
+        name="openDetails" customFunction={getPickUps}/>
       <motion.main
         variants={pageVariant}
         initial="initial"

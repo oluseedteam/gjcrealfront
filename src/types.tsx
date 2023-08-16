@@ -54,6 +54,7 @@ export type modalProps = {
   width?: string;
   text: string;
   name: string;
+  customFunction? : Function | undefined
 };
 
 export type registerTypes = {

@@ -40,20 +40,20 @@ const Bookings = (): JSX.Element => {
     setContents(status == 'all' ? allBookings : status == 'pending' ? allPendingBookings : status == 'successful' ? allSuccessfulBookings : status == 'cancelled' ? allCancelledBookings : []); 
   }, [allBookings,allCancelledBookings,allNewBookings, allPendingBookings, allSuccessfulBookings, status,modalToggle])
 
-  useEffect(()=>{
-    async function getAllPickUps() {
-      if(!user?.accessToken) return false
-      try {
-        const response = await getAllBookings(user?.accessToken as string);
-        
-        if(response.status == 201){
-          setAllBookings(response.data?.reverse());
-        }
-      } catch (error) {
-        console.log(error);
-        
+  async function getAllPickUps() {
+    if(!user?.accessToken) return false
+    try {
+      const response = await getAllBookings(user?.accessToken as string);
+      
+      if(response.status == 201){
+        setAllBookings(response.data?.reverse());
       }
+    } catch (error) {
+      console.log(error);
+      
     }
+  }
+  useEffect(()=>{
     getAllPickUps();
   },[selectedBooking,modalToggle])
   useEffect(()=>{
@@ -172,7 +172,7 @@ const Bookings = (): JSX.Element => {
   return (
     <>
       {loggedIn && 
-      <Layout text="Bookings" user={user as UserInfo}>
+      <Layout text="Bookings" user={user as UserInfo} getPickUps={getAllPickUps}>
         <section>
           <OverviewComponent user={user} items={items}/>
           <nav className="grid md:grid-cols-5 grid-cols-2 md:gap-5 gap-3 my-10">
