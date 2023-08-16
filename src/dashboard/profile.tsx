@@ -105,7 +105,6 @@ const Profile = (): JSX.Element => {
     }
   }
   async function modifyPassword(data: any = {}) {
-    console.log("i was called!");
     try {
       const response: ResponseBody = await modifyUserPassword(
         user?.accessToken as string,
@@ -125,6 +124,15 @@ const Profile = (): JSX.Element => {
       return false;
     }
   }
+  useEffect(()=>{
+    let user = getUser();
+    setValues({
+      fullName: user?.fullName as string,
+      email: user?.email as string,
+      phone: user?.phone as string,
+    });
+  },[]);
+
   return (
     <>
       {loggedIn && (
