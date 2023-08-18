@@ -51,12 +51,14 @@ const Contact = (): JSX.Element => {
           <div className="flex items-center gap-3">
             {contact.routes2.map((data, index) => {
               return (
-                <img
-                  key={index}
-                  className="w-5"
-                  alt={data.name}
-                  src={data.icon}
-                />
+                <a href={data.link}>
+                  <img
+                    key={index}
+                    className="w-5"
+                    alt={data.name}
+                    src={data.icon}
+                  />
+                </a>
               );
             })}
           </div>
