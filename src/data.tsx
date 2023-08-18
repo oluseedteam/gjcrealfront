@@ -147,11 +147,6 @@ export const FaqContent = [
     answer:
       "Many recycling company do not accept plastic bags in curbside bins due to their potential to cause problems at recycling facilities. However, GJC Recycling have collection bins specifically for plastic bag recycling. ",
   },
-  {
-    question: "What is GJC Recyling",
-    answer:
-      "Lorem ipsum dolor sit amet consectetur. Tincidunt ipsum enim tellus rhoncus mattis. Id maecenas tincidunt dapibus auctor lectus tortor ligula sed. Aliquam tortor viverra phasellus at euismod id faucibus sem. ",
-  },
 ];
 
 export const testimonialDatas = [
@@ -300,12 +295,12 @@ export const FooterRoutes = {
       {
         icon: linkedin,
         name: "Linkedin",
-        link: "https://www/linkedin.com/gjcrecycling",
+        link: "https:linkedin.com/company/gjcrecycling",
       },
       {
         icon: instagram,
         name: "instagram",
-        link: "https://www/instagram.com/gjcrecycling",
+        link: "https://www.instagram.com/gjcrecycling",
       },
       {
         icon: facebook,
@@ -461,18 +456,22 @@ export const contactData = {
       {
         icon: linkedin2,
         name: "Linkedin",
+        link: "https:linkedin.com/company/gjcrecycling",
       },
       {
         icon: instagram2,
         name: "instagram",
+        link: "https://www.instagram.com/gjcrecycling",
       },
       {
         icon: facebook2,
         name: "facebook",
+        link: "http://www.facebook.com/gjcrecycling",
       },
       {
         icon: twitter2,
         name: "twitter",
+        link: "https://www/twitter.com/gjcrecycling",
       },
     ],
   },

@@ -112,6 +112,7 @@ const Layout: React.FC<layoutType> = ({
                   className="w-full object-cover cursor-pointer"
                   src={user.photo}
                   alt="profile image"
+                  onClick={() => navigate("/dashboard/profile")}
                 />
               </div>
             </nav>

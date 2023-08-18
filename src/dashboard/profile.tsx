@@ -12,6 +12,8 @@ import { ResponseBody, modifyInfo, modifyUserPassword } from "../api/handlers";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
+import { BiHide, BiShow } from "react-icons/bi";
+
 type UpdateProps = {
   title: string;
   text: string;
@@ -21,6 +23,24 @@ type UpdateProps = {
 };
 
 const Profile = (): JSX.Element => {
+  const [open, setOpen] = useState({
+    show1: false,
+    show2: false,
+    type1: "password",
+    type2: "password",
+  });
+
+  const handleToggle1 = () => {
+    open.show1
+      ? setOpen({ ...open, show1: false, type1: "password" })
+      : setOpen({ ...open, show1: true, type1: "text" });
+  };
+  const handleToggle2 = () => {
+    open.show2
+      ? setOpen({ ...open, show2: false, type2: "password" })
+      : setOpen({ ...open, show2: true, type2: "text" });
+  };
+
   const [values, setValues] = useState<values>({});
   const [loggedIn, setLoggedIn] = useState<Boolean>(
     getUser().loggedIn || false
@@ -274,23 +294,35 @@ const Profile = (): JSX.Element => {
                   <p className="my-3">change Password</p>
                 </div>
                 <div className="flex-col flex-1 w-full  flex ">
-                  <div className="flex my-3 flex-col">
+                  <div className="flex relative my-3 flex-col">
                     <input
-                      type="password"
+                      type={open.type1}
                       className="  border-[1px] rounded-md  shadow-none p-3 border-[#C2C2C2] text-sm outline-none p-2 shadow-md"
                       value={oldPassword}
                       onChange={(e) => setOldPassword(e.currentTarget.value)}
                       placeholder="old password"
                     />
+                    <span
+                      onClick={handleToggle1}
+                      className="absolute top-1/2 -translate-y-1/2 right-2 cursor-pointer"
+                    >
+                      {open.show1 ? <BiShow /> : <BiHide />}
+                    </span>
                   </div>
-                  <div className="flex my-3 flex-col">
+                  <div className="flex relative my-3 flex-col">
                     <input
-                      type="password"
+                      type={open.type2}
                       className="  border-[1px] rounded-md  shadow-none p-3 border-[#C2C2C2] text-sm outline-none p-2 shadow-md"
                       value={newPassword}
                       onChange={(e) => setNewPassword(e.currentTarget.value)}
                       placeholder="new password"
                     />
+                    <span
+                      onClick={handleToggle2}
+                      className="absolute top-1/2 -translate-y-1/2 right-2 cursor-pointer"
+                    >
+                      {open.show2 ? <BiShow /> : <BiHide />}
+                    </span>
                   </div>
                   <button
                     className={`bg-primary text-white font-light text-base text-light font-gsans-light px-5 py-2 rounded-md px-3 self-start`}
