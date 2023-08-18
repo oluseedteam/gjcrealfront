@@ -24,14 +24,16 @@ const Contact = (): JSX.Element => {
   return (
     <SubLayout
       _style2="md:flex justify-between max-w-5xl gap-10 mx-auto my-10"
-      text="send us direct message"
-      subText="Lorem ipsum dolor sit amet consectetur. Tincidunt ipsum enim tellus rhoncus mattis. Id maecenas tincidunt dapibus auctor lectus tortor ligula sed. Aliquam tortor viverra phasellus at euismod id faucibus sem. "
+      text=""
+      // text="send us direct message"
+      // subText="Have a specific question or request? Use the form below to send us a message, and we'll get back to you as soon as possible. Please provide accurate contact details so that we can respond effectively. "
+      subText=" "
     >
       <div className="capitalize max-w-xl">
         <h1 className="text-primary font-bold text-xl">
           have feedback for us, drop a message
         </h1>
-        <ParagraphComponent text="Lorem ipsum dolor sit amet consectetur. Tincidunt ipsum enim tellus rhoncus mattis. Id maecenas tincidunt dapibus auctor lectus tortor ligula sed. Aliquam tortor viverra phasellus at euismod id faucibus sem. " />
+        <ParagraphComponent text="Our dedicated  Support team is available to assist you with any queries you may have. We're just a message away. " />
 
         <div className="">
           <h3 className="text-base font-semibold mb-3">{contact.title}</h3>

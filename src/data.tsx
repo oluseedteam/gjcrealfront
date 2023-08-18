@@ -77,7 +77,15 @@ export const ButtonType: buttonType = {
   dark: "bg-primary text-white",
 };
 
-export const PartnerLogos = [partner6,partner1, partner3, partner4,partner2,partner7,partner8];
+export const PartnerLogos = [
+  partner6,
+  partner1,
+  partner3,
+  partner4,
+  partner2,
+  partner7,
+  partner8,
+];
 
 export const WastesData = [
   {
@@ -130,14 +138,14 @@ export const MethodTypes: methodProps = [
 
 export const FaqContent = [
   {
-    question: "What is GJC Recyling",
+    question: "What is GJC Recyling?",
     answer:
-      "Lorem ipsum dolor sit amet consectetur. Tincidunt ipsum enim tellus rhoncus mattis. Id maecenas tincidunt dapibus auctor lectus tortor ligula sed. Aliquam tortor viverra phasellus at euismod id faucibus sem. ",
+      "At GJC Recycling company, we stand out from the crowd. Our unique approach to waste management sets us apart and allows us to make a real difference in the lives of our customers and the environment. Here's what makes us special. ",
   },
   {
-    question: "What is GJC Recyling",
+    question: " Can I recycle plastic bags?",
     answer:
-      "Lorem ipsum dolor sit amet consectetur. Tincidunt ipsum enim tellus rhoncus mattis. Id maecenas tincidunt dapibus auctor lectus tortor ligula sed. Aliquam tortor viverra phasellus at euismod id faucibus sem. ",
+      "Many recycling company do not accept plastic bags in curbside bins due to their potential to cause problems at recycling facilities. However, GJC Recycling have collection bins specifically for plastic bag recycling. ",
   },
   {
     question: "What is GJC Recyling",
@@ -247,7 +255,7 @@ export const FooterRoutes = {
     ],
   },
   services: {
-    title: "Serices",
+    title: "Services",
     routes: [
       {
         path: "/",
@@ -292,12 +300,12 @@ export const FooterRoutes = {
       {
         icon: linkedin,
         name: "Linkedin",
-        link: "",
+        link: "https://www/linkedin.com/gjcrecycling",
       },
       {
         icon: instagram,
         name: "instagram",
-        link: "",
+        link: "https://www/instagram.com/gjcrecycling",
       },
       {
         icon: facebook,
@@ -307,7 +315,7 @@ export const FooterRoutes = {
       {
         icon: twitter,
         name: "twitter",
-        link: "",
+        link: "https://www/twitter.com/gjcrecycling",
       },
     ],
   },
@@ -315,9 +323,9 @@ export const FooterRoutes = {
 
 export const PorfolioData = [
   {
-    title: "Unlocking Nigeria's Renewable Energy Potential through Effective Waste Management",
-    content:
-      `Introduction:
+    title:
+      "Unlocking Nigeria's Renewable Energy Potential through Effective Waste Management",
+    content: `Introduction:
       As the world faces the pressing challenge of transitioning to sustainable energy sources, Nigeria stands at a critical crossroads. The nation's vast population, rapid urbanization, and industrial growth generate enormous amounts of waste. However, with the right approach to waste management, Nigeria has the potential to harness renewable energy and transform its energy landscape for a brighter, greener future. In this blog, we explore the relevance of waste management in achieving renewable energy goals in Nigeria and delve into the opportunities it presents for a sustainable and prosperous nation.
       
       The Growing Waste Dilemma in Nigeria:
@@ -383,66 +391,6 @@ export const TeamData = [
 ];
 
 export const pickUpData = [
-  {
-    place: "Ebute Meta Hub",
-    areas: [
-      "Ebute Meta",
-      "Oyinbo",
-      "Ajegunle",
-      "Yaba",
-      "Orile Alagomeji",
-      "Costain",
-    ],
-    phone: "08107492331",
-  },
-  {
-    place: "Ebute Meta Hub",
-    areas: [
-      "Ebute Meta",
-      "Oyinbo",
-      "Ajegunle",
-      "Yaba",
-      "Orile Alagomeji",
-      "Costain",
-    ],
-    phone: "08107492331",
-  },
-  {
-    place: "Ebute Meta Hub",
-    areas: [
-      "Ebute Meta",
-      "Oyinbo",
-      "Ajegunle",
-      "Yaba",
-      "Orile Alagomeji",
-      "Costain",
-    ],
-    phone: "08107492331",
-  },
-  {
-    place: "Ebute Meta Hub",
-    areas: [
-      "Ebute Meta",
-      "Oyinbo",
-      "Ajegunle",
-      "Yaba",
-      "Orile Alagomeji",
-      "Costain",
-    ],
-    phone: "08107492331",
-  },
-  {
-    place: "Ebute Meta Hub",
-    areas: [
-      "Ebute Meta",
-      "Oyinbo",
-      "Ajegunle",
-      "Yaba",
-      "Orile Alagomeji",
-      "Costain",
-    ],
-    phone: "08107492331",
-  },
   {
     place: "Ebute Meta Hub",
     areas: [
@@ -805,15 +753,18 @@ export const aboutData = [
 ];
 export const missionData = [
   {
-    title: "Creating awareness among individual, organization, and community on recyclable materials.",
+    title:
+      "Creating awareness among individual, organization, and community on recyclable materials.",
     text: "  At GJC Recycling, we are committed to spreading awareness about the importance of recycling among individuals, organizations, and communities. Together, we can turn waste into valuable resources and build a sustainable future. Join us in making a positive impact on the environment and turning recyclable materials into a force for good.",
   },
   {
-    title: "Engage technology innovation for disseminating information and aggregate recyclable.  ",
+    title:
+      "Engage technology innovation for disseminating information and aggregate recyclable.  ",
     text: " GJC Recycling Revolutionizes Recycling Awareness. GJC Recycling leverages cutting-edge technology to disseminate vital information and aggregate recyclable materials. With a strong commitment to environmental sustainability, GJC empowers individuals, organizations, and communities to contribute to a greener future. Together, we can transform waste into valuable resources, promoting a cleaner and more sustainable planet.",
   },
   {
-    title: "Deploying state-of-the-art equipment to transform waste to a valuable asset.",
+    title:
+      "Deploying state-of-the-art equipment to transform waste to a valuable asset.",
     text: "GJC Recycling leads the charge in sustainable waste management, utilizing cutting-edge technology to convert waste into valuable resources. By harnessing state-of-the-art equipment, the company empowers communities to make a positive impact on the environment while unlocking new opportunities for economic growth. Join GJC Recycling today and be a part of the green revolution.",
   },
   {

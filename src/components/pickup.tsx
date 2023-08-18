@@ -6,7 +6,7 @@ const Pickup = (): JSX.Element => {
   return (
     <SubLayout
       _style2="md:flex  grid grid-cols-2  items-center justify-center gap-5 md:gap-10 flex-wrap"
-      subText="Lorem ipsum dolor sit amet consectetur. Tincidunt ipsum enim tellus rhoncus mattis. Id maecenas tincidunt dapibus auctor lectus tortor ligula sed. Aliquam tortor viverra phasellus at euismod id faucibus sem. "
+      subText="Welcome to our carefully curated network of pick-up points, designed to provide you with unparalleled convenience and flexibility. Uur extensive range of pick-up locations is here to make your life easier."
       text="Recyclables PickUp point "
       _style="max-w-5xl p-3 mx-auto"
     >
