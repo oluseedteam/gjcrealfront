@@ -6,17 +6,16 @@ const FaqsComponent = (): JSX.Element => {
   const FaqItem: React.FC<{
     content: string;
     title: string;
-    open: boolean;
-    setOpen: React.Dispatch<React.SetStateAction<boolean>>;
-  }> = ({ content, title, open, setOpen }) => {
+  }> = ({ content, title }) => {
+    const [open, setOpen] = useState<boolean>(false);
     return (
       <div className="p-3 border-[1px]  shadow-md border-primary my-5 rounded-[10px]">
         <div className="flex items-center justify-between">
           <h2 className="text-primary text-normal font-medium">{title}</h2>
           <span>
             <img
-              // onClick={() => setOpen(!open)}
-              className="w-12"
+              onClick={() => setOpen(!open)}
+              className="w-12 cursor-pointer"
               src={close}
               alt="close accordion"
             />
@@ -27,17 +26,10 @@ const FaqsComponent = (): JSX.Element => {
     );
   };
 
-  const [isOpen, setIsOpen] = useState<boolean>(false);
   return (
     <SubLayout text="Few Questions & answers" _style="  max-w-5xl mx-auto">
       {FaqContent.map((data, index) => (
-        <FaqItem
-          key={index}
-          content={data.answer}
-          open={isOpen}
-          setOpen={setIsOpen}
-          title={data.question}
-        />
+        <FaqItem key={index} content={data.answer} title={data.question} />
       ))}
     </SubLayout>
   );

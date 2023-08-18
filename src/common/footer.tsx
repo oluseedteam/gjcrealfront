@@ -49,7 +49,6 @@ const Footer = (): JSX.Element => {
                   src={data.icon}
                   alt={data.name}
                 />
-
               </a>
             ))}
           </nav>

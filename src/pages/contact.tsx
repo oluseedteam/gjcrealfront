@@ -8,19 +8,21 @@ import Pickup from "../components/pickup";
 import Drop from "../components/drop";
 import ContactForm from "../components/contact";
 import { NavLink, useNavigate } from "react-router-dom";
-import {useState,useEffect, useContext} from 'react'
+import { useState, useEffect, useContext } from "react";
 import { Context, getUser } from "../context/UserDetails";
 
 const Contact = (): JSX.Element => {
-  const [loggedIn, setLoggedIn] = useState<Boolean>(getUser().loggedIn || false);
+  const [loggedIn, setLoggedIn] = useState<Boolean>(
+    getUser().loggedIn || false
+  );
   const contextValue = useContext(Context);
   const { user, setUser, items } = contextValue;
   const navigate = useNavigate();
-  useEffect(()=>{
+  useEffect(() => {
     if (loggedIn) {
-      navigate('/dashboard');
+      navigate("/dashboard");
     }
-  },[])
+  }, []);
   const SectionComponent = () => {
     return (
       <section className=" text-center max-w-4xl mx-auto text-white  ">
@@ -37,16 +39,21 @@ const Contact = (): JSX.Element => {
   };
   return (
     <>
-      {!loggedIn && <Layout name="Contact" SectionComponent={SectionComponent}>
-        <section>
-          <FaqsComponent />
-          <ContactForm />
-          <Pickup />
-          <Drop />
-          <Band />
-          <Wastes items={items}/>
-        </section>
-      </Layout>}
+      {!loggedIn && (
+        <Layout name="Contact" SectionComponent={SectionComponent}>
+          <section>
+            <div className="hidden">
+              <FaqsComponent />
+            </div>
+            <Pickup />
+            <Wastes items={items} />
+            <Drop />
+            <Band />
+
+            <ContactForm />
+          </section>
+        </Layout>
+      )}
     </>
   );
 };

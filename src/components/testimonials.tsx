@@ -16,7 +16,7 @@ const Testimonials = () => {
         _style="my-24 text-center "
         text="Hear from some of our customers stories"
       />
-      <div className=" my-4 flex justify-center o  ">
+      <div className=" md:my-24 my-4 flex justify-center o  ">
         <Swiper className="mySwiper self-center" {...swiperOptions2}>
           {testimonialDatas.map((data, index) => {
             return (
