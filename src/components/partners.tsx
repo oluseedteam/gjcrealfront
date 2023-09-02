@@ -19,16 +19,18 @@ const Partners = (): JSX.Element => {
       subText="Our mission and vision is to build a sustainable future in which waste recycling is entrenched in every individual, organization, and community. "
     >
       <div className="flex md:overflow-x-hidden overflow-x-scroll items-center my-10 justify-between">
-        <Swiper {...swiperOptions}>
+        <Swiper className="justify-between flex" {...swiperOptions}>
           {PartnerLogos.map((data, index) => {
             return (
               <SwiperSlide>
-                <img
-                  key={index}
-                  className="w-24 mx-auto"
-                  src={data}
-                  alt="partner log"
-                />
+                <div className="md:h-36 p-2 md:w-36 h-24 w-24 border-slate-500 border  rounded-full overflow-hidden">
+                  <img
+                    key={index}
+                    className="mx-auto w-full h-full object-contain"
+                    src={data}
+                    alt="partner log"
+                  />
+                </div>
               </SwiperSlide>
             );
           })}

@@ -21,19 +21,21 @@ const Header = ({ Component }: componentProps): JSX.Element => {
   const navigate = useNavigate();
   const ref = useRef(null);
 
+  const Scroll = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   const [isSticky, setIsSticky] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
       setIsSticky(window.scrollY > 100);
     };
-
     window.addEventListener("scroll", handleScroll);
     return () => {
       window.removeEventListener("scroll", handleScroll);
     };
   }, []);
-
   return (
     <>
       <main className="bg-primary header   md:p-8 lg:p-10 mb-3">
@@ -46,11 +48,11 @@ const Header = ({ Component }: componentProps): JSX.Element => {
           <nav className="flex  font-gsans-medium justify-between mx-auto flex-1 max-w-sm">
             {LinkRoutes.map(({ name, path }, index) => {
               return (
-                // <ScrollIntoView selector={`#${name}`}>
-                <NavLink key={name} to={path}>
-                  {name}
-                </NavLink>
-                // </ScrollIntoView>
+                <li className="list-none" onClick={Scroll}>
+                  <NavLink key={name} to={path}>
+                    {name}
+                  </NavLink>
+                </li>
               );
             })}
           </nav>
@@ -93,16 +95,15 @@ const Header = ({ Component }: componentProps): JSX.Element => {
                 >
                   {LinkRoutes.map(({ name, path }, index) => {
                     return (
-                      // <ScrollIntoView selector={`#${name}`}>
-                      <NavLink
-                        className=" font-semibold font-gsans-light "
-                        key={name}
-                        to={path}
-                      >
-                        {name}
-                      </NavLink>
-
-                      // </ScrollIntoView>
+                      <li className="list-none" onClick={Scroll}>
+                        <NavLink
+                          className=" font-semibold font-gsans-light "
+                          key={name}
+                          to={path}
+                        >
+                          {name}
+                        </NavLink>
+                      </li>
                     );
                   })}
                   <ButtonComponent

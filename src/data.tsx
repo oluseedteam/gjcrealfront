@@ -6,8 +6,8 @@ import partner2 from "./assets/mss.png";
 import partner3 from "./assets/partner3.png";
 import partner4 from "./assets/partner4.png";
 import partner5 from "./assets/partner5.png";
-import partner6 from "./assets/waste11.jpeg";
-import partner7 from "./assets/oluseed.jpg";
+import partner6 from "./assets/lawma.png";
+import partner7 from "./assets/oluseed.png";
 import partner8 from "./assets/bbn.jpeg";
 
 // waste types images
@@ -77,15 +77,7 @@ export const ButtonType: buttonType = {
   dark: "bg-primary text-white",
 };
 
-export const PartnerLogos = [
-  partner6,
-  partner1,
-  partner3,
-  partner4,
-  partner2,
-  partner7,
-  partner8,
-];
+export const PartnerLogos = [partner6, partner1, partner2, partner7, partner8];
 
 export const WastesData = [
   {
