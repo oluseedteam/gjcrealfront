@@ -32,7 +32,10 @@ const Footer = (): JSX.Element => {
       <section className="grid md:grid-cols-3 lg:grid-cols-5 mb-10 gap-10">
         <div className="font-gsans-light font-light">
           <LightLogoComponent />
-          <p>Address : 1 Phase 2 Temidire Market, Eleyele</p>
+          <p>
+            Address : 1 Phase 2 Temidire Market, Eleyele,
+            <br /> Ibadan Oyo state, <br /> Nigeria
+          </p>
         </div>
         <SubSection title={qlinks.title} routes={qlinks.routes} />
         <SubSection title={services.title} routes={services.routes} />

@@ -83,7 +83,7 @@ const Profile = (): JSX.Element => {
           <ButtonComponent
             _style="px-3 self-start"
             type="dark"
-            title="Save Changes"
+            title="Save Change"
           />
         </div>
       </form>
