@@ -26,7 +26,7 @@ const Contact = (): JSX.Element => {
   const SectionComponent = () => {
     return (
       <section className=" text-center max-w-4xl mx-auto text-white  ">
-        <h1 className="md:text-9xl text-6xl uppercase font-hurl tracking-wider">
+        <h1 className="md:text-6xl text-3xl uppercase font-hurl tracking-wider">
           CONTACT US
         </h1>
         <ParagraphComponent

@@ -13,6 +13,7 @@ import { useState, useEffect, useContext } from "react";
 import { ParagraphComponent } from "../components/Tags/paragraph";
 
 import { ImageComponent } from "../components/Tags/image";
+
 import heroBg from "../assets/herobg.jpg";
 import { useNavigate } from "react-router";
 import { Context, getUser } from "../context/UserDetails";

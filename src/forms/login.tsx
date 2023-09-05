@@ -22,42 +22,44 @@ const Login = (): JSX.Element => {
   const { user, setUser } = contextValue;
   const [loading, setLoading] = useState<Boolean>(false);
   const navigate = useNavigate();
-  const [loggedIn, setLoggedIn] = useState<Boolean>(getUser().loggedIn || false);
-  useEffect(()=>{
+  const [loggedIn, setLoggedIn] = useState<Boolean>(
+    getUser().loggedIn || false
+  );
+  useEffect(() => {
     if (loggedIn) {
-      navigate('/dashboard');
+      navigate("/dashboard");
     }
-  },[])
+  }, []);
   // useEffect(()=>{
   //   console.log(values);
-    
+
   // })
-  const submitLogin =async (email: string, password: string) => {
-    if(!values.email || !values.password) return toast.error("Enter required fields!")
+  const submitLogin = async (email: string, password: string) => {
+    if (!values.email || !values.password)
+      return toast.error("Enter required fields!");
     try {
       setLoading(true);
-      const response : ResponseBody = await loginHandler(email, password);
+      const response: ResponseBody = await loginHandler(email, password);
       setLoading(false);
-      if(response.status == 201){
-        localStorage.setItem('user', JSON.stringify(response?.data));
+      if (response.status == 201) {
+        localStorage.setItem("user", JSON.stringify(response?.data));
         setUser(response?.data);
-        navigate("/dashboard", { replace: true })
-      }else{
+        navigate("/dashboard", { replace: true });
+      } else {
         toast.error(response.message);
-        setValues({password: ''})
+        setValues({ password: "" });
         console.log(response.message);
-        
       }
-      
     } catch (error) {
       setLoading(false);
       console.log(error);
-      
     }
-
-  }
-  return (<>
-          {!loggedIn && <><Layout
+  };
+  return (
+    <>
+      {!loggedIn && (
+        <>
+          <Layout
             title="Welcome back !"
             text="Please enter your username and password"
           >
@@ -82,16 +84,21 @@ const Login = (): JSX.Element => {
                 placeholder="*******"
               />
               <div className="flex justify-end">
-                <NavLink className="text-red-700 self-end text-end " to="/reset">
+                <NavLink
+                  className="text-red-700 self-end text-end "
+                  to="/reset"
+                >
                   Forgotten Password?
                 </NavLink>
               </div>
               <div className="my-5 gap-5 flex flex-col">
                 <ButtonComponent
-                  clickHandler={async () => !loading && submitLogin(values.email, values.password)}
-                  _style={`py-4 my-2 ${loading && 'not-allowed'}`}
-                  type={loading ? 'light' : 'dark'}
-                  title={loading ? 'Loading...' : 'Sign In'}
+                  clickHandler={async () =>
+                    !loading && submitLogin(values.email, values.password)
+                  }
+                  _style={`py-4 my-2 ${loading && "not-allowed"}`}
+                  type={loading ? "light" : "dark"}
+                  title={loading ? "Loading..." : "Sign In"}
                 />
                 <ButtonComponent
                   clickHandler={() => navigate("/register")}
@@ -101,7 +108,9 @@ const Login = (): JSX.Element => {
               </div>
             </div>
           </Layout>
-          <ToastContainer /></>}
+          <ToastContainer />
+        </>
+      )}
     </>
   );
 };
