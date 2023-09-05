@@ -45,12 +45,13 @@ const Contact = (): JSX.Element => {
             <div className="hidden">
               <FaqsComponent />
             </div>
+            <ContactForm />
             <Pickup />
-            <Wastes items={items} />
+            <div className="hidden">
+              <Wastes items={items} />
+            </div>
             <Drop />
             <Band />
-
-            <ContactForm />
           </section>
         </Layout>
       )}
