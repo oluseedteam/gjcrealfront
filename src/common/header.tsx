@@ -119,7 +119,7 @@ const Header = ({ Component }: componentProps): JSX.Element => {
         </header>
 
         {Component && (
-          <div className="py-8">
+          <div className="py-5">
             <Component />
           </div>
         )}

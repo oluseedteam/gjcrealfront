@@ -10,31 +10,30 @@ export interface ResponseBody {
   message?: any;
 }
 
-
-export async function loginHandler(email: string, password: string): Promise<ResponseBody> {
+export async function loginHandler(
+  email: string,
+  password: string
+): Promise<ResponseBody> {
   const method: Method = "POST";
   try {
     const response: AxiosResponse = await sendRequestWithAxios({
-      endpoint: '/auth/login',
+      endpoint: "/auth/login",
       method,
-      data: { email, password }
+      data: { email, password },
     });
-    let user : UserInfo ={
-
-    };
+    let user: UserInfo = {};
     if (response.status == 201) {
-        user = {
-            id : response.data.data.id,
-            fullName : response.data.data.fullName,
-            email : response.data.data.email,
-            phone : response.data.data.phone,
-            accessToken : response.data.data.accessToken,
-            userId : response.data.data.userId,
-            roles : response.data.data.roles,
-            photo : response.data.data.photo,
-            status : response.data.data.status,
-        }
-
+      user = {
+        id: response.data.data.id,
+        fullName: response.data.data.fullName,
+        email: response.data.data.email,
+        phone: response.data.data.phone,
+        accessToken: response.data.data.accessToken,
+        userId: response.data.data.userId,
+        roles: response.data.data.roles,
+        photo: response.data.data.photo,
+        status: response.data.data.status,
+      };
     }
     let res: ResponseBody = {
       status: response.status,
@@ -45,10 +44,13 @@ export async function loginHandler(email: string, password: string): Promise<Res
     return res;
   } catch (error: any) {
     if (axios.isAxiosError(error)) {
-      // Handle Axios error 
+      // Handle Axios error
       return {
         status: error.response?.status || 500,
-        message: error.response?.data?.message ||error.response?.data?.error || "An error occurred",
+        message:
+          error.response?.data?.message ||
+          error.response?.data?.error ||
+          "An error occurred",
       };
     }
 
@@ -60,31 +62,32 @@ export async function loginHandler(email: string, password: string): Promise<Res
   }
 }
 
-
-export async function registerHandler(email: string, password: string, phone: string, fullName: string): Promise<ResponseBody> {
+export async function registerHandler(
+  email: string,
+  password: string,
+  phone: string,
+  fullName: string
+): Promise<ResponseBody> {
   const method: Method = "POST";
   try {
     const response: AxiosResponse = await sendRequestWithAxios({
-      endpoint: '/auth/register',
+      endpoint: "/auth/register",
       method,
-      data: { email, password, phone, fullName }
+      data: { email, password, phone, fullName },
     });
-    let user : UserInfo = {
-
-    };
+    let user: UserInfo = {};
     if (response.status == 201) {
-        user = {
-            id : response.data.data.id,
-            fullName : response.data.data.fullName,
-            email : response.data.data.email,
-            phone : response.data.data.phone,
-            accessToken : response.data.data.accessToken,
-            userId : response.data.data.userId,
-            roles : response.data.data.roles,
-            photo : response.data.data.photo,
-            status : response.data.data.status,
-        }
-
+      user = {
+        id: response.data.data.id,
+        fullName: response.data.data.fullName,
+        email: response.data.data.email,
+        phone: response.data.data.phone,
+        accessToken: response.data.data.accessToken,
+        userId: response.data.data.userId,
+        roles: response.data.data.roles,
+        photo: response.data.data.photo,
+        status: response.data.data.status,
+      };
     }
     let res: ResponseBody = {
       status: response.status,
@@ -95,12 +98,15 @@ export async function registerHandler(email: string, password: string, phone: st
     return res;
   } catch (error: any) {
     console.log(error);
-    
+
     if (axios.isAxiosError(error)) {
-      // Handle Axios error 
+      // Handle Axios error
       return {
         status: error.response?.status || 500,
-        message: error.response?.data?.message || error.response?.data?.error || "An error occurred",
+        message:
+          error.response?.data?.message ||
+          error.response?.data?.error ||
+          "An error occurred",
       };
     }
 
@@ -116,13 +122,13 @@ export async function getDashboardStats(token: string): Promise<ResponseBody> {
   const method: Method = "GET";
   try {
     const response: AxiosResponse = await sendRequestWithAxios({
-      endpoint: '/booking/getBookingStats',
+      endpoint: "/booking/getBookingStats",
       method,
-      token
+      token,
     });
-    let res : ResponseBody = {};
+    let res: ResponseBody = {};
     if (response.status == 201) {
-      res= {
+      res = {
         status: response.status,
         message: response.data.message,
         data: response.data.data,
@@ -132,12 +138,15 @@ export async function getDashboardStats(token: string): Promise<ResponseBody> {
     return res;
   } catch (error: any) {
     console.log(error);
-    
+
     if (axios.isAxiosError(error)) {
-      // Handle Axios error 
+      // Handle Axios error
       return {
         status: error.response?.status || 500,
-        message: error.response?.data?.message || error.response?.data?.error || "An error occurred",
+        message:
+          error.response?.data?.message ||
+          error.response?.data?.error ||
+          "An error occurred",
       };
     }
 
@@ -153,13 +162,13 @@ export async function getGrowthStats(token: string): Promise<ResponseBody> {
   const method: Method = "GET";
   try {
     const response: AxiosResponse = await sendRequestWithAxios({
-      endpoint: '/booking/getGrowthStats',
+      endpoint: "/booking/getGrowthStats",
       method,
-      token
+      token,
     });
-    let res : ResponseBody = {};
+    let res: ResponseBody = {};
     if (response.status == 201) {
-      res= {
+      res = {
         status: response.status,
         message: response.data.message,
         data: response.data.data,
@@ -169,12 +178,15 @@ export async function getGrowthStats(token: string): Promise<ResponseBody> {
     return res;
   } catch (error: any) {
     console.log(error);
-    
+
     if (axios.isAxiosError(error)) {
-      // Handle Axios error 
+      // Handle Axios error
       return {
         status: error.response?.status || 500,
-        message: error.response?.data?.message || error.response?.data?.error || "An error occurred",
+        message:
+          error.response?.data?.message ||
+          error.response?.data?.error ||
+          "An error occurred",
       };
     }
 
@@ -186,17 +198,19 @@ export async function getGrowthStats(token: string): Promise<ResponseBody> {
   }
 }
 
-export async function getCurrentMonthBookingStats(token: string): Promise<ResponseBody> {
+export async function getCurrentMonthBookingStats(
+  token: string
+): Promise<ResponseBody> {
   const method: Method = "GET";
   try {
     const response: AxiosResponse = await sendRequestWithAxios({
-      endpoint: '/booking/getCurrentMonthBookingStats',
+      endpoint: "/booking/getCurrentMonthBookingStats",
       method,
-      token
+      token,
     });
-    let res : ResponseBody = {};
+    let res: ResponseBody = {};
     if (response.status == 201) {
-      res= {
+      res = {
         status: response.status,
         message: response.data.message,
         data: response.data.data,
@@ -206,12 +220,15 @@ export async function getCurrentMonthBookingStats(token: string): Promise<Respon
     return res;
   } catch (error: any) {
     console.log(error);
-    
+
     if (axios.isAxiosError(error)) {
-      // Handle Axios error 
+      // Handle Axios error
       return {
         status: error.response?.status || 500,
-        message: error.response?.data?.message || error.response?.data?.error || "An error occurred",
+        message:
+          error.response?.data?.message ||
+          error.response?.data?.error ||
+          "An error occurred",
       };
     }
 
@@ -223,18 +240,19 @@ export async function getCurrentMonthBookingStats(token: string): Promise<Respon
   }
 }
 
-
-export async function getUserMonthlyBookingOverview(token: string): Promise<ResponseBody> {
+export async function getUserMonthlyBookingOverview(
+  token: string
+): Promise<ResponseBody> {
   const method: Method = "GET";
   try {
     const response: AxiosResponse = await sendRequestWithAxios({
-      endpoint: '/booking/getUserMonthlyBookingOverview',
+      endpoint: "/booking/getUserMonthlyBookingOverview",
       method,
-      token
+      token,
     });
-    let res : ResponseBody = {};
+    let res: ResponseBody = {};
     if (response.status == 201) {
-      res= {
+      res = {
         status: response.status,
         message: response.data.message,
         data: response.data.data,
@@ -244,12 +262,15 @@ export async function getUserMonthlyBookingOverview(token: string): Promise<Resp
     return res;
   } catch (error: any) {
     console.log(error);
-    
+
     if (axios.isAxiosError(error)) {
-      // Handle Axios error 
+      // Handle Axios error
       return {
         status: error.response?.status || 500,
-        message: error.response?.data?.message || error.response?.data?.error || "An error occurred",
+        message:
+          error.response?.data?.message ||
+          error.response?.data?.error ||
+          "An error occurred",
       };
     }
 
@@ -261,33 +282,34 @@ export async function getUserMonthlyBookingOverview(token: string): Promise<Resp
   }
 }
 
-export async function modifyInfo(FormData : FormData | undefined, token : string, data : any = {}  ): Promise<ResponseBody> {
+export async function modifyInfo(
+  FormData: FormData | undefined,
+  token: string,
+  data: any = {}
+): Promise<ResponseBody> {
   const method: Method = "POST";
-  
+
   try {
     const response: AxiosResponse = await sendRequestWithAxios({
-      endpoint: '/users/modifyUserInfo',
+      endpoint: "/users/modifyUserInfo",
       method,
-      data : FormData || data,
-      token
+      data: FormData || data,
+      token,
     });
-    
-    let user : UserInfo ={
 
-    };
+    let user: UserInfo = {};
     if (response.status == 201) {
-        user = {
-            id : response.data.data.id,
-            fullName : response.data.data.fullName,
-            email : response.data.data.email,
-            phone : response.data.data.phone,
-            accessToken : response.data.data.accessToken,
-            userId : response.data.data.userId,
-            roles : response.data.data.roles,
-            photo : response.data.data.photo,
-            status : response.data.data.status,
-        }
-
+      user = {
+        id: response.data.data.id,
+        fullName: response.data.data.fullName,
+        email: response.data.data.email,
+        phone: response.data.data.phone,
+        accessToken: response.data.data.accessToken,
+        userId: response.data.data.userId,
+        roles: response.data.data.roles,
+        photo: response.data.data.photo,
+        status: response.data.data.status,
+      };
     }
     let res: ResponseBody = {
       status: response.status,
@@ -298,7 +320,7 @@ export async function modifyInfo(FormData : FormData | undefined, token : string
     return res;
   } catch (error: any) {
     if (axios.isAxiosError(error)) {
-      // Handle Axios error 
+      // Handle Axios error
       return {
         status: error.response?.status || 500,
         message: error.response?.data?.error || "An error occurred",
@@ -312,19 +334,22 @@ export async function modifyInfo(FormData : FormData | undefined, token : string
     };
   }
 }
-export async function modifyUserPassword(token : string, data : any  ): Promise<ResponseBody> {
+export async function modifyUserPassword(
+  token: string,
+  data: any
+): Promise<ResponseBody> {
   const method: Method = "POST";
   console.log(data);
-  
+
   try {
     const response: AxiosResponse = await sendRequestWithAxios({
-      endpoint: '/auth/changePassword',
+      endpoint: "/auth/changePassword",
       method,
       data,
-      token
+      token,
     });
     console.log(response);
-    
+
     let res: ResponseBody = {
       status: response.status,
       message: response.data.message,
@@ -332,12 +357,15 @@ export async function modifyUserPassword(token : string, data : any  ): Promise<
     return res;
   } catch (error: any) {
     console.log(error);
-    
+
     if (axios.isAxiosError(error)) {
-      // Handle Axios error 
+      // Handle Axios error
       return {
         status: error.response?.status || 500,
-        message: error.response?.data?.message || error.response?.data?.error || "An error occurred",
+        message:
+          error.response?.data?.message ||
+          error.response?.data?.error ||
+          "An error occurred",
       };
     }
 
@@ -353,7 +381,7 @@ export async function getAllItems(): Promise<ResponseBody> {
   const method: Method = "GET";
   try {
     const response: AxiosResponse = await sendRequestWithAxios({
-      endpoint: '/items/getAllItems',
+      endpoint: "/items/getAllItems",
       method,
     });
     let res: ResponseBody = {
@@ -365,9 +393,9 @@ export async function getAllItems(): Promise<ResponseBody> {
     return res;
   } catch (error: any) {
     console.log(error);
-    
+
     if (axios.isAxiosError(error)) {
-      // Handle Axios error 
+      // Handle Axios error
       return {
         status: error.response?.status || 500,
         message: error.response?.data?.error || "An error occurred",
@@ -386,11 +414,11 @@ export async function getAllBookings(token: string): Promise<ResponseBody> {
   const method: Method = "GET";
   try {
     const response: AxiosResponse = await sendRequestWithAxios({
-      endpoint: '/booking/getAllUserBookings',
+      endpoint: "/booking/getAllUserBookings",
       method,
-      token
+      token,
     });
-    let bookings : Array<Booking> =[];
+    let bookings: Array<Booking> = [];
     if (response.status == 201) {
       bookings = response.data.data;
     }
@@ -403,7 +431,7 @@ export async function getAllBookings(token: string): Promise<ResponseBody> {
     return res;
   } catch (error: any) {
     if (axios.isAxiosError(error)) {
-      // Handle Axios error 
+      // Handle Axios error
       return {
         status: error.response?.status || 500,
         message: error.response?.data?.error || "An error occurred",
@@ -418,15 +446,17 @@ export async function getAllBookings(token: string): Promise<ResponseBody> {
   }
 }
 
-export async function getSuccessfulBookings(token: string): Promise<ResponseBody> {
+export async function getSuccessfulBookings(
+  token: string
+): Promise<ResponseBody> {
   const method: Method = "GET";
   try {
     const response: AxiosResponse = await sendRequestWithAxios({
-      endpoint: '/booking/getAllSuccessfulBookings',
+      endpoint: "/booking/getAllSuccessfulBookings",
       method,
-      token
+      token,
     });
-    let bookings : Array<Booking> =[];
+    let bookings: Array<Booking> = [];
     if (response.status == 201) {
       bookings = response.data.data;
     }
@@ -439,7 +469,7 @@ export async function getSuccessfulBookings(token: string): Promise<ResponseBody
     return res;
   } catch (error: any) {
     if (axios.isAxiosError(error)) {
-      // Handle Axios error 
+      // Handle Axios error
       return {
         status: error.response?.status || 500,
         message: error.response?.data?.error || "An error occurred",
@@ -454,15 +484,17 @@ export async function getSuccessfulBookings(token: string): Promise<ResponseBody
   }
 }
 
-export async function getAllPendingBookings(token: string): Promise<ResponseBody> {
+export async function getAllPendingBookings(
+  token: string
+): Promise<ResponseBody> {
   const method: Method = "GET";
   try {
     const response: AxiosResponse = await sendRequestWithAxios({
-      endpoint: '/booking/getPendingBookings',
+      endpoint: "/booking/getPendingBookings",
       method,
-      token
+      token,
     });
-    let bookings : Array<Booking> =[];
+    let bookings: Array<Booking> = [];
     if (response.status == 201) {
       bookings = response.data.data;
     }
@@ -475,7 +507,7 @@ export async function getAllPendingBookings(token: string): Promise<ResponseBody
     return res;
   } catch (error: any) {
     if (axios.isAxiosError(error)) {
-      // Handle Axios error 
+      // Handle Axios error
       return {
         status: error.response?.status || 500,
         message: error.response?.data?.error || "An error occurred",
@@ -490,15 +522,17 @@ export async function getAllPendingBookings(token: string): Promise<ResponseBody
   }
 }
 
-export async function getAllCancelledBookings(token: string): Promise<ResponseBody> {
+export async function getAllCancelledBookings(
+  token: string
+): Promise<ResponseBody> {
   const method: Method = "GET";
   try {
     const response: AxiosResponse = await sendRequestWithAxios({
-      endpoint: '/booking/getAllCancelledBookings',
+      endpoint: "/booking/getAllCancelledBookings",
       method,
-      token
+      token,
     });
-    let bookings : Array<Booking> =[];
+    let bookings: Array<Booking> = [];
     if (response.status == 201) {
       bookings = response.data.data;
     }
@@ -511,7 +545,7 @@ export async function getAllCancelledBookings(token: string): Promise<ResponseBo
     return res;
   } catch (error: any) {
     if (axios.isAxiosError(error)) {
-      // Handle Axios error 
+      // Handle Axios error
       return {
         status: error.response?.status || 500,
         message: error.response?.data?.error || "An error occurred",
@@ -530,11 +564,11 @@ export async function getAllNewBookings(token: string): Promise<ResponseBody> {
   const method: Method = "GET";
   try {
     const response: AxiosResponse = await sendRequestWithAxios({
-      endpoint: '/booking/getAllNewBookings',
+      endpoint: "/booking/getAllNewBookings",
       method,
-      token
+      token,
     });
-    let bookings : Array<Booking> =[];
+    let bookings: Array<Booking> = [];
     if (response.status == 201) {
       bookings = response.data.data;
     }
@@ -547,7 +581,7 @@ export async function getAllNewBookings(token: string): Promise<ResponseBody> {
     return res;
   } catch (error: any) {
     if (axios.isAxiosError(error)) {
-      // Handle Axios error 
+      // Handle Axios error
       return {
         status: error.response?.status || 500,
         message: error.response?.data?.error || "An error occurred",
@@ -566,11 +600,11 @@ export async function getAllLocations(token: string): Promise<ResponseBody> {
   const method: Method = "GET";
   try {
     const response: AxiosResponse = await sendRequestWithAxios({
-      endpoint: '/locations/getAllLocations',
+      endpoint: "/locations/getAllLocations",
       method,
-      token
+      token,
     });
-    let locations : Array<Location> =[];
+    let locations: Array<Location> = [];
     if (response.status == 201) {
       locations = response.data.data;
     }
@@ -583,7 +617,7 @@ export async function getAllLocations(token: string): Promise<ResponseBody> {
     return res;
   } catch (error: any) {
     if (axios.isAxiosError(error)) {
-      // Handle Axios error 
+      // Handle Axios error
       return {
         status: error.response?.status || 500,
         message: error.response?.data?.error || "An error occurred",
@@ -597,26 +631,29 @@ export async function getAllLocations(token: string): Promise<ResponseBody> {
     };
   }
 }
-export async function createNewBooking(token: string, data: any): Promise<ResponseBody> {
+export async function createNewBooking(
+  token: string,
+  data: any
+): Promise<ResponseBody> {
   const method: Method = "POST";
   try {
     const response: AxiosResponse = await sendRequestWithAxios({
-      endpoint: '/booking/create',
+      endpoint: "/booking/create",
       method,
       data,
-      token
+      token,
     });
-    
+
     let res: ResponseBody = {
       status: response.status,
       message: response.data.message,
-      data: response.data.data
+      data: response.data.data,
     };
 
     return res;
   } catch (error: any) {
     if (axios.isAxiosError(error)) {
-      // Handle Axios error 
+      // Handle Axios error
       return {
         status: error.response?.status || 500,
         message: error.response?.data?.error || "An error occurred",
@@ -635,24 +672,27 @@ export async function requestResetToken(data: any): Promise<ResponseBody> {
   const method: Method = "POST";
   try {
     const response: AxiosResponse = await sendRequestWithAxios({
-      endpoint: '/auth/requestResetPassword',
+      endpoint: "/auth/requestResetPassword",
       method,
       data,
     });
-    
+
     let res: ResponseBody = {
       status: response.status,
       message: response.data.message,
-      data: response.data.data
+      data: response.data.data,
     };
 
     return res;
   } catch (error: any) {
     if (axios.isAxiosError(error)) {
-      // Handle Axios error 
+      // Handle Axios error
       return {
         status: error.response?.status || 500,
-        message: error.response?.data?.message || error.response?.data?.error || "An error occurred",
+        message:
+          error.response?.data?.message ||
+          error.response?.data?.error ||
+          "An error occurred",
       };
     }
 
@@ -664,29 +704,35 @@ export async function requestResetToken(data: any): Promise<ResponseBody> {
   }
 }
 
-export async function resetPassword(token : string,data: any): Promise<ResponseBody> {
+export async function resetPassword(
+  token: string,
+  data: any
+): Promise<ResponseBody> {
   const method: Method = "POST";
   try {
     const response: AxiosResponse = await sendRequestWithAxios({
-      endpoint: '/auth/resetPassword',
+      endpoint: "/auth/resetPassword",
       method,
       data,
       token,
     });
-    
+
     let res: ResponseBody = {
       status: response.status,
       message: response.data.message,
-      data: response.data.data
+      data: response.data.data,
     };
 
     return res;
   } catch (error: any) {
     if (axios.isAxiosError(error)) {
-      // Handle Axios error 
+      // Handle Axios error
       return {
         status: error.response?.status || 500,
-        message: error.response?.data?.message || error.response?.data?.error || "An error occurred",
+        message:
+          error.response?.data?.message ||
+          error.response?.data?.error ||
+          "An error occurred",
       };
     }
 
@@ -697,29 +743,32 @@ export async function resetPassword(token : string,data: any): Promise<ResponseB
     };
   }
 }
-export async function verifyEmail(token : string): Promise<ResponseBody> {
+export async function verifyEmail(token: string): Promise<ResponseBody> {
   const method: Method = "POST";
-  
+
   try {
     const response: AxiosResponse = await sendRequestWithAxios({
       endpoint: `/auth/verifyEmail`,
       method,
       token,
     });
-    
+
     let res: ResponseBody = {
       status: response.status,
       message: response.data.message,
-      data: response.data.data
+      data: response.data.data,
     };
 
     return res;
   } catch (error: any) {
     if (axios.isAxiosError(error)) {
-      // Handle Axios error 
+      // Handle Axios error
       return {
         status: error.response?.status || 500,
-        message: error.response?.data?.message || error.response?.data?.error || "An error occurred",
+        message:
+          error.response?.data?.message ||
+          error.response?.data?.error ||
+          "An error occurred",
       };
     }
 
@@ -731,30 +780,36 @@ export async function verifyEmail(token : string): Promise<ResponseBody> {
   }
 }
 
-export async function cancelBooking(token : string, data: any): Promise<ResponseBody> {
+export async function cancelBooking(
+  token: string,
+  data: any
+): Promise<ResponseBody> {
   const method: Method = "POST";
-  
+
   try {
     const response: AxiosResponse = await sendRequestWithAxios({
       endpoint: `/booking/cancel`,
       method,
       token,
-      data
+      data,
     });
-    
+
     let res: ResponseBody = {
       status: response.status,
       message: response.data.message,
-      data: response.data.data
+      data: response.data.data,
     };
 
     return res;
   } catch (error: any) {
     if (axios.isAxiosError(error)) {
-      // Handle Axios error 
+      // Handle Axios error
       return {
         status: error.response?.status || 500,
-        message: error.response?.data?.message || error.response?.data?.error || "An error occurred",
+        message:
+          error.response?.data?.message ||
+          error.response?.data?.error ||
+          "An error occurred",
       };
     }
 
