@@ -99,7 +99,7 @@ const Booking: React.FC<modalProps> = ({ open, name, text }): JSX.Element => {
   const [pickUpTimeTwo, setPickUpTimeTwo] = useState<string>('');
 
   useEffect(()=>{
-    setSelectedLocation(locations[0]?.id);
+    setSelectedLocation(locations[0]?.id || '');
     values.location = locations[0]?.id;
   }, [locations])
   return (

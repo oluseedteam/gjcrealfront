@@ -214,7 +214,7 @@ const Profile = (): JSX.Element => {
                     label=""
                     placeholder="Full Name"
                   />
-                  <button
+                  {/* <button
                     className={`bg-primary text-white font-light text-base text-light font-gsans-light px-5 py-2 rounded-md px-3 self-start`}
                     onClick={async (e) => {
                       e.preventDefault();
@@ -223,7 +223,7 @@ const Profile = (): JSX.Element => {
                     }}
                   >
                     Save Changes
-                  </button>
+                  </button> */}
                 </div>
               </form>
               <form className="flex md:flex-row flex-col md:items-center gap-1 md:gap-5 justify-between">
@@ -245,7 +245,7 @@ const Profile = (): JSX.Element => {
                     label=""
                     placeholder="Email"
                   />
-                  <button
+                  {/* <button
                     className={`bg-primary text-white font-light text-base text-light font-gsans-light px-5 py-2 rounded-md px-3 self-start`}
                     onClick={(e) => {
                       e.preventDefault();
@@ -254,7 +254,7 @@ const Profile = (): JSX.Element => {
                     }}
                   >
                     Save Changes
-                  </button>
+                  </button> */}
                 </div>
               </form>
               <form className="flex md:flex-row flex-col md:items-center gap-1 md:gap-5 justify-between">
@@ -274,7 +274,7 @@ const Profile = (): JSX.Element => {
                     label=""
                     placeholder="your phone number"
                   />
-                  <button
+                  {/* <button
                     className={`bg-primary text-white font-light text-base text-light font-gsans-light px-5 py-2 rounded-md px-3 self-start`}
                     onClick={(e) => {
                       e.preventDefault();
@@ -283,7 +283,7 @@ const Profile = (): JSX.Element => {
                     }}
                   >
                     Save Changes
-                  </button>
+                  </button> */}
                 </div>
               </form>
               <form className="flex md:flex-row flex-col md:items-center gap-1 md:gap-5 justify-between">
@@ -326,8 +326,14 @@ const Profile = (): JSX.Element => {
                   </div>
                   <button
                     className={`bg-primary text-white font-light text-base text-light font-gsans-light px-5 py-2 rounded-md px-3 self-start`}
-                    onClick={(e) => {
+                    onClick={async(e) => {
                       e.preventDefault();
+                      await modify("fullName", values.fullName);
+                      await modify("email", values.email);
+                      await modify("phone", values.phone);
+                      values.phone = "";
+                      values.email = "";
+                      values.fullName = "";
                       if (!oldPassword)
                         return toast.error("old password can not be empty");
                       if (!newPassword)
