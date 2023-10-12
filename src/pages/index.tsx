@@ -62,6 +62,10 @@ const SectionComponent = () => {
           </SwiperSlide>
           <SwiperSlide>
             {" "}
+            <ImageComponent _style="md:w-[27rem] w-96" src={service4} />
+          </SwiperSlide>
+          <SwiperSlide>
+            {" "}
             <ImageComponent _style="md:w-[27rem] w-96" src={service3} />
           </SwiperSlide>
         </Swiper>
