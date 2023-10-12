@@ -3,9 +3,7 @@ import { routeType, buttonType, methodProps, values } from "./types";
 // partners logo
 import partner1 from "./assets/partner1.png";
 import partner2 from "./assets/mss.png";
-import partner3 from "./assets/partner3.png";
-import partner4 from "./assets/partner4.png";
-import partner5 from "./assets/partner5.png";
+
 import partner6 from "./assets/lawma.png";
 import partner7 from "./assets/oluseed.png";
 import partner8 from "./assets/bbn.jpeg";
@@ -13,14 +11,17 @@ import partner8 from "./assets/bbn.jpeg";
 // waste types images
 import waste1 from "./assets/waste1.png";
 import waste2 from "./assets/waste2.png";
-import waste3 from "./assets/waste3.png";
-import waste4 from "./assets/waste4.png";
-import waste5 from "./assets/waste5.png";
+
 import waste6 from "./assets/waste6.png";
 import waste7 from "./assets/waste7.png";
-import waste8 from "./assets/waste8.png";
 import waste9 from "./assets/waste9.png";
 import waste10 from "./assets/waste10.png";
+
+// services images
+import service1 from "./assets/service1.jpg";
+import service2 from "./assets/service2.jpg";
+import service3 from "./assets/service3.jpg";
+import service4 from "./assets/service4.jpg";
 
 // collection methods images
 import collection1 from "./assets/collection1.png";
@@ -63,9 +64,13 @@ export const LinkRoutes: routeType = [
     path: "/about",
   },
   {
-    name: "Blog",
-    path: "/blog",
+    name: "Services",
+    path: "/services",
   },
+  // {
+  //   name: "Blog",
+  //   path: "/blog",
+  // },
   {
     name: "Contact Us",
     path: "/contact",
@@ -143,68 +148,46 @@ export const FaqContent = [
 
 export const testimonialDatas = [
   {
-    name: "Ajani Ben Dara",
+    name: "Felix Oluwaseun",
     country: "Nigeria",
     content:
-      "My experience so far with tier Money is excellent! No issue with this money wallet! I recommend tier Money to anyone in seek of financial wallet! The app is  more superb when it comes international service like sending, receiving money and exchanging of like Europe, American, etc ",
-    img: testimonial,
+      "I've tried a few waste management services in the past, and this one stands out. The online portal makes it simple to manage my account, and their regular communication keeps me informed about their environmental initiatives. It's a win-win!s",
+    img: partner8,
+  },
+  {
+    name: "Olajide Ayomide",
+    country: "Nigeria",
+    content:
+      "I've been using this waste management service for over a year now, and I couldn't be happier! Their commitment to sustainability and eco-friendly practices is truly commendable. Efficient, reliable, and environmentally conscious – the perfect combination ",
+    img: partner7,
   },
   {
     name: "Ajani Ben Dara",
     country: "Nigeria",
     content:
-      "My experience so far with tier Money is excellent! No issue with this money wallet! I recommend tier Money to anyone in seek of financial wallet! The app is  more superb when it comes international service like sending, receiving money and exchanging of like Europe, American, etc ",
+      "The team at [Waste Management Company] has exceeded my expectations. Their attention to detail and commitment to customer satisfaction set them apart. I'm impressed with how smoothly they integrate sustainability into their services. Highly recommended!",
+    img: partner6,
+  },
+  {
+    name: "Thomson Williams",
+    country: "America",
+    content:
+      "I was skeptical about waste management services until I tried this one. The team is professional, and they make the entire process seamless. I love how they prioritize recycling and reducing environmental impact. Highly recommend! ",
     img: testimonial,
   },
   {
-    name: "Ajani Ben Dara",
+    name: "Oloyede Victor",
     country: "Nigeria",
     content:
-      "My experience so far with tier Money is excellent! No issue with this money wallet! I recommend tier Money to anyone in seek of financial wallet! The app is  more superb when it comes international service like sending, receiving money and exchanging of like Europe, American, etc ",
-    img: testimonial,
+      "I appreciate the transparency of this waste management company. They provide detailed reports on our waste generation and disposal, helping us track and reduce our environmental footprint. It's refreshing to work with a company that values accountability.",
+    img: partner2,
   },
   {
-    name: "Ajani Ben Dara",
+    name: "Obi Chike",
     country: "Nigeria",
     content:
-      "My experience so far with tier Money is excellent! No issue with this money wallet! I recommend tier Money to anyone in seek of financial wallet! The app is  more superb when it comes international service like sending, receiving money and exchanging of like Europe, American, etc ",
-    img: testimonial,
-  },
-  {
-    name: "Ajani Ben Dara",
-    country: "Nigeria",
-    content:
-      "My experience so far with tier Money is excellent! No issue with this money wallet! I recommend tier Money to anyone in seek of financial wallet! The app is  more superb when it comes international service like sending, receiving money and exchanging of like Europe, American, etc ",
-    img: testimonial,
-  },
-  {
-    name: "Ajani Ben Dara",
-    country: "Nigeria",
-    content:
-      "My experience so far with tier Money is excellent! No issue with this money wallet! I recommend tier Money to anyone in seek of financial wallet! The app is  more superb when it comes international service like sending, receiving money and exchanging of like Europe, American, etc ",
-    img: testimonial,
-  },
-  {
-    name: "Ajani Ben Dara",
-    country: "Nigeria",
-    content:
-      "My experience so far with tier Money is excellent! No issue with this money wallet! I recommend tier Money to anyone in seek of financial wallet! The app is  more superb when it comes international service like sending, receiving money and exchanging of like Europe, American, etc ",
-    img: testimonial,
-  },
-  {
-    name: "Ajani Ben Dara",
-    country: "Nigeria",
-    content:
-      "My experience so far with tier Money is excellent! No issue with this money wallet! I recommend tier Money to anyone in seek of financial wallet! The app is  more superb when it comes international service like sending, receiving money and exchanging of like Europe, American, etc ",
-    img: testimonial,
-  },
-
-  {
-    name: "Ajani Ben Dara",
-    country: "Nigeria",
-    content:
-      "My experience so far with tier Money is excellent! No issue with this money wallet! I recommend tier Money to anyone in seek of financial wallet! The app is  more superb when it comes international service like sending, receiving money and exchanging of like Europe, American, etc ",
-    img: testimonial,
+      "Choosing this waste management service was one of the best decisions I've made for my business. They not only manage our waste efficiently but also offer valuable insights on how we can reduce waste production. It's a partnership focused on sustainability.",
+    img: partner1,
   },
 ];
 
@@ -287,7 +270,7 @@ export const FooterRoutes = {
       {
         icon: linkedin,
         name: "Linkedin",
-        link: "https:linkedin.com/company/gjcrecycling",
+        link: "https://www.linkedin.com/company/gjcrecycling",
       },
       {
         icon: instagram,
@@ -302,7 +285,7 @@ export const FooterRoutes = {
       {
         icon: twitter,
         name: "twitter",
-        link: "https://www/twitter.com/gjcrecycling",
+        link: "https://x.com/gjcrecycling",
       },
     ],
   },
@@ -448,7 +431,7 @@ export const contactData = {
       {
         icon: linkedin2,
         name: "Linkedin",
-        link: "https:linkedin.com/company/gjcrecycling",
+        link: "https://www.linkedin.com/company/gjcrecycling",
       },
       {
         icon: instagram2,
@@ -463,7 +446,7 @@ export const contactData = {
       {
         icon: twitter2,
         name: "twitter",
-        link: "https://www/twitter.com/gjcrecycling",
+        link: "https://x.com/gjcrecycling",
       },
     ],
   },
@@ -724,6 +707,21 @@ export const swiperOptions2: SwiperOptions = {
   },
 };
 
+export const servicesSwiperOption: SwiperOptions = {
+  centerInsufficientSlides: true,
+  slidesPerView: 1,
+  spaceBetween: 10,
+
+  autoplay: {
+    delay: 4000, // Set the delay between slide transitions in milliseconds
+    // Allow autoplay to continue even when the user interacts with the swiper
+  },
+
+  pagination: {
+    clickable: true,
+  },
+};
+
 export const aboutData = [
   {
     title: "Converting Waste to Cash",
@@ -761,5 +759,38 @@ export const missionData = [
   {
     title: "Community Engagement",
     text: " Embracing the vision of waste as a valuable resource, GJC Recycling offers specialized training to unlock the potential of recyclable materials. Through this innovative approach, individuals and communities can pave the way to financial gains while contributing to a cleaner environment. Join us in this empowering journey toward a sustainable future.",
+  },
+];
+
+export const ServicesType: methodProps = [
+  {
+    title: "Buying of waste",
+    content:
+      "As the global community continues to focus on environmental sustainability, GJC Waste Recycling Company emerges as a beacon of innovation, offering a comprehensive and convenient solution through their Recyclables Pick Up service. ",
+    img: service1,
+  },
+  {
+    title: "Exportable Pet Flake",
+    content:
+      "We employ cutting-edge recycling technologies to transform post-consumer PET bottles into high-quality flakes. Our advanced processing ensures the removal of impurities and contaminants, resulting in a clean and reliable product. ",
+    img: service2,
+  },
+  {
+    title: "Post Consumer Pet",
+    content:
+      "We employ state-of-the-art recycling technologies to ensure that every PET bottle collected is transformed into premium-quality Post-Consumer PET. Our advanced processes guarantee the removal of impurities, resulting in a material that meets or exceeds industry standards.",
+    img: service3,
+  },
+  {
+    title: "Post Industrial Pet",
+    content:
+      "We employ cutting-edge recycling techniques to ensure the highest quality of Post-Industrial PET. Our processes are designed to eliminate impurities, resulting in a material that not only meets industry standards but surpasses them.",
+    img: service3,
+  },
+  {
+    title: "Post Industrial Pet",
+    content:
+      "As industries worldwide strive to reduce their carbon footprint and embrace eco-friendly practices, GJC's commitment to sustainable solutions extends beyond waste management. Our comprehensive corporate services cater to businesses seeking to align their operations with eco-conscious principles while boosting overall efficiency ",
+    img: service4,
   },
 ];

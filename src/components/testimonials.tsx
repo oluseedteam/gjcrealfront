@@ -27,7 +27,13 @@ const Testimonials = () => {
                   key={index}
                 >
                   <div className="flex items-center ">
-                    <img src={data.img} alt={data.name} />
+                    <div className="w-14 h-14  rounded-full overflow-hidden">
+                      <img
+                        className="w-full h-full object-cover"
+                        src={data.img}
+                        alt={data.name}
+                      />
+                    </div>
                     <div className="mx-5">
                       <h2>{data.name}</h2>
                       <h2>{data.country}</h2>

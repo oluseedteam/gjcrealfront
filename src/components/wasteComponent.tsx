@@ -8,32 +8,33 @@ export const WasteComponent = ({
   _style = "md:flex grid grid-cols-2 flex-wrap items-center gap-10 md:justify-center",
   Data = WastesData,
   items = [],
-  click = true
+  click = true,
 }: {
   _style?: string;
   Data?: Array<values>;
-  items : Array<Items>;
-  click? : boolean
+  items: Array<Items>;
+  click?: boolean;
 }): JSX.Element => {
-  
   const contextValue = useContext(Context);
-  const { user, setUser,selectedItems, setSelectedItems } = contextValue;
+  const { user, setUser, selectedItems, setSelectedItems } = contextValue;
   return (
     <section className={`${_style}  gap-6  `}>
       {items?.map((i, index) => {
-        const {name, photo, id} = i
+        const { name, photo, id } = i;
         return (
           <div
-            className={`bg-secondary    flex flex-col justify-between   cursor ${selectedItems.map(e => e.id).includes(id) && 'fade'}`}
+            className={`bg-secondary    flex flex-col justify-between   cursor ${
+              selectedItems.map((e) => e.id).includes(id) && "fade"
+            }`}
             key={index}
-            onClick={()=>{
-              if(!click) return false;
-              if(_style.includes('review')) return false
-              if(selectedItems.map(e => e.id).includes(id)){
-                setSelectedItems(selectedItems.filter(d => d.id != id));
-              }else{
+            onClick={() => {
+              if (!click) return false;
+              if (_style.includes("review")) return false;
+              if (selectedItems.map((e) => e.id).includes(id)) {
+                setSelectedItems(selectedItems.filter((d) => d.id != id));
+              } else {
                 setSelectedItems([...selectedItems, i]);
-              }              
+              }
             }}
           >
             <div className="p-5">
