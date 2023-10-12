@@ -2,7 +2,7 @@ import Layout from "../common/layout";
 import Partners from "../components/partners";
 import Convert from "../components/convert";
 import Wastes from "../components/wastes";
-import Band from "../components/band";
+// import Band from "../components/band";
 import WasteMethods from "../components/methods";
 import MobileApp from "../components/mobileApp";
 import FaqsComponent from "../components/faqs";
@@ -15,8 +15,17 @@ import { ParagraphComponent } from "../components/Tags/paragraph";
 import { ImageComponent } from "../components/Tags/image";
 
 import heroBg from "../assets/herobg.jpg";
+import service1 from "../assets/service1.jpg";
+import service2 from "../assets/service2.jpg";
+import service3 from "../assets/service3.jpg";
+import service4 from "../assets/service4.jpg";
 import { useNavigate } from "react-router";
 import { Context, getUser } from "../context/UserDetails";
+import { servicesSwiperOption } from "../data";
+import { Swiper, SwiperSlide } from "swiper/react";
+import "swiper/css";
+import "swiper/css/autoplay";
+import Products from "../components/Product";
 
 const SectionComponent = () => {
   const navigate = useNavigate();
@@ -39,7 +48,23 @@ const SectionComponent = () => {
         />
       </div>
       <div>
-        <ImageComponent _style="md:w-[27rem] w-96" src={heroBg} />
+        <Swiper className="mySwiper" {...servicesSwiperOption}>
+          <SwiperSlide>
+            {" "}
+            <ImageComponent _style="md:w-[27rem] w-96" src={heroBg} />
+          </SwiperSlide>
+          <SwiperSlide>
+            <ImageComponent _style="md:w-[27rem] w-96" src={service1} />
+          </SwiperSlide>
+          <SwiperSlide>
+            {" "}
+            <ImageComponent _style="md:w-[27rem] w-96" src={service2} />
+          </SwiperSlide>
+          <SwiperSlide>
+            {" "}
+            <ImageComponent _style="md:w-[27rem] w-96" src={service3} />
+          </SwiperSlide>
+        </Swiper>
 
         {/* <img src={heroBg} alt="hero background" /> */}
       </div>
@@ -48,26 +73,27 @@ const SectionComponent = () => {
 };
 
 const HomePage = (): JSX.Element => {
-  const [loggedIn, setLoggedIn] = useState<Boolean>(
-    getUser().loggedIn || false
-  );
+  const [loggedIn] = useState<Boolean>(getUser().loggedIn || false);
   const contextValue = useContext(Context);
-  const { user, setUser, items } = contextValue;
+  const { items } = contextValue;
   const navigate = useNavigate();
   useEffect(() => {
     if (loggedIn) {
       navigate("/dashboard");
     }
   }, []);
+
+  console.log({ items });
   return (
     <>
       {!loggedIn && (
         <Layout name="Home" SectionComponent={SectionComponent}>
-          <Partners />
           <Convert />
           <Wastes items={items} />
-          <Band />
+          <Products />
+          {/* <Band /> */}
           <WasteMethods />
+          <Partners />
           <MobileApp />
           <FaqsComponent />
           <Testimonials />
