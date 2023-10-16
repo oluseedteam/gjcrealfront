@@ -6,8 +6,10 @@ import { useState, useEffect } from "react";
 import { Items, UserInfo } from "../../context/UserDetails";
 import { ResponseBody, getDashboardStats, getGrowthStats } from "../../api/handlers";
 import { useNavigate } from "react-router";
+import { useModal } from "../../context/modal";
 export const OverviewComponent : React.FC<{user : UserInfo | null, items: Array<Items> }> = ({user}): JSX.Element => {
   const navigate = useNavigate();
+  const {setModalToggle, initialState, modalToggle} = useModal()
   const [data, setData] = useState([
     {
       name: "Total bookings",
@@ -71,7 +73,7 @@ export const OverviewComponent : React.FC<{user : UserInfo | null, items: Array<
     }
     getStats()
     
-  }, []);
+  }, [modalToggle]);
 
   async function getBookingStats(){
     try {

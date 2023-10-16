@@ -29,7 +29,8 @@ type layoutType = {
   children: JSX.Element;
   text: string;
   showBooking?: boolean;
-  user: UserInfo;
+  user : UserInfo;
+  getPickUps?: Function | undefined;
 };
 
 const Layout: React.FC<layoutType> = ({
@@ -59,6 +60,8 @@ const Layout: React.FC<layoutType> = ({
         open={modalToggle.reviewOpen}
         name="reviewOpen"
       />
+      <BookingDetails text="Booking Details"         open={modalToggle.openDetails}
+        name="openDetails"/>
       <BookingDetails
         text="Booking Details"
         open={modalToggle.openDetails}
