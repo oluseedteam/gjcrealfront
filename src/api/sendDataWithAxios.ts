@@ -7,7 +7,7 @@ interface RequestOptions {
   data?: any;
 }
 
-const baseUrl : string = "https://gjcapp-09f8f8dc61f1.herokuapp.com";
+const baseUrl : string = "https://gjcrecycling-f7fa9435192b.herokuapp.com";
 
 export const sendRequestWithAxios = async (options: RequestOptions) => {
   const { endpoint, method, data, token } = options;
