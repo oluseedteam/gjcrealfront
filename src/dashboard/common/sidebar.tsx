@@ -21,10 +21,14 @@ const Links = () => {
 
   const renderLinks = SidebarLinks.map((data, index) => {
     return (
-      <div onClick={(e)=>{
-        if(data.path == '/login') {
-          e.preventDefault()        
-        localStorage.removeItem('user')}}}>
+      <div
+        onClick={(e) => {
+          if (data.path == "/login") {
+            e.preventDefault();
+            localStorage.removeItem("user");
+          }
+        }}
+      >
         <NavLink
           key={data.name}
           className={`text-xl flex items-center gap-3 p-3 w-full rounded-s-xl ${
@@ -44,7 +48,9 @@ const Links = () => {
 const Sidebar = (): JSX.Element => {
   return (
     <section className=" pl-4 my-10 text-white">
-      <LightLogoComponent />
+      <div className="bg-white  w-fit h-fit rounded-full mx-auto">
+        <LightLogoComponent />
+      </div>
       <Links />
     </section>
   );
