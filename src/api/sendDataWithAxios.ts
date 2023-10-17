@@ -6,6 +6,7 @@ interface RequestOptions {
   token?: string;
   data?: any;
 }
+
 const baseUrl: string = "https://gjcrecycling-f7fa9435192b.herokuapp.com";
 
 export const sendRequestWithAxios = async (options: RequestOptions) => {

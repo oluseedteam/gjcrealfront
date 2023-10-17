@@ -39,7 +39,7 @@ const Layout: React.FC<layoutProp> = ({
             <Heading1Component _style="my-5" text="GJC  Recycling" />
             <ParagraphComponent
               _style="text-white text-light my-3 font-gsans-light"
-              text="Lorem ipsum dolor sit amet consectetur. Tincidunt ipsum enim "
+              text="Unlocking Nigeria's Renewable Energy Potential Through Effective Waste Management."
             />
           </div>
           <NavLink className="my-5 flex items-center gap-4" to="/">
