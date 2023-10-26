@@ -263,7 +263,7 @@ export const FooterRoutes = {
     routes: [
       { icon: phone, name: "+2347065911838" },
       { icon: phone, name: "+2349126390288" },
-      { icon: envelope, name: "gjcrecycling@gmail.com" },
+      { icon: envelope, name: "info@gjcrecycling.com" },
     ],
     title2: "Social Media",
     routes2: [
@@ -424,7 +424,7 @@ export const contactData = {
     title: "Get in Touch",
     routes: [
       { icon: phone2, name: "+23465911838" },
-      { icon: envelope2, name: "gjcrecycling@gmail.com" },
+      { icon: envelope2, name: "info@gjcrecycling.com" },
     ],
     title2: "Social Media",
     routes2: [
