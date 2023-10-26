@@ -14,11 +14,12 @@ import { ParagraphComponent } from "../components/Tags/paragraph";
 
 import { ImageComponent } from "../components/Tags/image";
 
-import heroBg from "../assets/herobg.jpg";
-import service1 from "../assets/service1.jpg";
-import service2 from "../assets/service2.jpg";
-import service3 from "../assets/service3.jpg";
-import service4 from "../assets/service4.jpg";
+import heroBg from "../assets/heroBg.jpg";
+import service1 from "../assets/hero1.jpg";
+import service2 from "../assets/hero6.jpg";
+import service3 from "../assets/hero3.jpg";
+import service4 from "../assets/hero4.jpg";
+import service5 from "../assets/hero5.jpg";
 import { useNavigate } from "react-router";
 import { Context, getUser } from "../context/UserDetails";
 import { servicesSwiperOption } from "../data";
@@ -50,23 +51,23 @@ const SectionComponent = () => {
       <div>
         <Swiper className="mySwiper" {...servicesSwiperOption}>
           <SwiperSlide>
-            {" "}
-            <ImageComponent _style="md:w-[27rem] w-96" src={heroBg} />
-          </SwiperSlide>
-          <SwiperSlide>
-            <ImageComponent _style="md:w-[27rem] w-96" src={service1} />
+            <ImageComponent _style="md:w-[27rem] w-96 h-72" src={service1} />
           </SwiperSlide>
           <SwiperSlide>
             {" "}
-            <ImageComponent _style="md:w-[27rem] w-96" src={service2} />
+            <ImageComponent _style="md:w-[27rem] w-96 h-72" src={service2} />
           </SwiperSlide>
           <SwiperSlide>
             {" "}
-            <ImageComponent _style="md:w-[27rem] w-96" src={service4} />
+            <ImageComponent _style="md:w-[27rem] w-96 h-72" src={service4} />
           </SwiperSlide>
           <SwiperSlide>
             {" "}
-            <ImageComponent _style="md:w-[27rem] w-96" src={service3} />
+            <ImageComponent _style="md:w-[27rem] w-96 h-72" src={service3} />
+          </SwiperSlide>
+          <SwiperSlide>
+            {" "}
+            <ImageComponent _style="md:w-[27rem] w-96 h-72" src={service5} />
           </SwiperSlide>
         </Swiper>
 
