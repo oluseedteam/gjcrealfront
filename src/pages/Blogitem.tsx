@@ -1,9 +1,7 @@
 import React, { useState } from "react";
 import { Heading1Component } from "../components/Tags/heading";
 import { ParagraphComponent } from "../components/Tags/paragraph";
-import { NavLink } from "react-router-dom";
 import { ImageComponent } from "../components/Tags/image";
-import share from "../assets/share.png";
 import { ButtonType } from "../data";
 
 export type blogItemProps = {

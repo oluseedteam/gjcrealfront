@@ -1,8 +1,7 @@
-import React, { useState, useContext } from "react";
+import React, { useContext } from "react";
 import Layout from "./common/layout";
 import { modalProps } from "../types";
 import { WasteComponent } from "../components/wasteComponent";
-import { ButtonComponent } from "../components/Tags/button";
 import { useModal } from "../context/modal";
 import { WastesData } from "../data";
 import { Context } from "../context/UserDetails";
@@ -13,9 +12,9 @@ const SelectWaste: React.FC<modalProps> = ({
   text,
   name,
 }): JSX.Element => {
-  const { modalToggle, initialState, setModalToggle } = useModal();
+  const { initialState, setModalToggle } = useModal();
   const contextValue = useContext(Context);
-  const { user, setUser,selectedItems, items } = contextValue;
+  const { selectedItems, items } = contextValue;
 
   return (
     <>

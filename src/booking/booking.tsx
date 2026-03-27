@@ -1,8 +1,7 @@
 import { modalProps } from "../types";
 import Layout from "./common/layout";
 
-import { InputComponent, SelectComponent } from "../components/Tags/input";
-import { ButtonComponent } from "../components/Tags/button";
+import { InputComponent } from "../components/Tags/input";
 import { useState, useEffect, useContext } from "react";
 import { useModal } from "../context/modal";
 import { Context } from "../context/UserDetails";
@@ -64,10 +63,6 @@ const Booking: React.FC<modalProps> = ({ open, name, text }): JSX.Element => {
     }
   }
 
-  const VerifyBooking = (e: React.MouseEvent<HTMLButtonElement>) => {
-    e.preventDefault();
-    setModalToggle({ ...initialState, reviewOpen: true });
-  };
   function compareTimes(time1 :string , time2 : string) {
     const [hours1, minutes1] = time1.split(":").map(Number);
     const [hours2, minutes2] = time2.split(":").map(Number);
@@ -81,13 +76,9 @@ const Booking: React.FC<modalProps> = ({ open, name, text }): JSX.Element => {
       return -1; // time1 is earlier than time2
     } else if (date1 > date2) {
       toast.error("Invalid pick up time")
-      setPickUpTimeOne("");
-      setPickUpTimeTwo("");
       return 1; // time1 is later than time2
     } else {
       toast.error("Invalid pick up time")
-      setPickUpTimeOne("");
-      setPickUpTimeTwo("");
       return 0; // time1 is equal to time2
     }
   }
@@ -95,8 +86,8 @@ const Booking: React.FC<modalProps> = ({ open, name, text }): JSX.Element => {
 
   // const [values, setValues] = useState<valueProps>(bookingValues);
   const [selectedLocation, setSelectedLocation] = useState<string>('');
-  const [pickUpTimeOne, setPickUpTimeOne] = useState<string>('');
-  const [pickUpTimeTwo, setPickUpTimeTwo] = useState<string>('');
+  
+  
 
   useEffect(()=>{
     setSelectedLocation(locations[0]?.id || '');

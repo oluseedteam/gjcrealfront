@@ -1,20 +1,16 @@
-import { PropsWithChildren, useState } from "react";
+import { useState } from "react";
 import Layout from "./layout";
-import { ButtonComponent } from "../components/Tags/button";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import { Swiper, SwiperSlide, useSwiper } from "swiper/react";
+import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
-import ResetPassword from "./resetPassword";
-import RequestTokenComponent from "./requestToken";
-import { InputComponent } from "../components/Tags/input";
-import { NavLink, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import {useEffect} from 'react'
 import { getUser } from "../context/UserDetails";
 import { ButtonType } from "../data";
 import { requestResetToken } from "../api/handlers";
 const PasswordReset = (): JSX.Element => {
-  const [loggedIn, setLoggedIn] = useState<Boolean>(getUser().loggedIn || false);
+  const [loggedIn] = useState<Boolean>(getUser().loggedIn || false);
   const [email, setEmail] = useState('');
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
@@ -23,7 +19,7 @@ const PasswordReset = (): JSX.Element => {
       navigate('/dashboard');
     }
   },[])
-  const [heading, setHeading] = useState({
+  const [heading] = useState({
     title: "Forgot Password",
     text: "Enter the email you used to register on the system",
     subTitile: "",

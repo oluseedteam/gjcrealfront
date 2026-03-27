@@ -16,7 +16,6 @@ type layoutProps = {
 
 const SubLayout: React.FC<layoutProps> = ({
   text,
-  title,
   children,
   subText,
   _style2,

@@ -1,4 +1,4 @@
-import React, { ReactNode, useState } from "react";
+import React, { useState } from "react";
 
 import { modalProps } from "../../types";
 
@@ -16,9 +16,8 @@ const Layout: React.FC<modalProps> = ({
   children,
   width = "min-w-[60vw] w-full",
   text,
-  name,
 }): JSX.Element => {
-  const { initialState, setModalToggle } = useModal();
+  
   const [action, setAction] = useState<boolean>(false);
   return (
     <>

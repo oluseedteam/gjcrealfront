@@ -10,7 +10,7 @@ const Footer = (): JSX.Element => {
       <div className="">
         <h3 className="text-base font-semibold mb-3">{title}</h3>
         <nav className="flex flex-col gap-2 font-light text-light font-gsans-light">
-          {routes.map((data, index) => {
+          {routes.map((data) => {
             return data.path ? (
               <NavLink key={data.name} className="text-sm" to={data.path}>
                 {data.name}

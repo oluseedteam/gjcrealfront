@@ -5,7 +5,7 @@ import SubLayout from "../common/subLayout";
 import { Swiper, SwiperSlide } from "swiper/react";
 import SwiperCore from "swiper";
 import { swiperOptions } from "../data";
-import { Navigation, Pagination, Scrollbar, Autoplay } from "swiper/modules";
+import { Autoplay } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/autoplay";
 

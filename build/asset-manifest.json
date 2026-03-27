@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/static/css/main.943722cc.css",
-    "main.js": "/static/js/main.28ee59bc.js",
+    "main.css": "/static/css/main.4e13f65c.css",
+    "main.js": "/static/js/main.71551c64.js",
     "static/js/787.3c8f1bfb.chunk.js": "/static/js/787.3c8f1bfb.chunk.js",
     "static/media/headerBg.png": "/static/media/headerBg.7ab5086c7f970c0854dc.png",
     "static/media/service2.jpg": "/static/media/service2.912f72851be1529406bd.jpg",
@@ -11,16 +11,20 @@
     "static/media/bandbg.png": "/static/media/bandbg.21d78195c7bab3811a11.png",
     "static/media/collection1.png": "/static/media/collection1.d9cf9547bc1d37a2eec6.png",
     "static/media/collection2.png": "/static/media/collection2.41ce007b415847652781.png",
+    "static/media/hero4.jpg": "/static/media/hero4.0784ccc3dc03a4be20ab.jpg",
+    "static/media/hero5.jpg": "/static/media/hero5.2af55b4a4f7c2a15543c.jpg",
     "static/media/collection3.png": "/static/media/collection3.e713ec1bedea39229f9b.png",
+    "static/media/hero3.jpg": "/static/media/hero3.e258df8e244005de8702.jpg",
     "static/media/sidebarbg.png": "/static/media/sidebarbg.dfe3d8116aae8e2ec206.png",
     "static/media/service3.jpg": "/static/media/service3.ce4e02b985b9ffd55d20.jpg",
     "static/media/oluseed.png": "/static/media/oluseed.44d999421ff67f0b8dae.png",
     "static/media/hero2.png": "/static/media/hero2.f1da0c45b628068fe543.png",
+    "static/media/hero1.jpg": "/static/media/hero1.8d850b43b44e9c2d401f.jpg",
     "static/media/team.png": "/static/media/team.d2d54fac4ea689c302dc.png",
+    "static/media/hero6.jpg": "/static/media/hero6.ec59f8e68ab156549887.jpg",
     "static/media/logo3.png": "/static/media/logo3.e9bd6666446fdd5c5a3a.png",
     "static/media/pattern.png": "/static/media/pattern.367df1ba9699a3e0eb7b.png",
     "static/media/waste1.png": "/static/media/waste1.426ca74b326ab06f78de.png",
-    "static/media/herobg.jpg": "/static/media/herobg.8ad0aaf3b7b4651ab079.jpg",
     "static/media/waste6.png": "/static/media/waste6.cbb70d713b0994611692.png",
     "static/media/service4.jpg": "/static/media/service4.0a5cf63b58b3bb0697ea.jpg",
     "static/media/waste10.png": "/static/media/waste10.46150d9748edc6dde385.png",
@@ -40,12 +44,12 @@
     "static/media/mask.png": "/static/media/mask.a127fc72d5295b5fa5d4.png",
     "static/media/bbn.jpeg": "/static/media/bbn.920f5359dc4807c75be1.jpeg",
     "index.html": "/index.html",
-    "main.943722cc.css.map": "/static/css/main.943722cc.css.map",
-    "main.28ee59bc.js.map": "/static/js/main.28ee59bc.js.map",
+    "main.4e13f65c.css.map": "/static/css/main.4e13f65c.css.map",
+    "main.71551c64.js.map": "/static/js/main.71551c64.js.map",
     "787.3c8f1bfb.chunk.js.map": "/static/js/787.3c8f1bfb.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.943722cc.css",
-    "static/js/main.28ee59bc.js"
+    "static/css/main.4e13f65c.css",
+    "static/js/main.71551c64.js"
   ]
 }

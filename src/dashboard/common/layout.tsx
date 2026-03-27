@@ -2,7 +2,6 @@ import Sidebar from "./sidebar";
 import sidebarbg from "../../assets/sidebarbg.png";
 import { ButtonComponent } from "../../components/Tags/button";
 import notificationIcon from "../../assets/notification.png";
-import icon from "../../assets/small_img.png";
 import { BsFillArrowLeftSquareFill } from "react-icons/bs";
 import { MdMenu } from "react-icons/md";
 import { useNavigate } from "react-router";

@@ -7,12 +7,10 @@ import { useNavigate, useParams } from "react-router";
 import { useModal } from "../context/modal";
 import { ResponseBody, verifyEmail } from "../api/handlers";
 const Index = (): JSX.Element => {
-  const [loggedIn, setLoggedIn] = useState<Boolean>(
-    getUser().loggedIn || false
-  );
+  
   const navigate = useNavigate();
   const contextValue = useContext(Context);
-  const { user, setUser, items } = contextValue;
+  const { user, items } = contextValue;
   const { initialState, setModalToggle } = useModal();
   const { token } = useParams();
 

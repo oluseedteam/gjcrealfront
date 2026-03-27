@@ -1,15 +1,13 @@
 import { NavLink, useNavigate } from "react-router-dom";
-import React, { useRef, useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 
-import { BsArrowDownLeftCircleFill } from "react-icons/bs";
 
-import { LogoComponent, LightLogoComponent } from "./logo";
+import { LogoComponent } from "./logo";
 import { LinkRoutes } from "../data";
 import { ButtonComponent } from "../components/Tags/button";
 import { motion, AnimatePresence } from "framer-motion";
 import { sidebarVariant, transition } from "../variants";
 import { MdMenu } from "react-icons/md";
-import ScrollIntoView from "react-scroll-into-view";
 
 type componentProps = {
   Component?: React.ComponentType;
@@ -19,7 +17,6 @@ type componentProps = {
 const Header = ({ Component }: componentProps): JSX.Element => {
   const [open, setOpen] = useState(false);
   const navigate = useNavigate();
-  const ref = useRef(null);
 
   const Scroll = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -46,7 +43,7 @@ const Header = ({ Component }: componentProps): JSX.Element => {
         >
           <LogoComponent />
           <nav className="flex  font-gsans-medium justify-between mx-auto flex-1 max-w-sm">
-            {LinkRoutes.map(({ name, path }, index) => {
+            {LinkRoutes.map(({ name, path }) => {
               return (
                 <li className="list-none" onClick={Scroll}>
                   <NavLink key={name} to={path}>
@@ -93,7 +90,7 @@ const Header = ({ Component }: componentProps): JSX.Element => {
                   animate="visible"
                   className=" shadow-2xl  font-gsans-medium flex-col  gap-5 rounded-md my-4 p-3 flex items-center justify-center bg-white"
                 >
-                  {LinkRoutes.map(({ name, path }, index) => {
+                  {LinkRoutes.map(({ name, path }) => {
                     return (
                       <li className="list-none" onClick={Scroll}>
                         <NavLink

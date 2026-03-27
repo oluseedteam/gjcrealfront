@@ -5,10 +5,10 @@ import { useEffect, useState, useContext } from "react";
 import { Context, UserInfo, getUser } from "../context/UserDetails";
 import { useNavigate } from "react-router";
 const Index = (): JSX.Element => {
-  const [loggedIn, setLoggedIn] = useState<Boolean>(getUser().loggedIn || false);
+  const [loggedIn] = useState<Boolean>(getUser().loggedIn || false);
   const navigate = useNavigate();
   const contextValue = useContext(Context);
-  const { user, setUser, items } = contextValue;
+  const { user, items } = contextValue;
   useEffect(()=>{
     if (!loggedIn) {
       navigate('/');

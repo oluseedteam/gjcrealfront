@@ -1,7 +1,6 @@
 import axios, { AxiosResponse, Method } from "axios";
-import { AxiosError } from "axios";
 import { sendRequestWithAxios } from "./sendDataWithAxios";
-import { Booking, Items, UserInfo } from "../context/UserDetails";
+import { Booking, UserInfo } from "../context/UserDetails";
 
 export interface ResponseBody {
   status?: number;

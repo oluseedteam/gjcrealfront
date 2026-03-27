@@ -1,4 +1,3 @@
-import { OverviewData } from "../../data";
 import overviewBg from "../../assets/overviewBg.png";
 import credit from "../../assets/vector1.png";
 import debit from "../../assets/vector2.png";
@@ -9,7 +8,7 @@ import { useNavigate } from "react-router";
 import { useModal } from "../../context/modal";
 export const OverviewComponent : React.FC<{user : UserInfo | null, items: Array<Items> }> = ({user}): JSX.Element => {
   const navigate = useNavigate();
-  const {setModalToggle, initialState, modalToggle} = useModal()
+  const {modalToggle} = useModal()
   const [data, setData] = useState([
     {
       name: "Total bookings",
@@ -107,7 +106,7 @@ export const OverviewComponent : React.FC<{user : UserInfo | null, items: Array<
     }
 
   } 
-  const renderOverview = data.map((data, index) => {
+  const renderOverview = data.map((data) => {
     return (
       <div
         style={{ backgroundImage: `url(${overviewBg})` }}

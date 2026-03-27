@@ -10,7 +10,6 @@ import { RegisterValues } from "../data";
 import { useNavigate } from "react-router";
 import { NavLink } from "react-router-dom";
 import { ResponseBody, loginHandler } from "../api/handlers";
-import axios, { AxiosError, AxiosResponse } from "axios";
 import { Context, getUser } from "../context/UserDetails";
 
 import { ToastContainer, toast } from "react-toastify";
@@ -19,10 +18,10 @@ import "react-toastify/dist/ReactToastify.css";
 const Login = (): JSX.Element => {
   const [values, setValues] = useState<values>(RegisterValues);
   const contextValue = useContext(Context);
-  const { user, setUser } = contextValue;
+  const { setUser } = contextValue;
   const [loading, setLoading] = useState<Boolean>(false);
   const navigate = useNavigate();
-  const [loggedIn, setLoggedIn] = useState<Boolean>(
+  const [loggedIn] = useState<Boolean>(
     getUser().loggedIn || false
   );
   useEffect(() => {

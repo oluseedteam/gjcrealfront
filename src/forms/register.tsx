@@ -2,7 +2,7 @@ import Layout from "./layout";
 import { InputComponent } from "../components/Tags/input";
 import { ButtonComponent } from "../components/Tags/button";
 
-import { PropsWithChildren, useState, useContext } from "react";
+import { useState, useContext } from "react";
 
 import { values } from "../types";
 
@@ -17,7 +17,7 @@ import { useEffect } from "react";
 
 import PasswordComponent from "./password";
 import VerifyEmail from "./verifyEmail";
-import { ResponseBody, loginHandler, registerHandler } from "../api/handlers";
+import { ResponseBody, registerHandler } from "../api/handlers";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { Context, getUser } from "../context/UserDetails";
@@ -27,8 +27,8 @@ const Register = (): JSX.Element => {
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const contextValue = useContext(Context);
-  const { user, setUser } = contextValue;
-  const [loggedIn, setLoggedIn] = useState<Boolean>(
+  const { setUser } = contextValue;
+  const [loggedIn] = useState<Boolean>(
     getUser().loggedIn || false
   );
   useEffect(() => {
@@ -80,7 +80,7 @@ const Register = (): JSX.Element => {
       console.log(error);
     }
   };
-  const SwiperNextButton = ({ children }: PropsWithChildren) => {
+  const SwiperNextButton = () => {
     const swiper = useSwiper();
 
     const handleSubmit = (e: React.MouseEvent<HTMLButtonElement>) => {
@@ -109,7 +109,7 @@ const Register = (): JSX.Element => {
     );
   };
 
-  const SwiperPrevButton = ({ children }: PropsWithChildren) => {
+  const SwiperPrevButton = () => {
     const swiper = useSwiper();
 
     const BackToRegister = () => {

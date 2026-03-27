@@ -95,9 +95,6 @@ export const SelectComponent: React.FC<inputProps & selectProps> = ({
   _style,
   options,
 }): JSX.Element => {
-  const handleChange = (e: ChangeEvent<HTMLTextAreaElement>) => {
-    setValues({ ...values, [e.target.name]: e.target.value });
-  };
   return (
     <div className="flex my-3 flex-col">
       <label className="pb-3 text-sm" htmlFor={name}>

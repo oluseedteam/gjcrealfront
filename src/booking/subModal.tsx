@@ -14,7 +14,7 @@ export const CancelComponent: React.FC<{
 }> = ({ open, setOpen }): JSX.Element => {
   const { initialState, setModalToggle } = useModal();
   const contextValue = useContext(Context);
-  const { user, locations,values, setValues, setSelectedItems } = contextValue;
+  const { setSelectedItems } = contextValue;
 
   const CloseActiveModal = () => {
     setModalToggle(initialState);
@@ -53,7 +53,7 @@ export const DeleteComponent: React.FC<{
 }> = ({ open, setOpen }): JSX.Element => {
   const { initialState, setModalToggle } = useModal();
   const contextValue = useContext(Context);
-  const { user, locations,values, setValues, setSelectedItems } = contextValue;
+  const { setSelectedItems } = contextValue;
 
   const CloseActiveModal = () => {
     setModalToggle({...initialState, openDetails : false});
@@ -95,7 +95,7 @@ export const DoneComponent: React.FC<{
   setOpen: React.Dispatch<React.SetStateAction<boolean>>;
 }> = ({ open, setOpen }): JSX.Element => {
   const contextValue = useContext(Context);
-  const { user, locations,values, setValues, setSelectedItems } = contextValue;
+  const { user, values } = contextValue;
 
   function convertTo12HourFormat(time24 : string) {
     const [hours24, minutes] = time24.split(":").map(Number);

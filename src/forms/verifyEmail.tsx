@@ -1,5 +1,5 @@
 import React, {useContext} from "react";
-import { NavLink, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import SubLayout from "../booking/common/subLayout";
 import { ButtonComponent } from "../components/Tags/button";
 import { Context } from "../context/UserDetails";

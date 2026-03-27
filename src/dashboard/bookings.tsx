@@ -1,18 +1,17 @@
 import Layout from "./common/layout";
 import { OverviewComponent } from "./common/overview";
 import { ButtonComponent } from "../components/Tags/button";
-import { AllPickups, headerData, buttonStates } from "../data";
+import { headerData, buttonStates } from "../data";
 import { useEffect, useState, useContext } from "react";
-import { NavLink, useNavigate } from "react-router-dom";
-import { values } from "../types";
+import { useNavigate } from "react-router-dom";
 import { Booking, Context, UserInfo, getUser } from "../context/UserDetails";
 import { getAllBookings, getAllCancelledBookings, getAllNewBookings, getAllPendingBookings, getSuccessfulBookings } from "../api/handlers";
 import { useModal } from "../context/modal";
 
 const Bookings = (): JSX.Element => {
-  const [loggedIn, setLoggedIn] = useState<Boolean>(getUser().loggedIn || false);
+  const [loggedIn] = useState<Boolean>(getUser().loggedIn || false);
   const contextValue = useContext(Context);
-  const { user, setUser, items,locations, setSelectedBooking, selectedBooking } = contextValue;
+  const { user, items,locations, setSelectedBooking, selectedBooking } = contextValue;
   const [allBookings, setAllBookings] = useState<Array<Booking>>([]);
   const [allPendingBookings, setAllPendingBookings] = useState<Array<Booking>>([]);
   const [allCancelledBookings, setAllCancelledBookings] = useState<Array<Booking>>([]);

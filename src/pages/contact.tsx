@@ -7,16 +7,16 @@ import Wastes from "../components/wastes";
 import Pickup from "../components/pickup";
 import Drop from "../components/drop";
 import ContactForm from "../components/contact";
-import { NavLink, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { useState, useEffect, useContext } from "react";
 import { Context, getUser } from "../context/UserDetails";
 
 const Contact = (): JSX.Element => {
-  const [loggedIn, setLoggedIn] = useState<Boolean>(
+  const [loggedIn] = useState<Boolean>(
     getUser().loggedIn || false
   );
   const contextValue = useContext(Context);
-  const { user, setUser, items } = contextValue;
+  const { items } = contextValue;
   const navigate = useNavigate();
   useEffect(() => {
     if (loggedIn) {

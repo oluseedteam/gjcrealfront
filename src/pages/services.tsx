@@ -1,5 +1,4 @@
 import Layout from "../common/layout";
-import dispose from "../assets/dispose.png";
 import { ParagraphComponent } from "../components/Tags/paragraph";
 
 import SubLayout from "../common/subLayout";

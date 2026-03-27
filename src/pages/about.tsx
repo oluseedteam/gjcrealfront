@@ -1,19 +1,16 @@
 import Layout from "../common/layout";
-import dispose from "../assets/dispose.png";
 import { ParagraphComponent } from "../components/Tags/paragraph";
 import Partners from "../components/partners";
 import Band from "../components/band";
 import SubLayout from "../common/subLayout";
-import Team from "../components/team";
 
 import { aboutData, missionData } from "../data";
-import { Heading1Component } from "../components/Tags/heading";
 import { useState, useEffect } from "react";
-import { NavLink, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { getUser } from "../context/UserDetails";
 
 const About = (): JSX.Element => {
-  const [loggedIn, setLoggedIn] = useState<Boolean>(
+  const [loggedIn] = useState<Boolean>(
     getUser().loggedIn || false
   );
   const navigate = useNavigate();
@@ -43,7 +40,7 @@ const About = (): JSX.Element => {
             <h1 className="text-center text-xl my-5 font-black font-gsans-bold text-primary md:text-3xl">
               Our Mission Statement
             </h1>
-            {missionData.map((data, index) => {
+            {missionData.map((data) => {
               return (
                 <div className="">
                   <h1 className="text-xl font-bold">{data.title}</h1>
@@ -56,7 +53,7 @@ const About = (): JSX.Element => {
             <h1 className="text-center text-xl my-5 font-black font-gsans-bold text-primary md:text-3xl">
               What Makes Us Special
             </h1>
-            {aboutData.map((data, index) => {
+            {aboutData.map((data) => {
               return (
                 <div className="">
                   <h1 className="text-xl font-bold">{data.title}</h1>

@@ -1,15 +1,14 @@
 import { InputComponent } from "../components/Tags/input";
 import { ButtonComponent } from "../components/Tags/button";
-import React, { useState } from "react";
+import React from "react";
 import { values } from "../types";
-import { validateComponent } from "../utils/validate";
 const PasswordComponent: React.FC<{
   setOpen: React.Dispatch<React.SetStateAction<boolean>>;
   values: values;
   setValues: React.Dispatch<React.SetStateAction<values>>;
   validateInputs: Function;
   loading: Boolean;
-}> = ({ setOpen, values, setValues, validateInputs, loading }): JSX.Element => {
+}> = ({ values, setValues, validateInputs, loading }): JSX.Element => {
   const createPassword = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
     validateInputs();

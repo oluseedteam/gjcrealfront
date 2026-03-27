@@ -1,15 +1,12 @@
 import { modalProps } from "../types";
 import Layout from '../booking/common/layout'
-import { InputComponent, SelectComponent } from "../components/Tags/input";
-import { ButtonComponent } from "../components/Tags/button";
 import { useState, useEffect } from "react";
 import { useModal } from "../context/modal";
 import { WasteComponent } from "../components/wasteComponent";
-import { DeleteComponent, DoneComponent } from "../booking/subModal";
+import { DeleteComponent } from "../booking/subModal";
 import { Context, Items } from "../context/UserDetails";
 import {useContext}from 'react'
-import { ButtonType, WastesData } from "../data";
-import { useNavigate } from "react-router";
+import { ButtonType } from "../data";
 import { ResponseBody, cancelBooking } from "../api/handlers";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -19,10 +16,9 @@ type valueProps = {
 
 const BookingDetails: React.FC<modalProps> = ({ open, name, text }): JSX.Element => {
   const { initialState, setModalToggle } = useModal();
-  const navigate = useNavigate();
   const [deleteOpen, setDeleteOpen]= useState(false)
   const contextValue = useContext(Context);
-  const { user,setUser,selectedItems, items, selectedBooking, locations } = contextValue;
+  const { user,items, selectedBooking, locations } = contextValue;
   const [wastes, setWastes] = useState<Array<Items>>([]);
   const [loading, setLoading] = useState<boolean>(false);
   const bookingValues = {
@@ -33,16 +29,8 @@ const BookingDetails: React.FC<modalProps> = ({ open, name, text }): JSX.Element
     address: "Ikeja",
   };
 
-  const handleSubmit = (e: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
-    e.preventDefault();
-    setModalToggle(initialState);
-  };
 
-  const handleDelete = () =>{
-    setModalToggle(initialState);
-    setDeleteOpen(true)
-  }
-  const [values, setValues] = useState<valueProps>(bookingValues);
+  
 
   const handleClick= async () => {
     try {

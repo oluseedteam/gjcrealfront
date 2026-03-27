@@ -14,7 +14,6 @@ import { ParagraphComponent } from "../components/Tags/paragraph";
 
 import { ImageComponent } from "../components/Tags/image";
 
-import heroBg from "../assets/heroBg.jpg";
 import service1 from "../assets/hero1.jpg";
 import service2 from "../assets/hero6.jpg";
 import service3 from "../assets/hero3.jpg";

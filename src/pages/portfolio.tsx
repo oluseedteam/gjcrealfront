@@ -1,19 +1,15 @@
 import Layout from "../common/layout";
 import { PorfolioData } from "../data";
-import { Heading1Component } from "../components/Tags/heading";
-import { ParagraphComponent } from "../components/Tags/paragraph";
 import Band from "../components/band";
 import FaqsComponent from "../components/faqs";
-import { NavLink, useNavigate } from "react-router-dom";
-import { ImageComponent } from "../components/Tags/image";
+import { useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
 import SubLayout from "../common/subLayout";
-import share from "../assets/share.png";
 import { getUser } from "../context/UserDetails";
 import BlogItem from "./Blogitem";
 
 const Portfolio = (): JSX.Element => {
-  const [loggedIn, setLoggedIn] = useState<Boolean>(
+  const [loggedIn] = useState<Boolean>(
     getUser().loggedIn || false
   );
   const navigate = useNavigate();

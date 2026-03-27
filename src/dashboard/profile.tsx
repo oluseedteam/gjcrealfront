@@ -1,12 +1,9 @@
 import Layout from "./common/layout";
-import { InputComponent, SelectComponent } from "../components/Tags/input";
-import { ButtonComponent } from "../components/Tags/button";
+import { InputComponent } from "../components/Tags/input";
 import React, { useState, useEffect, useContext } from "react";
 import { values } from "../types";
 import uploadBtn from "../assets/uploadbtn.png";
-import profileImg from "../assets/profileImg.png";
 import { useNavigate } from "react-router-dom";
-import { LanguageData } from "../data";
 import { Context, UserInfo, getUser } from "../context/UserDetails";
 import { ResponseBody, modifyInfo, modifyUserPassword } from "../api/handlers";
 import { ToastContainer, toast } from "react-toastify";
@@ -42,13 +39,13 @@ const Profile = (): JSX.Element => {
   };
 
   const [values, setValues] = useState<values>({});
-  const [loggedIn, setLoggedIn] = useState<Boolean>(
+  const [loggedIn] = useState<Boolean>(
     getUser().loggedIn || false
   );
   const [oldPassword, setOldPassword] = useState<string | undefined>("");
   const [newPassword, setNewPassword] = useState<string | undefined>("");
   const [language, setLanguage] = useState<string | undefined>("english");
-  const [imageFile, setImageFile] = useState<string | File>("");
+  
   const contextValue = useContext(Context);
   const { user, setUser } = contextValue;
   const navigate = useNavigate();
@@ -57,38 +54,6 @@ const Profile = (): JSX.Element => {
       navigate("/");
     }
   }, []);
-  const UpdateComponent: React.FC<UpdateProps> = ({
-    title,
-    setValues,
-    values,
-    name,
-    text,
-  }) => {
-    return (
-      <form className="flex md:flex-row flex-col md:items-center gap-1 md:gap-5 justify-between">
-        <div className="flex-1">
-          <h1 className="md:text-2xl text-xl font-gsans-medium font-semibold capitalize">
-            {title}
-          </h1>
-          <p className="my-3">{text}</p>
-        </div>
-        <div className="flex-col flex-1 w-full  flex ">
-          <InputComponent
-            _style="  border-[1px] rounded-md  shadow-none p-3 border-[#C2C2C2]"
-            values={values}
-            setValues={setValues}
-            name={name}
-            label=""
-          />
-          <ButtonComponent
-            _style="px-3 self-start"
-            type="dark"
-            title="Save Change"
-          />
-        </div>
-      </form>
-    );
-  };
 
   async function modify(
     key: string,

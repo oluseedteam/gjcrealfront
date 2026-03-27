@@ -1,8 +1,7 @@
 import { modalProps } from "../types";
 import Layout from "./common/layout";
 
-import { InputComponent, SelectComponent } from "../components/Tags/input";
-import { ButtonComponent } from "../components/Tags/button";
+import { InputComponent } from "../components/Tags/input";
 import { useState, useContext } from "react";
 import { useModal } from "../context/modal";
 
@@ -17,24 +16,13 @@ import { createNewBooking } from "../api/handlers";
 
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-type valueProps = {
-  [key: string]: string;
-};
-
 const Review: React.FC<modalProps> = ({ open, name, text }): JSX.Element => {
   const { initialState, setModalToggle } = useModal();
   const contextValue = useContext(Context);
-  const { user, setUser, items, selectedItems, setSelectedItems, values, setValues,locations } = contextValue;
+  const { user, selectedItems, setSelectedItems, values, setValues,locations } = contextValue;
   const navigate = useNavigate();
   const [action, setAction] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(false);
-
-  const handleSubmit = (e: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
-    e.preventDefault();
-    setModalToggle({ ...initialState, otpOpen: true });
-    setAction(true);
-    navigate("/dashboard/bookings");
-  };
 
   const createBooking = async () =>{
     try {
@@ -51,7 +39,7 @@ const Review: React.FC<modalProps> = ({ open, name, text }): JSX.Element => {
       setLoading(false);
       console.log(response);
       
-      if(response.status == 201){
+      if(response.status === 201){
         values.bookingId = response.data.bookingId;
         setSelectedItems([]);
         setModalToggle({ ...initialState, otpOpen: true });
@@ -145,7 +133,7 @@ const Review: React.FC<modalProps> = ({ open, name, text }): JSX.Element => {
               <input
                 className={`text-sm outline-none p-2 shadow-md`}
                 type='text'
-                value={locations?.filter(i => i.id == values?.location)[0]?.name}
+                value={locations?.filter(i => i.id === values?.location)[0]?.name}
                 name='location'
                 disabled
               />

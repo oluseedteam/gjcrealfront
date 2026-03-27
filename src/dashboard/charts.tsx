@@ -99,7 +99,7 @@ const Charts : React.FC<{user : UserInfo | null }> = ({user}): JSX.Element => {
     // colors: ["#BAEDBD", "#C6C7F8", "#000000", "#FCB495"],
     colors: [ "#C6C7F8", "#000000", "#FCB495"],
     plotOptions: {
-      formatter: function (val: number) {
+      formatter: function () {
         return `  `;
       },
       pie: {
