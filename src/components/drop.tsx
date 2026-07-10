@@ -5,7 +5,7 @@ const Drop = (): JSX.Element => {
   return (
     <SubLayout
       _style2="md:flex hidden grid grid-cols-2 items-center justify-center gap-10 flex-wrap"
-      text="Recyclables Drop Off"
+      text="Recyclables PickUp point"
       subText=" Lorem ipsum dolor sit amet consectetur. Tincidunt ipsum enim tellus rhoncus mattis. Id maecenas tincidunt dapibus auctor lectus tortor ligula sed. Aliquam tortor viverra phasellus at euismod id faucibus sem. "
       _style="max-w-5xl p-3 mx-auto"
     >
