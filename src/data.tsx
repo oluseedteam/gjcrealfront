@@ -362,26 +362,37 @@ export const TeamData = [
 
 export const pickUpData = [
   {
-    place: "Ebute Meta Hub",
+    place: "Ibadan",
     areas: [
-      "Ebute Meta",
-      "Oyinbo",
-      "Ajegunle",
-      "Yaba",
-      "Orile Alagomeji",
-      "Costain",
+      "Iwo Road",
+      "Monatan",
+      "Olodo",
+      "Leyland",
+      "Iyana Church Gate",
     ],
     phone: "08125020603",
   },
   {
-    place: "Ebute Meta Hub",
+    place: "Ibadan",
     areas: [
-      "Ebute Meta",
-      "Oyinbo",
-      "Ajegunle",
-      "Yaba",
-      "Orile Alagomeji",
-      "Costain",
+      "Challenge",
+      "Molete",
+      "Orita Challenge",
+      "New Garage",
+      "Felele",
+      "Scouts Camp",
+    ],
+    phone: "08125020603",
+  },
+  {
+    place: "Mokola Ibadan",
+    areas: [
+      "Mokola Hill",
+      "Sabo",
+      "Vet Clinic",
+      "Agodi",
+      "Total Garden",
+      "Inalende",
     ],
     phone: "08125020603",
   },
@@ -675,14 +686,7 @@ export const swiperOptions: SwiperOptions = {
       slidesPerView: 3,
     },
   },
-  autoplay: {
-    delay: 4000, // Set the delay between slide transitions in milliseconds
-    // Allow autoplay to continue even when the user interacts with the swiper
-  },
-
-  pagination: {
-    clickable: true,
-  },
+  
 };
 
 export const swiperOptions2: SwiperOptions = {
@@ -697,14 +701,7 @@ export const swiperOptions2: SwiperOptions = {
       slidesPerView: 3,
     },
   },
-  autoplay: {
-    delay: 4000, // Set the delay between slide transitions in milliseconds
-    // Allow autoplay to continue even when the user interacts with the swiper
-  },
-
-  pagination: {
-    clickable: true,
-  },
+  
 };
 
 export const servicesSwiperOption: SwiperOptions = {
@@ -712,14 +709,6 @@ export const servicesSwiperOption: SwiperOptions = {
   slidesPerView: 1,
   spaceBetween: 10,
 
-  autoplay: {
-    delay: 4000, // Set the delay between slide transitions in milliseconds
-    // Allow autoplay to continue even when the user interacts with the swiper
-  },
-
-  pagination: {
-    clickable: true,
-  },
 };
 
 export const aboutData = [
