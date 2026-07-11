@@ -400,31 +400,31 @@ export const pickUpData = [
 
 export const dropData = [
   {
-    place: "Gbagada Phase 2",
+    place: "Ibadan",
     address:
-      "Canterbury Health Consult, 20B Lanre Awolokun St, Gbagada, Lagos.",
+      " Phase 2 Temidire Market, Eleyele,Ibadan Oyo state, Nigeria",
     number: "08125020603",
     link: "/",
   },
   {
-    place: "Gbagada Phase 2",
+    place: "Ibadan",
     address:
-      "Canterbury Health Consult, 20B Lanre Awolokun St, Gbagada, Lagos.",
+      " Phase 2 Temidire Market, Eleyele,Ibadan Oyo state, Nigeria",
     number: "08125020603",
     link: "/",
   },
 
   {
-    place: "Gbagada Phase 2",
+    place: "Ibadan",
     address:
-      "Canterbury Health Consult, 20B Lanre Awolokun St, Gbagada, Lagos.",
+      " Phase 2 Temidire Market, Eleyele,Ibadan Oyo state, Nigeria",
     number: "08125020603",
     link: "/",
   },
   {
-    place: "Gbagada Phase 2",
+    place: "Ibadan",
     address:
-      "Canterbury Health Consult, 20B Lanre Awolokun St, Gbagada, Lagos.",
+      " Phase 2 Temidire Market, Eleyele,Ibadan Oyo state, Nigeria",
     number: "08125020603",
     link: "/",
   },
