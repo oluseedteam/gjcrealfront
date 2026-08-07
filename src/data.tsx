@@ -3,7 +3,6 @@ import { routeType, buttonType, methodProps, values } from "./types";
 // partners logo
 import partner1 from "./assets/partner1.png";
 import partner2 from "./assets/mss.png";
-
 import partner6 from "./assets/lawma.png";
 import partner7 from "./assets/oluseed.png";
 import partner8 from "./assets/bbn.jpeg";
@@ -11,7 +10,6 @@ import partner8 from "./assets/bbn.jpeg";
 // waste types images
 import waste1 from "./assets/waste1.png";
 import waste2 from "./assets/waste2.png";
-
 import waste6 from "./assets/waste6.png";
 import waste7 from "./assets/waste7.png";
 import waste9 from "./assets/waste9.png";
@@ -28,31 +26,40 @@ import collection1 from "./assets/collection1.png";
 import collection2 from "./assets/collection2.png";
 import collection3 from "./assets/collection3.png";
 
+// testimonial
 import testimonial from "./assets/small_img.png";
 
+// icons
 import envelope from "./assets/envelope.png";
 import phone from "./assets/phone.png";
+import envelope2 from "./assets/envelope2.png";
+import phone2 from "./assets/phone2.png";
 
 // social media icons
 import twitter from "./assets/twitter.png";
 import facebook from "./assets/facebook.png";
 import instagram from "./assets/instagram.png";
 import linkedin from "./assets/linkedin.png";
-
-import dispose from "./assets/dispose.png";
-
-import team from "./assets/team.png";
-
-import envelope2 from "./assets/envelope2.png";
-import phone2 from "./assets/phone2.png";
-
-// social media icons
 import twitter2 from "./assets/twitter2.png";
 import facebook2 from "./assets/facebook2.png";
 import instagram2 from "./assets/instagram2.png";
 import linkedin2 from "./assets/linkedin2.png";
 
-import SwiperOptions from "swiper";
+import dispose from "./assets/dispose.png";
+import team from "./assets/team.png";
+
+// Product Images
+import petFlakes from "./assets/pet-bottle-flakes-2-500x500.webp";
+import palletisedHDPE from "./assets/Palletised-HDPE.jpg";
+import palletisedLDPE from "./assets/Palletised-LDPE.jpg";
+import palletisedPP from "./assets/Palletised PP.jpg";
+import plasticSpoons from "./assets/Spoon.jpg";
+import plasticPackers from "./assets/PLASTIC-PARKER.jpeg";
+import fork from "./assets/Fork.jpg";
+import bowls from "./assets/Bow.webp";
+import buckets from "./assets/Bucket.jpg";
+
+// ❌ REMOVE: import SwiperOptions from "swiper";
 
 export const LinkRoutes: routeType = [
   {
@@ -67,10 +74,6 @@ export const LinkRoutes: routeType = [
     name: "Services",
     path: "/services",
   },
-  // {
-  //   name: "Blog",
-  //   path: "/blog",
-  // },
   {
     name: "Contact Us",
     path: "/contact",
@@ -89,7 +92,6 @@ export const WastesData = [
     name: "Pet containers",
     img: waste2,
   },
-
   {
     name: "Plastic buckets",
     img: waste7,
@@ -135,14 +137,64 @@ export const MethodTypes: methodProps = [
 
 export const FaqContent = [
   {
-    question: "What is GJC Recyling?",
+    question: "What is GJC Recycling?",
     answer:
-      "At GJC Recycling company, we stand out from the crowd. Our unique approach to waste management sets us apart and allows us to make a real difference in the lives of our customers and the environment. Here's what makes us special. ",
+      "At GJC Recycling company, we stand out from the crowd. Our unique approach to waste management sets us apart and allows us to make a real difference in the lives of our customers and the environment. Here's what makes us special.",
   },
   {
-    question: " Can I recycle plastic bags?",
+    question: "Can I recycle plastic bags?",
     answer:
-      "Many recycling company do not accept plastic bags in curbside bins due to their potential to cause problems at recycling facilities. However, GJC Recycling have collection bins specifically for plastic bag recycling. ",
+      "Many recycling companies do not accept plastic bags in curbside bins due to their potential to cause problems at recycling facilities. However, GJC Recycling have collection bins specifically for plastic bag recycling.",
+  },
+  {
+    question: "What types of waste do you buy?",
+    answer:
+      "We buy a wide range of recyclable materials including PET bottles, HDPE, LDPE, PP plastics, glass containers, used paper, aluminium cans, and pure water sachets. Contact us for a complete list of accepted materials.",
+  },
+  {
+    question: "How do I sell my waste to GJC Recycling?",
+    answer:
+      "Selling your waste is easy! Simply contact us via phone or WhatsApp, tell us what materials you have, and we'll arrange a pickup or you can drop off at our location in Temidire Market, Eleyele, Ibadan. We pay immediately upon collection.",
+  },
+  {
+    question: "Do you offer free pickup services?",
+    answer:
+      "Yes! We offer free pickup services for bulk quantities (minimum 50kg) within Ibadan and surrounding areas. For smaller quantities, you can drop off your recyclables at our collection center in Temidire Market, Eleyele, Ibadan.",
+  },
+  {
+    question: "What are your current buy-back rates?",
+    answer:
+      "Our buy-back rates vary depending on the material type, quality, and quantity. We offer competitive rates and pay the same day. Contact us via WhatsApp or phone for current pricing or check our Pricing section for more information.",
+  },
+  {
+    question: "What products do you sell?",
+    answer:
+      "We sell premium recycled products including Cold Wash PET Flakes, Palletised HDPE, LDPE, PP, plastic spoons, forks, bowls, buckets, and plastic packers. All our products are quality-tested and suitable for various industrial applications.",
+  },
+  {
+    question: "Do you deliver products nationwide?",
+    answer:
+      "Yes! We deliver our recycled products to manufacturers and businesses across Nigeria. Contact us for delivery options, shipping costs, and bulk order discounts.",
+  },
+  {
+    question: "How do I place an order for your products?",
+    answer:
+      "Placing an order is simple! Contact us via WhatsApp or phone, tell us what products you need and the quantity, and we'll provide a quote. We offer bulk discounts for large orders and nationwide delivery.",
+  },
+  {
+    question: "What makes GJC Recycling different from other recycling companies?",
+    answer:
+      "We stand out through our commitment to sustainability, transparent pricing, same-day payments for waste sellers, and high-quality recycled products. We're dedicated to making recycling accessible and profitable for everyone in Nigeria.",
+  },
+  {
+    question: "How can I contact GJC Recycling?",
+    answer:
+      "You can reach us via phone at +2348125020603 or +2348038551338, email us at info@gjcrecycling.com, or visit our location at Phase 2 Temidire Market, Eleyele, Ibadan, Oyo State. We're also active on WhatsApp, Instagram, Facebook, and LinkedIn.",
+  },
+  {
+    question: "Do you offer corporate waste management services?",
+    answer:
+      "Yes! We provide comprehensive corporate waste management services tailored to businesses, schools, hospitals, and organizations. We offer regular collection schedules, customized recycling programs, and sustainability consulting.",
   },
 ];
 
@@ -413,7 +465,6 @@ export const dropData = [
     number: "08125020603",
     link: "/",
   },
-
   {
     place: "Ibadan",
     address:
@@ -527,6 +578,7 @@ export const LanguageData = [
     value: "french",
   },
 ];
+
 type pickUpType = Array<{
   bookingId: number;
   bookingDate: string;
@@ -535,6 +587,7 @@ type pickUpType = Array<{
   pickupDate: string;
   status: string;
 }>;
+
 export const AllPickups: pickUpType = [
   {
     bookingId: 245678,
@@ -674,42 +727,10 @@ export const buttonStates = [
   },
 ];
 
-export const swiperOptions: SwiperOptions = {
-  centerInsufficientSlides: true,
-  slidesPerView: 2,
-  spaceBetween: 10,
-  breakpoints: {
-    500: {
-      slidesPerView: 2,
-    },
-    840: {
-      slidesPerView: 3,
-    },
-  },
-  
-};
-
-export const swiperOptions2: SwiperOptions = {
-  centerInsufficientSlides: true,
-  slidesPerView: 1,
-  spaceBetween: 10,
-  breakpoints: {
-    500: {
-      slidesPerView: 1,
-    },
-    840: {
-      slidesPerView: 3,
-    },
-  },
-  
-};
-
-export const servicesSwiperOption: SwiperOptions = {
-  centerInsufficientSlides: true,
-  slidesPerView: 1,
-  spaceBetween: 10,
-
-};
+// ❌ REMOVE all Swiper options since they're no longer used
+// export const swiperOptions: SwiperOptions = { ... };
+// export const swiperOptions2: SwiperOptions = { ... };
+// export const servicesSwiperOption: SwiperOptions = { ... };
 
 export const aboutData = [
   {
@@ -729,6 +750,7 @@ export const aboutData = [
     text: " We believe that waste management is a collective effort. We actively engage with the community, raising awareness about the importance of waste reduction and recycling. Through educational initiatives and partnerships, we empower individuals and communities to take an active role in preserving the environment and building a sustainable future together.",
   },
 ];
+
 export const missionData = [
   {
     title:
@@ -782,4 +804,71 @@ export const ServicesType: methodProps = [
       "As industries worldwide strive to reduce their carbon footprint and embrace eco-friendly practices, GJC's commitment to sustainable solutions extends beyond waste management. Our comprehensive corporate services cater to businesses seeking to align their operations with eco-conscious principles while boosting overall efficiency ",
     img: service4,
   },
+];
+
+// Product Data Export
+export const ProductData = [
+  {
+    id: "1",
+    title: "Cold Wash PET Flakes",
+    img: petFlakes,
+    description: "High-quality recycled PET flakes for textile and packaging industries",
+    tags: ["Textile Grade", "Food Grade"],
+  },
+  {
+    id: "2",
+    title: "Palletised HDPE",
+    img: palletisedHDPE,
+    description: "Recycled HDPE pellets for pipe and container manufacturing",
+    tags: ["Industrial Grade", "High Strength"],
+  },
+  {
+    id: "3",
+    title: "Palletised LDPE",
+    img: palletisedLDPE,
+    description: "Recycled LDPE pellets for film and flexible packaging",
+    tags: ["Flexible Packaging", "Film Grade"],
+  },
+  {
+    id: "4",
+    title: "Palletised PP",
+    img: palletisedPP,
+    description: "Recycled polypropylene pellets for automotive and consumer goods",
+    tags: ["Automotive Grade", "Heat Resistant"],
+  },
+  {
+    id: "5",
+    title: "Plastic Spoons",
+    img: plasticSpoons,
+    description: "Durable food-grade plastic spoons for events and catering",
+    tags: ["Food Grade", "Disposable"],
+  },
+  {
+    id: "6",
+    title: "Plastic Packers",
+    img: plasticPackers,
+    description: "Versatile plastic packers for food storage and packaging",
+    tags: ["Food Grade", "Storage"],
+  },
+  {
+    id: "7",
+    title: "Plastic Fork",
+    img: fork,
+    description: "Durable food-grade plastic forks for events and catering services",
+    tags: ["Food Grade", "Disposable"],
+  },
+  {
+    id: "8",
+    title: "Bowls",
+    img: bowls,
+    description: "High-quality recycled plastic bowls for food service and storage",
+    tags: ["Food Grade", "Reusable"],
+  },
+  {
+    id: "9",
+    title: "Buckets",
+    img: buckets,
+    description: "Durable recycled plastic buckets for industrial and household use",
+    tags: ["Industrial Grade", "Heavy Duty"],
+  }
 ];
