@@ -6,7 +6,7 @@ import { ButtonComponent } from "./Tags/button";
 
 const Convert = (): JSX.Element => {
   const handleSellWaste = () => {
-    window.open('https://wa.me/2348125020603?text=Hello%20GJC%20Recycling%2C%20I%20want%20to%20sell%20my%20plastic%20waste', '_blank');
+    window.open('https://wa.me/2348038551338?text=Hello%20GJC%20Recycling%2C%20I%20want%20to%20sell%20my%20plastic%20waste', '_blank');
   };
 
   return (

@@ -106,7 +106,7 @@ const SectionComponent = () => {
           
           <div className="mt-6 grid grid-cols-3 gap-4 bg-white/5 backdrop-blur-sm rounded-lg p-4 border border-white/10">
             <div className="text-center">
-              <p className="text-2xl font-bold text-green-400">500+</p>
+              <p className="text-2xl font-bold text-green-400">5000+</p>
               <p className="text-xs text-light/70">Tons Collected</p>
             </div>
             <div className="text-center">
